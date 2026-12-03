@@ -23,7 +23,7 @@ from dataclasses import dataclass, replace
 from sqlalchemy import update
 from sqlmodel import Session, col, select
 
-from app.agents.planner import PlannedCourse, PlannedNode, Planner, SyllabusText
+from app.agents.planner import MAX_PARTS, PlannedCourse, PlannedNode, Planner, SyllabusText
 from app.agents.syllabus import SyllabusFinder, SyllabusReference
 from app.llm.base import LLMProvider
 from app.models import Course, EdgeKind, NodeType, SkillEdge, SkillNode, SkillStatus
@@ -88,11 +88,17 @@ def plan_course(
     syllabus_text: SyllabusText | None = None,
 ) -> ValidatedCourse:
     planner = Planner(planner_provider)
+
+    def check(validated: ValidatedCourse) -> str | None:
+        missing = missing_items(validated, syllabus.outline) if syllabus and not syllabus_text else None
+        # A reference's items are the first level as they are, however many.
+        return missing or crowded(validated, root_too=syllabus is None and syllabus_text is None)
+
     return _validated(
         lambda correction: planner.generate(
             topic, difficulty=difficulty, syllabus=syllabus, syllabus_text=syllabus_text, correction=correction
         ),
-        check=(lambda validated: missing_items(validated, syllabus.outline)) if syllabus and not syllabus_text else None,
+        check=check,
     )
 
 
@@ -129,6 +135,22 @@ def missing_items(validated: ValidatedCourse, outline: list[str]) -> str | None:
     )
 
 
+def crowded(validated: ValidatedCourse, root_too: bool = True) -> str | None:
+    """The nodes with more than MAX_PARTS direct parts, as a correction for the Planner, or None."""
+    count: dict[str, int] = {}
+    for node in validated.nodes:
+        parent = validated.main_parent(node.slug)
+        if parent is not None and (root_too or parent != validated.root_slug):
+            count[parent] = count.get(parent, 0) + 1
+    many = [f"{slug} ({n})" for slug, n in count.items() if n > MAX_PARTS]
+    if not many:
+        return None
+    return (
+        f"these nodes have more than {MAX_PARTS} direct parts: {', '.join(many)}. Join methods that do the "
+        "same job into one leaf, and group the rest into categories"
+    )
+
+
 def _validated(
     plan, root: PlannedNode | None = None, keep_levels: bool = True, check=None, deepest: int | None = None
 ) -> ValidatedCourse:
@@ -136,10 +158,13 @@ def _validated(
     (an expansion), the output hangs under that node: it is added as the root, and output nodes
     that name no parent get it as their parent."""
     correction: str | None = None
+    usable: ValidatedCourse | None = None  # a sound answer with a softer problem, if the retry fails
     for attempt in range(PLANNER_ATTEMPTS):
         try:
             planned: PlannedCourse = plan(correction)
         except Exception as exc:
+            if usable is not None:
+                return usable
             raise CourseGenerationError("the planner failed") from exc
         if root is not None:
             nodes = [n for n in planned.nodes if n.slug != root.slug]
@@ -159,7 +184,9 @@ def _validated(
         if problem is None:
             return validated
         logger.warning("planner output retried on attempt %d: %s", attempt + 1, problem)
-        correction = problem
+        correction, usable = problem, validated
+    if usable is not None:
+        return usable
     raise CourseGenerationError(f"the planner output stayed unusable: {correction}")
 
 
@@ -306,6 +333,7 @@ def expand_node(session: Session, skill: SkillNode, planner_provider: LLMProvide
             root=root,
             # One level per break-down: going deeper is the player's choice, part by part.
             deepest=1,
+            check=crowded,
         )
     except CourseGenerationError:
         if claimed:

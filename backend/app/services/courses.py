@@ -22,9 +22,12 @@ from app.models import (
     AuditTurn,
     Course,
     Goal,
+    LearnerPoint,
+    LearnerStep,
     LinkTargetKind,
     NodeNote,
     Principle,
+    PrincipleCheck,
     PrincipleLink,
     RewardEvent,
     SearchPlan,
@@ -112,7 +115,15 @@ def purge_nodes(session: Session, nodes: list[int]) -> None:
             )
         )
     )
+    # A lesson of these nodes may have been checked in an audit of another course, and the other way.
+    session.exec(
+        delete(PrincipleCheck).where(
+            or_(col(PrincipleCheck.principle_id).in_(lessons), col(PrincipleCheck.session_id).in_(audits))
+        )
+    )
     session.exec(delete(Principle).where(col(Principle.id).in_(lessons)))
+    session.exec(delete(LearnerStep).where(col(LearnerStep.session_id).in_(audits)))
+    session.exec(delete(LearnerPoint).where(col(LearnerPoint.skill_id).in_(nodes)))
     session.exec(delete(RewardEvent).where(col(RewardEvent.session_id).in_(audits)))
     session.exec(delete(AuditTurn).where(col(AuditTurn.session_id).in_(audits)))
     session.exec(delete(AuditSession).where(col(AuditSession.id).in_(audits)))

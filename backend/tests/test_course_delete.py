@@ -9,9 +9,12 @@ from app.models import (
     AuditSession,
     AuditTurn,
     Course,
+    LearnerPoint,
+    LearnerStep,
     LinkKind,
     LinkTargetKind,
     Principle,
+    PrincipleCheck,
     PrincipleLink,
     SkillEdge,
     SkillNode,
@@ -40,6 +43,11 @@ def setup(client, client_engine):
                 principle_id=foreign.id, target_kind=LinkTargetKind.principle, target_id=lesson.id, kind=LinkKind.related
             )
         )
+        # What an audit leaves behind: the learner model, and lessons checked again, each way round.
+        session.add(LearnerPoint(skill_id=root, title="Own point"))
+        session.add(LearnerStep(session_id=lesson.source_session_id, ability=0.1, progress=0.5))
+        session.add(PrincipleCheck(principle_id=lesson.id, session_id=foreign.source_session_id, held=True))
+        session.add(PrincipleCheck(principle_id=foreign.id, session_id=lesson.source_session_id, held=True))
         session.add(
             StudyPlan(
                 steps_json=json.dumps(
@@ -94,6 +102,8 @@ def test_deleting_the_nodes_removes_everything_the_course_made(client, client_en
         # Only the other course's audit (behind its lesson) is left; the passed audit's turns went.
         assert [a.skill_id for a in session.exec(select(AuditSession)).all()] == [other["nodes"][0]["id"]]
         assert not session.exec(select(AuditTurn)).all()
+        for table in (LearnerPoint, LearnerStep, PrincipleCheck):
+            assert not session.exec(select(table)).all()
         assert [p.title for p in session.exec(select(Principle)).all()] == ["Other lesson"]
         # The other course's lesson keeps nothing pointing at what is gone.
         assert not session.exec(select(PrincipleLink)).all()

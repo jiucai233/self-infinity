@@ -80,6 +80,10 @@ def client_engine_fixture(monkeypatch):
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
+    # Foreign keys are enforced, as on Postgres (SQLite leaves them off): a delete that forgets a
+    # table must fail here, not online.
+    with engine.connect() as conn:
+        conn.exec_driver_sql("PRAGMA foreign_keys=ON")
     SQLModel.metadata.create_all(engine)
     # lifespan 的 init_db()、请求用的 get_session、后台任务都读 app.db.engine，换掉它就一起换。
     monkeypatch.setattr(app_db, "engine", engine)

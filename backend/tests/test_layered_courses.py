@@ -344,3 +344,29 @@ def test_the_mock_vision_course_comes_in_layers(client):
         "Geometric Vision 1", "Geometric Vision 2", "Geometric Vision 3",
     ]
     assert after["geometry-part-1"]["status"] == "available" and after["geometry"]["status"] == "locked"
+
+
+def _parts(n):
+    return [node(f"p{i}", f"Part {i}", ["a"]) for i in range(n)]
+
+
+def test_a_break_down_with_too_many_parts_is_asked_again_in_groups(client, monkeypatch):
+    top = json.dumps({"nodes": [node("r", "Root"), node("a", "A", ["r"], expand=True)]})
+    grouped = [node("g1", "Group 1", ["a"], expand=True), node("g2", "Group 2", ["a"], expand=True)]
+    use_planner(monkeypatch, top, json.dumps({"nodes": _parts(24)}), json.dumps({"nodes": grouped}))
+    a = by_slug(generate(client, "X", search_syllabus=False))["a"]["id"]
+
+    after = by_slug(client.post(f"/api/skills/{a}/expand").json())
+
+    assert set(after) == {"r", "a", "g1", "g2"}
+
+
+def test_a_crowded_answer_is_kept_when_asking_again_fails(client, monkeypatch):
+    top = json.dumps({"nodes": [node("r", "Root"), node("a", "A", ["r"], expand=True)]})
+    use_planner(monkeypatch, top, json.dumps({"nodes": _parts(9)}), json.dumps({"nodes": [node("p", "P", ["p"])] * 2}))
+    a = by_slug(generate(client, "X", search_syllabus=False))["a"]["id"]
+
+    after = client.post(f"/api/skills/{a}/expand")
+
+    assert after.status_code == 200
+    assert len(by_slug(after.json())) == 11

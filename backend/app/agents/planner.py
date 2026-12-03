@@ -51,6 +51,9 @@ DEPTH_PROFILES = {
 TOP_BUDGET = 30
 EXPAND_BUDGET = 40
 
+# Most direct parts one category may be given: more are grouped (course_generation.crowded).
+MAX_PARTS = 8
+
 SYLLABUS_SECTION = """
 Reference syllabus ({course}), in order:
 {outline}
@@ -104,6 +107,8 @@ For a category:
 - Do not output that node itself. Output only its direct parts, one level:
   each has "parents": ["{slug}"] and is a leaf, or a category with
   "expand": true and no children (it is broken down in its own answer).
+- Output three to eight parts. With more topics than that, output the
+  groups they fall into, as categories with "expand": true.
 - Do not repeat a node the course already has (listed in the message).
 - Cover the whole node: every part a learner of it needs. When the message
   lists parts it already has, output only the parts it is missing, beside
@@ -143,6 +148,11 @@ Granularity:
   are cases inside one leaf, not leaves: binary, octal and hexadecimal are
   one leaf "Number Systems"; ASCII, UTF-8 and UTF-16 are one leaf
   "Character Encoding".
+- Methods that do the same job and are learned by comparing them are one
+  leaf: greedy decoding, beam search and sampling are one leaf "Decoding
+  Strategies", with each as a point.
+- A category has at most eight children. With more, group them into
+  categories. Only the root may have more, when a reference lists its items.
 - When unsure whether a node is a leaf or a category, make it a leaf.
 - What is inside a leaf is its knowledge points, never more nodes: the
   leaf "Transformer Basics" has the points self-attention, feed-forward
@@ -154,8 +164,9 @@ Granularity:
 - A node with children is a real category, never an introduction. Never
   decompose by generic phases (preparation / process / wrap-up).
 - There is no limit on the size of the course: a broad field can have
-  hundreds of leaves. Do not merge leaves to make it smaller, and do not
-  split them to fill the budget: the budget is a maximum, not a target.
+  hundreds of leaves, in groups. Do not leave topics out to make it
+  smaller, and do not
+  split leaves to fill the budget: the budget is a maximum, not a target.
 
 Budget: at most {budget} nodes in this answer. Work level by level: list
 one whole level, and go one level deeper only if all of that deeper level,
