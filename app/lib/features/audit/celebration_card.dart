@@ -24,7 +24,7 @@ class UnlockedNode {
 /// than one try — its score curve ([scores], the pass in gold) and the user's
 /// first explanation beside this one; she reads their own [identity] back
 /// ("One step closer."), and the newly opened nodes come as chips (a tap
-/// opens that node). Taller than the screen, it scrolls.
+/// opens that node). Taller than the screen, it scrolls above its buttons.
 ///
 /// The burst and the pop-in run once, unless [animate] is false (default
 /// [Avatar.animationsEnabled]): then the sparkles are drawn mid-burst, still.
@@ -106,7 +106,8 @@ class _CelebrationCardState extends State<CelebrationCard> with SingleTickerProv
     duration: const Duration(milliseconds: 1100),
   );
 
-  bool get _animate => (widget.animate ?? Avatar.animationsEnabled) && !systemReducesMotion(context);
+  bool get _animate =>
+      (widget.animate ?? Avatar.animationsEnabled) && !systemReducesMotion(context);
 
   bool _started = false;
 
@@ -140,162 +141,189 @@ class _CelebrationCardState extends State<CelebrationCard> with SingleTickerProv
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: CelebrationCard.width, maxHeight: maxHeight),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.xl,
-              AppSpacing.xl,
-              AppSpacing.xl,
-              AppSpacing.lg,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // She got it: her face and her line come first.
-                Row(
-                  key: const Key('celebration-line'),
-                  children: [
-                    // A still happy face: the card's own burst is the movement here.
-                    const Avatar(agent: 'auditor', mood: AvatarMood.happy, size: 52, animate: false),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Text(
-                        keepAll(CharacterLines.of(context).say(CharacterSituation.gotIt)),
-                        key: const Key('celebration-line-text'),
-                        style: AppTheme.serif(theme.headlineMedium)?.copyWith(height: 1.2),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                GradientText(
-                  widget.boss ? context.l10n.bossCleared : context.l10n.cleared,
-                  key: const Key('celebration-title'),
-                  style: theme.displaySmall,
-                ),
-                if (widget.stars case final stars?) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Center(
-                    child: StarRow(key: const Key('celebration-stars'), stars: stars, size: 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.xl,
+                    AppSpacing.xl,
+                    AppSpacing.xl,
+                    AppSpacing.sm,
                   ),
-                ],
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  context.l10n.points(widget.score),
-                  key: const Key('celebration-score'),
-                  textAlign: TextAlign.center,
-                  style: theme.headlineMedium,
-                ),
-                if (widget.xp != null) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    '+${widget.xp} XP',
-                    key: const Key('celebration-xp'),
-                    textAlign: TextAlign.center,
-                    style: theme.titleMedium?.copyWith(color: AppColors.success),
-                  ),
-                ],
-                if (widget.leveledUp) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Center(
-                    child: StatusChip.primary(
-                      'Lv ${widget.levelBefore} → ${widget.levelAfter}',
-                      key: const Key('celebration-level'),
-                    ),
-                  ),
-                ],
-                if (widget._history) ...[
-                  const SizedBox(height: AppSpacing.lg),
-                  _ScoreCurve(key: const Key('celebration-curve'), scores: widget.scores),
-                  if (_has(widget.firstAnswer) && _has(widget.thisAnswer)) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    _Excerpt(
-                      key: const Key('celebration-first'),
-                      label: context.l10n.attemptFirst,
-                      text: widget.firstAnswer!,
-                      muted: true,
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    _Excerpt(
-                      key: const Key('celebration-this'),
-                      label: context.l10n.attemptThis,
-                      text: widget.thisAnswer!,
-                    ),
-                  ],
-                ],
-                if (_has(widget.identity)) ...[
-                  const SizedBox(height: AppSpacing.lg),
-                  const Divider(height: 1),
-                  const SizedBox(height: AppSpacing.lg),
-                  // Their own words, as a quote (the identity line of the character sheet).
-                  Text(
-                    keepAll('“${widget.identity!.trim()}”'),
-                    key: const Key('celebration-identity'),
-                    textAlign: TextAlign.center,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.serif(theme.titleLarge)?.copyWith(
-                      fontStyle: FontStyle.italic,
-                      height: 1.25,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    keepAll(
-                      CharacterLines.of(context).say(
-                        widget.identityIsQuest ? CharacterSituation.closerQuest : CharacterSituation.closer,
-                      ),
-                    ),
-                    key: const Key('celebration-closer'),
-                    textAlign: TextAlign.center,
-                    style: theme.bodyMedium?.copyWith(color: AppColors.textSecondary),
-                  ),
-                ],
-                if (widget.unlocked.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.xl),
-                  Text(
-                    context.l10n.newNodesUnlocked,
-                    textAlign: TextAlign.center,
-                    style: theme.labelMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final n in widget.unlocked)
-                        _UnlockedChip(
-                          key: Key('unlocked-${n.id}'),
-                          title: n.title,
-                          onTap: () => widget.onOpenSkill(n.id),
+                      // She got it: her face and her line come first.
+                      Row(
+                        key: const Key('celebration-line'),
+                        children: [
+                          // A still happy face: the card's own burst is the movement here.
+                          const Avatar(
+                            agent: 'auditor',
+                            mood: AvatarMood.happy,
+                            size: 52,
+                            animate: false,
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Text(
+                              keepAll(CharacterLines.of(context).say(CharacterSituation.gotIt)),
+                              key: const Key('celebration-line-text'),
+                              style: AppTheme.serif(theme.headlineMedium)?.copyWith(height: 1.2),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      GradientText(
+                        widget.boss ? context.l10n.bossCleared : context.l10n.cleared,
+                        key: const Key('celebration-title'),
+                        style: theme.displaySmall,
+                      ),
+                      if (widget.stars case final stars?) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        Center(
+                          child: StarRow(
+                            key: const Key('celebration-stars'),
+                            stars: stars,
+                            size: 28,
+                          ),
                         ),
+                      ],
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        context.l10n.points(widget.score),
+                        key: const Key('celebration-score'),
+                        textAlign: TextAlign.center,
+                        style: theme.headlineMedium,
+                      ),
+                      if (widget.xp != null) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          '+${widget.xp} XP',
+                          key: const Key('celebration-xp'),
+                          textAlign: TextAlign.center,
+                          style: theme.titleMedium?.copyWith(color: AppColors.success),
+                        ),
+                      ],
+                      if (widget.leveledUp) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        Center(
+                          child: StatusChip.primary(
+                            'Lv ${widget.levelBefore} → ${widget.levelAfter}',
+                            key: const Key('celebration-level'),
+                          ),
+                        ),
+                      ],
+                      if (widget._history) ...[
+                        const SizedBox(height: AppSpacing.lg),
+                        _ScoreCurve(key: const Key('celebration-curve'), scores: widget.scores),
+                        if (_has(widget.firstAnswer) && _has(widget.thisAnswer)) ...[
+                          const SizedBox(height: AppSpacing.md),
+                          _Excerpt(
+                            key: const Key('celebration-first'),
+                            label: context.l10n.attemptFirst,
+                            text: widget.firstAnswer!,
+                            muted: true,
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          _Excerpt(
+                            key: const Key('celebration-this'),
+                            label: context.l10n.attemptThis,
+                            text: widget.thisAnswer!,
+                          ),
+                        ],
+                      ],
+                      if (_has(widget.identity)) ...[
+                        const SizedBox(height: AppSpacing.lg),
+                        const Divider(height: 1),
+                        const SizedBox(height: AppSpacing.lg),
+                        // Their own words, as a quote (the identity line of the character sheet).
+                        Text(
+                          keepAll('“${widget.identity!.trim()}”'),
+                          key: const Key('celebration-identity'),
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTheme.serif(theme.titleLarge)?.copyWith(
+                            fontStyle: FontStyle.italic,
+                            height: 1.25,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          keepAll(
+                            CharacterLines.of(context).say(
+                              widget.identityIsQuest
+                                  ? CharacterSituation.closerQuest
+                                  : CharacterSituation.closer,
+                            ),
+                          ),
+                          key: const Key('celebration-closer'),
+                          textAlign: TextAlign.center,
+                          style: theme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+                        ),
+                      ],
+                      if (widget.unlocked.isNotEmpty) ...[
+                        const SizedBox(height: AppSpacing.xl),
+                        Text(
+                          context.l10n.newNodesUnlocked,
+                          textAlign: TextAlign.center,
+                          style: theme.labelMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.sm,
+                          children: [
+                            for (final n in widget.unlocked)
+                              _UnlockedChip(
+                                key: Key('unlocked-${n.id}'),
+                                title: n.title,
+                                onTap: () => widget.onOpenSkill(n.id),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
-                ],
-                const SizedBox(height: AppSpacing.xl),
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    TextButton(
-                      key: const Key('celebration-close'),
-                      onPressed: widget.onClose,
-                      child: Text(context.l10n.close),
-                    ),
-                    FilledButton(
-                      key: const Key('celebration-continue'),
-                      onPressed: widget.onContinue,
-                      child: Text(context.l10n.backToNode),
-                    ),
-                  ],
                 ),
-              ],
+              ),
             ),
-          ),
+            // Always in sight: a phone has no room for a long pass and these.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.xl,
+                AppSpacing.md,
+                AppSpacing.xl,
+                AppSpacing.lg,
+              ),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  TextButton(
+                    key: const Key('celebration-close'),
+                    onPressed: widget.onClose,
+                    child: Text(context.l10n.close),
+                  ),
+                  FilledButton(
+                    key: const Key('celebration-continue'),
+                    onPressed: widget.onContinue,
+                    child: Text(context.l10n.backToNode),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -375,7 +403,10 @@ class _ScoreCurve extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         Row(
           children: [
-            Text('${scores.first}', style: theme.labelMedium?.copyWith(color: AppColors.textTertiary)),
+            Text(
+              '${scores.first}',
+              style: theme.labelMedium?.copyWith(color: AppColors.textTertiary),
+            ),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: SizedBox(

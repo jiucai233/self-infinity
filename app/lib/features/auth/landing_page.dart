@@ -889,6 +889,12 @@ class _HeroScreen extends StatelessWidget {
               TextButton(
                 key: const Key('hero-have-account'),
                 onPressed: onSignIn,
+                // On a phone the robot's dark head can be behind it.
+                style: wide
+                    ? null
+                    : TextButton.styleFrom(
+                        backgroundColor: AppColors.surface.withValues(alpha: 0.82),
+                      ),
                 child: Text(l.haveAnAccountButton),
               ),
             ],

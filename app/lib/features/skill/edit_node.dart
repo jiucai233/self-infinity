@@ -91,6 +91,8 @@ class _NodeTextDialogState extends State<_NodeTextDialog> {
                     : AutovalidateMode.disabled,
                 onFieldSubmitted: (_) => _save(),
               ),
+              // Room for the next field's label, which floats over its edge.
+              const SizedBox(height: AppSpacing.md),
               TextFormField(
                 key: const Key('node-description'),
                 controller: _description,

@@ -773,7 +773,7 @@ _FRONT_REPLIES = {
     "audit_review": "Let me look at your audits.",
 }
 # "what did I get wrong last time", in the three languages.
-_AUDIT_REVIEW_WORDS_RE = re.compile(r"(get|got) wrong|my last audit|哪里错|错在哪|上次.*(审计|没过)|뭐 틀렸|어디 틀렸|지난.*감사", re.I)
+_AUDIT_REVIEW_WORDS_RE = re.compile(r"(get|got) wrong|my last audit|哪里错|错在哪|上次.*(审计|没过)|뭐 틀렸|어디 틀렸|지난.*(감사|심사)", re.I)
 _ASK_TOPIC = "What topic should I build?"
 
 

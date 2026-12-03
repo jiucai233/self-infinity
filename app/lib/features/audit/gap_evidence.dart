@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../api/models.dart';
 import '../../theme/tokens.dart';
 import '../../l10n/l10n.dart';
+import '../../widgets/keep_all.dart';
 
 /// One gap of a verdict with what it rests on: the gap, then the user's own
 /// words as a quiet inset quote and what holds instead. A gap without either
@@ -56,7 +57,7 @@ class GapEvidenceView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(evidence.gap, style: theme.bodyMedium),
+                Text(keepAll(evidence.gap), style: theme.bodyMedium),
                 if (said.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.md),
                   Text(l.youSaid, style: label),
@@ -69,7 +70,7 @@ class GapEvidenceView extends StatelessWidget {
                       border: Border(left: BorderSide(color: AppColors.outlineStrong, width: 2)),
                     ),
                     child: Text(
-                      said,
+                      keepAll(said),
                       style: theme.bodyMedium?.copyWith(color: AppColors.textSecondary),
                     ),
                   ),
@@ -78,7 +79,7 @@ class GapEvidenceView extends StatelessWidget {
                   const SizedBox(height: AppSpacing.md),
                   Text(l.whatHolds, style: label),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(right, style: theme.bodyMedium),
+                  Text(keepAll(right), style: theme.bodyMedium),
                 ],
               ],
             ),

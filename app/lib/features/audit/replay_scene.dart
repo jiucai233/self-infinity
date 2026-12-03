@@ -274,7 +274,7 @@ class _ReplaySceneState extends State<ReplayScene> {
                 ),
                 if (comment.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.md),
-                  Text(comment, key: const Key('replay-comment'), style: theme.bodyLarge),
+                  Text(keepAll(comment), key: const Key('replay-comment'), style: theme.bodyLarge),
                 ],
                 if (failed) ...[
                   const SizedBox(height: AppSpacing.lg),
@@ -540,7 +540,7 @@ class _MaterialLink extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.title,
+                    keepAll(item.title),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),

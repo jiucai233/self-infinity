@@ -91,7 +91,7 @@ def test_audit_review_in_chinese_and_korean(client, client_engine, monkeypatch):
     assert zh[0] == "你最近一次没通过的审计是「Quadratic Equations」。问题出在："
     assert zh[1] == "- g1 — r1"
     assert zh[-1] == "最近 1 次审计里通过了 0 次。"
-    assert ko[-1] == "최근 감사 1번 중 0번 통과했어요."
+    assert ko[-1] == "최근 심사 1번 중 0번 통과했어요."
 
 
 def test_the_fast_path_routes_audit_review_without_the_llm(client, client_engine, monkeypatch):
@@ -154,4 +154,4 @@ def test_the_offline_guide_knows_the_question_too(client):
     for message in ("what did I get wrong last time?", "我上次哪里错了", "지난번에 뭐 틀렸어?"):
         body = client.post("/api/chat", json={"message": message}).json()
         replies = " ".join(m["content"] for m in body["messages"] if m["role"] != "user")
-        assert any(word in replies for word in ("finished an audit", "完成过审计", "끝낸 감사")), body
+        assert any(word in replies for word in ("finished an audit", "完成过审计", "끝낸 심사")), body

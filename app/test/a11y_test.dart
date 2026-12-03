@@ -292,6 +292,40 @@ void main() {
     expect48(tester, key('unlocked-7'));
   });
 
+  testWidgets('a long pass on a phone still shows its buttons', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      buildTestApp(
+        child: Center(
+          child: CelebrationCard(
+            score: 88,
+            stars: 2,
+            xp: 48,
+            levelBefore: 1,
+            levelAfter: 2,
+            scores: const [45, 62, 88],
+            firstAnswer: 'It is a line. ' * 8,
+            thisAnswer: 'It has a slope and a start. ' * 8,
+            identity: 'I am the type of person who explains it before I memorize it.',
+            unlocked: const [UnlockedNode(id: 7, title: 'Next')],
+            onClose: () {},
+            onContinue: () {},
+            onOpenSkill: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final card = tester.getRect(key('celebration-card'));
+    for (final k in ['celebration-close', 'celebration-continue']) {
+      expect(card.contains(tester.getRect(key(k)).bottomCenter), isTrue, reason: k);
+      expect(key(k).hitTestable(), findsOneWidget, reason: k);
+    }
+  });
+
   testWidgets('48: the links of the front page menu', (tester) async {
     await _pump(tester, const _Scene('sign in', '/', auth: true), _sizes['360x780']!);
     await tester.tap(key('landing-menu'));
@@ -318,8 +352,12 @@ void main() {
     for (final scale in [1.0, 2.0]) {
       testWidgets('the zoom bar covers nothing, ${size.key} x$scale', (tester) async {
         await _pump(tester, const _Scene('home', '/'), size.value, textScale: scale);
+        if (find.byKey(const Key('night-zoom')).evaluate().isEmpty) {
+          expect(scale, 2.0); // no room for it on this panel; two fingers zoom
+          return;
+        }
         final bar = tester.getRect(find.byKey(const Key('night-zoom')));
-        for (final key in ['greeting-bubble', 'night-legend-toggle']) {
+        for (final key in ['greeting-bubble', 'night-legend-toggle', 'orb-picks']) {
           final other = tester.getRect(find.byKey(Key(key)));
           expect(bar.overlaps(other), isFalse, reason: '$key $other, zoom bar $bar');
         }

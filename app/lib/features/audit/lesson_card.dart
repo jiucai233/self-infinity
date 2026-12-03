@@ -119,9 +119,9 @@ class _Front extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.md),
-            Text(principle.title, key: const Key('lesson-title'), style: theme.titleLarge),
+            Text(keepAll(principle.title), key: const Key('lesson-title'), style: theme.titleLarge),
             const SizedBox(height: AppSpacing.sm),
-            Text(principle.body, key: const Key('lesson-body'), style: theme.bodyMedium),
+            Text(keepAll(principle.body), key: const Key('lesson-body'), style: theme.bodyMedium),
             if (principle.hasMisconception) ...[
               const SizedBox(height: AppSpacing.lg),
               Text(context.l10n.misconception, style: theme.labelSmall),
@@ -144,7 +144,7 @@ class _Front extends StatelessWidget {
                       const SizedBox(width: AppSpacing.xs),
                       Flexible(
                         child: Text(
-                          principle.misconception!,
+                          keepAll(principle.misconception!),
                           key: const Key('lesson-misconception'),
                           style: theme.labelSmall?.copyWith(
                             color: AppColors.danger,

@@ -441,6 +441,18 @@ void main() {
       expect(key('node-text-dialog'), findsNothing);
     });
 
+    testWidgets('the error stays clear of the next field and its label', (tester) async {
+      await open(tester);
+      // With something in it, its label floats over its top edge.
+      await enter(tester, 'node-description', 'Lines');
+      await tapKey(tester, 'node-text-save');
+      final error = tester.getRect(find.text(_noName));
+      final label = tester.getRect(
+        find.descendant(of: key('node-description'), matching: find.text('What it covers')).first,
+      );
+      expect(label.top - error.bottom, greaterThanOrEqualTo(4), reason: '$error $label');
+    });
+
     testWidgets('nothing shouts before the first save; a good name comes back trimmed', (
       tester,
     ) async {

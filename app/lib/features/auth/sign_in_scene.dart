@@ -8,6 +8,7 @@ import '../../api/life_tree.dart';
 import '../../api/models.dart';
 import '../../auth/auth_service.dart';
 import '../../theme/tokens.dart';
+import '../../widgets/keep_all.dart';
 import '../../l10n/l10n.dart';
 import '../../auth/google_mark.dart';
 import 'landing_page.dart';
@@ -306,15 +307,17 @@ class _SignInSceneState extends State<SignInScene> {
             Text(context.l10n.checkInbox, style: theme.headlineMedium),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              inbox
-                  ? context.l10n.confirmLinkSent(_email.text.trim())
-                  : context.l10n.resetLinkSent(_email.text.trim()),
+              keepAll(
+                inbox
+                    ? context.l10n.confirmLinkSent(_email.text.trim())
+                    : context.l10n.resetLinkSent(_email.text.trim()),
+              ),
               style: theme.bodyMedium?.copyWith(color: AppColors.textSecondary),
             ),
             if (inbox) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(
-                context.l10n.confirmNotArrived,
+                keepAll(context.l10n.confirmNotArrived),
                 style: theme.bodySmall?.copyWith(color: AppColors.textSecondary),
               ),
               TextButton(

@@ -10,10 +10,10 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get auditLengthMenu => '감사 길이';
+  String get auditLengthMenu => '심사 길이';
 
   @override
-  String get auditLengthTitle => '감사를 얼마나 길게 할까요?';
+  String get auditLengthTitle => '심사를 얼마나 길게 할까요?';
 
   @override
   String get auditLengthShort => '짧게';
@@ -1161,7 +1161,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devPanel => '개발자';
 
   @override
-  String get devTitle => '감사 검토';
+  String get devTitle => '심사 검토';
 
   @override
   String get statProgress => '진행률';
@@ -1173,7 +1173,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devJudging => '판정 정확도';
 
   @override
-  String get devOverall => '감사 개요';
+  String get devOverall => '심사 개요';
 
   @override
   String get devAgreement => '일치율';
@@ -1194,7 +1194,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devReviewed => '검토함';
 
   @override
-  String get devAudits => '감사 수';
+  String get devAudits => '심사 수';
 
   @override
   String get devPassRate => '통과율';
@@ -1206,7 +1206,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devGapsPerFail => '불통과당 빈틈';
 
   @override
-  String get devAnswers => '감사당 답변 수';
+  String get devAnswers => '심사당 답변 수';
 
   @override
   String get devChallenged => '재검토됨';
@@ -1218,7 +1218,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devGaveAnswer => '답을 알려줌';
 
   @override
-  String get devNoAudits => '끝난 감사가 아직 없어요.';
+  String get devNoAudits => '끝난 심사가 아직 없어요.';
 
   @override
   String get devTranscript => '대화 기록';
@@ -1227,20 +1227,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devRefresh => '새로고침';
 
   @override
-  String get devTabAudits => '감사';
+  String get devTabAudits => '심사';
 
   @override
   String get devTabVoice => '음성 비용';
 
   @override
   String get devVoiceHint =>
-      '정가 기준입니다. GPT-Live 세션은 열려 있는 초 단위로 과금됩니다. 차례대로 진행하는 감사는 받아쓰기가 보고한 초 단위로 과금되고, 답을 읽어 주는 음성 합성(오디오 길이로 추정)이 더해집니다. 감사 세션마다 또 하나의 호출, 즉 세션 동안의 Auditor 호출도 포함합니다. Realtime 가이드는 토큰으로 과금되며(침묵은 무료) 받아쓰기가 더해집니다. 각 세션 옆에 다른 음성이었을 때의 비용을 표시합니다.';
+      '정가 기준입니다. GPT-Live 세션은 열려 있는 초 단위로 과금됩니다. 차례대로 진행하는 심사는 받아쓰기가 보고한 초 단위로 과금되고, 답을 읽어 주는 음성 합성(오디오 길이로 추정)이 더해집니다. 심사 세션마다 또 하나의 호출, 즉 세션 동안의 Auditor 호출도 포함합니다. Realtime 가이드는 토큰으로 과금되며(침묵은 무료) 받아쓰기가 더해집니다. 각 세션 옆에 다른 음성이었을 때의 비용을 표시합니다.';
 
   @override
   String get devVoiceGuide => '홈 가이드';
 
   @override
-  String get devVoiceAudits => '감사';
+  String get devVoiceAudits => '심사';
 
   @override
   String get devVoiceSessions => '세션';
@@ -1317,7 +1317,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lifeWeight => '체중';
 
   @override
-  String get lifeAudits => '감사';
+  String get lifeAudits => '심사';
 
   @override
   String get lifeOutOf5 => ' / 5';
@@ -1373,7 +1373,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get lifeGroupNoAudits => '감사 없음';
+  String get lifeGroupNoAudits => '심사 없음';
 
   @override
   String lifeGroupFocus(String value) {
@@ -1693,7 +1693,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get knowledgePoints => '지식 포인트';
 
   @override
-  String get knowledgePointsHint => '감사는 매번 이것들을 물어요. 제대로 설명한 건 다시 묻지 않아요.';
+  String get knowledgePointsHint => '심사는 매번 이것들을 물어요. 제대로 설명한 건 다시 묻지 않아요.';
 
   @override
   String get pointHeld => '설명함';
@@ -1745,7 +1745,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devLlmUnpriced => '가격 없음';
 
   @override
-  String get devLlmPerAudit => '감사당';
+  String get devLlmPerAudit => '심사당';
 
   @override
   String get devLlmByModel => '모델별';
@@ -1757,10 +1757,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devNoLlm => '아직 기록된 모델 호출이 없습니다.';
 
   @override
-  String get devVoiceAuditLive => '감사 (GPT-Live)';
+  String get devVoiceAuditLive => '심사 (GPT-Live)';
 
   @override
-  String get devVoiceAuditTurns => '감사 (차례대로)';
+  String get devVoiceAuditTurns => '심사 (차례대로)';
 
   @override
   String get devVoicePerSession => '세션당';
@@ -1781,10 +1781,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devVoiceGuideBackend => '가이드: 백엔드';
 
   @override
-  String get devVoiceAuditVoice => '감사: 음성';
+  String get devVoiceAuditVoice => '심사: 음성';
 
   @override
-  String get devVoiceAuditBackend => '감사: Auditor';
+  String get devVoiceAuditBackend => '심사: Auditor';
 
   @override
   String get devVoiceOtherCall => '또 하나의 호출';
@@ -1793,7 +1793,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get voiceGuide => '홈 가이드 음성';
 
   @override
-  String get voiceAudit => '감사 음성';
+  String get voiceAudit => '심사 음성';
 
   @override
   String get voiceTurns => '차례대로';
@@ -1823,7 +1823,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get devLearnerAbilityNow => '현재 능력';
 
   @override
-  String get devLearnerRecent => '최근 감사';
+  String get devLearnerRecent => '최근 심사';
 
   @override
   String get devLearnerAbility => '능력';
@@ -1847,7 +1847,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String devAuditCount(int count) {
-    return '감사 $count회';
+    return '심사 $count회';
   }
 
   @override
@@ -1861,11 +1861,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String devBrierHint(int count) {
-    return '감사 $count회의 Brier 점수, 낮을수록 좋아요';
+    return '심사 $count회의 Brier 점수, 낮을수록 좋아요';
   }
 
   @override
-  String get devRejudge => '이전 감사 다시 판정';
+  String get devRejudge => '이전 심사 다시 판정';
 
   @override
   String devRejudgeStatus(String version, int judged, int changed, int left) {
@@ -1896,10 +1896,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get depthDeeper => '한 단계 더 깊이';
 
   @override
-  String get devAuditStyles => '감사 스타일';
+  String get devAuditStyles => '심사 스타일';
 
   @override
-  String get devStyleAudits => '회 감사';
+  String get devStyleAudits => '회 심사';
 
   @override
   String get devStyleReward => '평균 보상';

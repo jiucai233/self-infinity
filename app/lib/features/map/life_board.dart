@@ -131,6 +131,9 @@ class _LifeBoardState extends State<LifeBoard> {
 
   // -- constellation ----------------------------------------------------------
 
+  /// Above the legend's button, on a phone.
+  static const double _zoomBottom = AppSpacing.lg + 64;
+
   Widget _night(BuildContext context, LifeTree tree) {
     final identity = context.select<ProfileController, String>((p) => p.profile.identity);
     final theme = Theme.of(context).textTheme;
@@ -143,6 +146,13 @@ class _LifeBoardState extends State<LifeBoard> {
         child: LayoutBuilder(
           builder: (context, box) {
             final narrow = box.maxWidth < 720;
+            // Upright, the zoom bar stands between the next nodes (two lines of
+            // text on top) and the legend; a panel too short for that (200% text,
+            // the keyboard up) leaves zooming to two fingers.
+            final zoomFits =
+                !narrow ||
+                box.maxHeight >=
+                    56 + 24 + MediaQuery.textScalerOf(context).scale(62) + _zoomBottom + 3 * 48;
             return Stack(
               children: [
                 Positioned.fill(
@@ -200,17 +210,18 @@ class _LifeBoardState extends State<LifeBoard> {
                     ),
                   ),
                 ),
-                Positioned(
-                  right: AppSpacing.lg,
-                  bottom: narrow ? AppSpacing.lg + 64 : AppSpacing.lg,
-                  child: _ZoomButtons(
-                    // Upright on a phone: beside her line, never over it.
-                    upright: narrow,
-                    onZoomIn: () => _sky.currentState?.zoomStep(1.5),
-                    onZoomOut: () => _sky.currentState?.zoomStep(1 / 1.5),
-                    onReset: () => _sky.currentState?.resetView(),
+                if (zoomFits)
+                  Positioned(
+                    right: AppSpacing.lg,
+                    bottom: narrow ? _zoomBottom : AppSpacing.lg,
+                    child: _ZoomButtons(
+                      // Upright on a phone: beside her line, never over it.
+                      upright: narrow,
+                      onZoomIn: () => _sky.currentState?.zoomStep(1.5),
+                      onZoomOut: () => _sky.currentState?.zoomStep(1 / 1.5),
+                      onReset: () => _sky.currentState?.resetView(),
+                    ),
                   ),
-                ),
                 if (tree.isEmpty)
                   Positioned(
                     left: 0,
@@ -293,12 +304,19 @@ class _LifeBoardState extends State<LifeBoard> {
         children: [
           if (map != null)
             Positioned.fill(
+              // Inside the border and its corners.
+              left: 1,
+              right: 1,
+              bottom: 1,
               top: stacked ? 100 : 56,
-              child: SkillGraphView(
-                key: ValueKey('graph-${map.course.id}'),
-                map: map,
-                failed: failed,
-                onOpen: (id) => context.go(AppRoutes.skill(id)),
+              child: ClipRRect(
+                borderRadius: BorderRadius.vertical(bottom: AppRadius.panelBorder.bottomLeft),
+                child: SkillGraphView(
+                  key: ValueKey('graph-${map.course.id}'),
+                  map: map,
+                  failed: failed,
+                  onOpen: (id) => context.go(AppRoutes.skill(id)),
+                ),
               ),
             ),
           Positioned(

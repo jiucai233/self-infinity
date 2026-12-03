@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../../theme/tokens.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/touch.dart';
+import '../../widgets/keep_all.dart';
 
 /// How an [InlineEditField] is drawn.
 enum InlineEditVariant {
@@ -242,7 +243,7 @@ class _InlineEditFieldState extends State<InlineEditField> {
               children: [
                 Expanded(
                   child: Text(
-                    empty ? widget.placeholder : widget.value,
+                    keepAll(empty ? widget.placeholder : widget.value),
                     maxLines: widget.displayLines ?? widget.maxLines,
                     overflow: TextOverflow.ellipsis,
                     style: empty ? style.copyWith(color: AppColors.textTertiary) : style,

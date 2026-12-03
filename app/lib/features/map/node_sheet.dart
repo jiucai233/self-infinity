@@ -110,7 +110,15 @@ class NodeSheet extends StatelessWidget {
                 ),
               ),
               header,
-              Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: body),
+              // The sheet's right edge is nearer for the close button's sake; the
+              // rest keeps the same room on both sides.
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: AppSpacing.xs,
+                  right: AppSpacing.xl - AppSpacing.md,
+                ),
+                child: body,
+              ),
             ],
           ),
         ),
