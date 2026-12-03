@@ -1054,6 +1054,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewFrontPage => '查看首页';
 
   @override
+  String get treeMapLabel => '人生树的图。节点列表在“大纲”里。';
+
+  @override
   String get viewOutline => '大纲';
 
   @override
@@ -1522,6 +1525,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nodeTitleLabel => '名称';
+
+  @override
+  String get nodeNameRequired => '请输入名称。';
 
   @override
   String get nodeDescriptionLabel => '包含什么';

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../theme/tokens.dart';
 import 'avatar_atlas.dart';
+import 'motion.dart';
 
 /// How the avatar looks (`docs/ux-chat.md` Section 3).
 enum AvatarMood { smile, neutral, stern, angry, happy }
@@ -209,7 +210,20 @@ class _AvatarState extends State<Avatar> with SingleTickerProviderStateMixin {
   Timer? _sleepTimer;
   bool _sleeping = false;
 
-  bool get _animate => widget.animate ?? Avatar.animationsEnabled;
+  /// The OS asks for less motion: she holds a still picture.
+  bool _reduced = false;
+
+  bool get _animate => (widget.animate ?? Avatar.animationsEnabled) && !_reduced;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = systemReducesMotion(context);
+    if (reduced == _reduced) return;
+    _reduced = reduced;
+    _sleeping = false;
+    _sync(null);
+  }
 
   bool get _waving => widget.state == AvatarState.idle && widget.wave;
 

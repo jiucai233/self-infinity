@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../theme/tokens.dart';
 import '../../l10n/l10n.dart';
+import '../../widgets/touch.dart';
 
 /// How an [InlineEditField] is drawn.
 enum InlineEditVariant {
@@ -230,7 +231,9 @@ class _InlineEditFieldState extends State<InlineEditField> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => setState(_open),
-          child: Padding(
+          child: Container(
+            constraints: BoxConstraints(minHeight: targetSize(context)),
+            alignment: Alignment.centerLeft,
             padding: EdgeInsets.symmetric(
               vertical: widget.variant == InlineEditVariant.line ? 4 : 2,
             ),

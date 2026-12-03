@@ -241,7 +241,10 @@ void main() {
       expect(pill.color, AppColors.surfaceHigh);
       expect((pill.border! as Border).top.color, Colors.transparent);
       expect(pill.boxShadow, isNull);
-      expect(tester.getSize(find.byKey(const Key('send'))), const Size(36, 36));
+      // Drawn 36; a finger has 48 (a desktop keeps 36: desktop_sizes_test).
+      expect(tester.getSize(find.byKey(const Key('send'))), const Size(48, 48));
+      final disc = find.descendant(of: find.byKey(const Key('send')), matching: find.byType(DecoratedBox));
+      expect(tester.getSize(disc.first), const Size(36, 36));
     });
 
     testWidgets('focusing the field draws a blue 1 px edge', (tester) async {

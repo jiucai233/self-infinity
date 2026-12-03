@@ -300,7 +300,7 @@ class _OnboardingSceneState extends State<OnboardingScene> {
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 640),
                         child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 240),
+                          duration: motionDuration(context, const Duration(milliseconds: 240)),
                           switchInCurve: Curves.easeOutCubic,
                           transitionBuilder: (child, a) => FadeTransition(
                             opacity: a,

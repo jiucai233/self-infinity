@@ -68,7 +68,7 @@ class NodeSheet extends StatelessWidget {
         IconButton(
           key: const Key('node-sheet-close'),
           tooltip: context.l10n.close,
-          visualDensity: VisualDensity.compact,
+          visualDensity: Theme.of(context).visualDensity,
           icon: const Icon(Icons.close_rounded, size: 18),
           onPressed: onClose,
         ),
@@ -301,11 +301,33 @@ class _SkillBody extends StatefulWidget {
 }
 
 class _SkillBodyState extends State<_SkillBody> {
-  late final Future<SkillOverview>? _overview = _load();
+  /// The skill's overview: asked once for each node, again only on `Try again`.
+  /// [FutureBuilder] drops the answer of a future it no longer holds, so a
+  /// slow first answer cannot overwrite a retry's (nor a disposed sheet).
+  late Future<SkillOverview>? _overview = _load();
 
   Future<SkillOverview>? _load() {
     final id = widget.node.skillId;
     return id == null ? null : context.read<SelfInfinityApi>().getSkillOverview(id);
+  }
+
+  @override
+  void didUpdateWidget(_SkillBody old) {
+    super.didUpdateWidget(old);
+    // Another node must not show this one's overview (the sheet is also keyed
+    // by node, so this is a second line of defence).
+    if (old.node.skillId != widget.node.skillId) _overview = _load();
+  }
+
+  /// A second tap before the page is drawn again is the same tap.
+  bool _retried = false;
+
+  void _retry() {
+    if (_retried) return;
+    _retried = true;
+    setState(() {
+      _overview = _load();
+    });
   }
 
   /// The course's name (its root's title), unless this is the course itself.
@@ -320,6 +342,7 @@ class _SkillBodyState extends State<_SkillBody> {
 
   @override
   Widget build(BuildContext context) {
+    _retried = false;
     final n = widget.node;
     final theme = Theme.of(context).textTheme;
     final lessons = context.select<StageController, List<Principle>>(
@@ -331,7 +354,12 @@ class _SkillBodyState extends State<_SkillBody> {
     return FutureBuilder<SkillOverview>(
       future: _overview,
       builder: (context, snap) {
-        final overview = snap.data;
+        // The snapshot keeps the last data/error while a new future runs, so
+        // only a finished one counts: a retry shows loading, not the old error.
+        final done = _overview != null && snap.connectionState == ConnectionState.done;
+        final failed = done && snap.hasError;
+        final overview = done && !failed ? snap.data : null;
+        final loading = _overview != null && overview == null && !failed;
         final audits =
             overview?.audits.where((a) => a.status != AuditStatus.active).toList() ?? const [];
         final best = audits
@@ -366,25 +394,32 @@ class _SkillBodyState extends State<_SkillBody> {
             if (n.kind == LifeKind.course)
               _CourseProgress(node: n, tree: widget.tree, onOutline: widget.onOutline),
             if (n.skillId != null)
+              // Best and attempts come from the overview: they are left out
+              // until it is here, never shown as 0 or "—" while unknown.
               _Numbers([
-                (context.l10n.best, best == null ? '—' : '$best'),
-                (context.l10n.attempts, '${audits.length}'),
+                if (overview != null) ...[
+                  (context.l10n.best, best == null ? '—' : '$best'),
+                  (context.l10n.attempts, '${audits.length}'),
+                ],
                 (context.l10n.lessons, '${lessons.length}'),
               ]),
             if (n.skillId != null) ...[
               _SectionLabel(context.l10n.auditHistory),
-              if (snap.hasError)
-                Text(
-                  snap.error is ApiException
-                      ? (snap.error! as ApiException).userMessage
-                      : context.l10n.somethingWentWrongShort,
-                  style: theme.bodySmall?.copyWith(color: AppColors.danger),
+              if (failed)
+                _HistoryError(error: snap.error!, onRetry: _retry)
+              else if (loading)
+                LinearProgressIndicator(
+                  key: const Key('node-sheet-loading'),
+                  semanticsLabel: context.l10n.loading,
+                  minHeight: 2,
+                  color: AppColors.textTertiary,
+                  backgroundColor: AppColors.surfaceHigh,
                 )
-              else if (overview == null)
-                const LinearProgressIndicator(minHeight: 2)
               else if (audits.isEmpty)
                 Text(
-                  context.l10n.noAuditsYet,
+                  // Only finished audits are listed: one that is still open
+                  // is said to be, not "none".
+                  overview!.audits.isEmpty ? context.l10n.noAuditsYet : context.l10n.auditInProgress,
                   key: const Key('node-sheet-no-audits'),
                   style: theme.bodyMedium?.copyWith(color: AppColors.textTertiary),
                 )
@@ -406,6 +441,39 @@ class _SkillBodyState extends State<_SkillBody> {
           ],
         );
       },
+    );
+  }
+}
+
+/// The history could not be loaded: what went wrong, in a line, and a button
+/// that asks once more (a compact [ErrorView]).
+class _HistoryError extends StatelessWidget {
+  const _HistoryError({required this.error, required this.onRetry});
+
+  final Object error;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      key: const Key('node-sheet-error'),
+      children: [
+        Expanded(
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              ErrorView.messageFor(error),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.danger),
+            ),
+          ),
+        ),
+        TextButton.icon(
+          key: const Key('node-sheet-retry'),
+          onPressed: onRetry,
+          icon: const Icon(Icons.refresh_rounded, size: 18),
+          label: Text(context.l10n.tryAgain),
+        ),
+      ],
     );
   }
 }
@@ -526,20 +594,23 @@ class _CourseProgress extends StatelessWidget {
                     for (final g in goals) PopupMenuItem(value: g.id, child: Text(g.title)),
                     PopupMenuItem(value: -1, child: Text(context.l10n.sideQuestNone)),
                   ],
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          current?.title ?? context.l10n.sideQuest,
-                          key: const Key('course-goal'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.labelLarge,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: targetSize(context)),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            current?.title ?? context.l10n.sideQuest,
+                            key: const Key('course-goal'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.labelLarge,
+                          ),
                         ),
-                      ),
-                      const Icon(Icons.expand_more_rounded, size: 18),
-                    ],
+                        const Icon(Icons.expand_more_rounded, size: 18),
+                      ],
+                    ),
                   ),
                 ),
                 TextButton(

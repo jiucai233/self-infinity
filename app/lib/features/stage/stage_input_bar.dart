@@ -167,7 +167,9 @@ class _StageInputBarState extends State<StageInputBar> {
                 borderRadius: AppRadius.chipBorder,
               ),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 6, 6, 6),
+                padding: fingerSized(context)
+                    ? const EdgeInsets.only(left: 10)
+                    : const EdgeInsets.fromLTRB(10, 6, 6, 6),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -197,16 +199,20 @@ class _StageInputBarState extends State<StageInputBar> {
                         ),
                       )
                     else
-                      InkResponse(
-                        key: Key('attachment-remove-${a.id}'),
-                        onTap: a.onRemove,
-                        radius: 14,
-                        child: const Padding(
-                          padding: EdgeInsets.all(4),
-                          child: Icon(
-                            Icons.close_rounded,
-                            size: 16,
-                            color: AppColors.textSecondary,
+                      Semantics(
+                        button: true,
+                        label: MaterialLocalizations.of(context).deleteButtonTooltip,
+                        child: InkResponse(
+                          key: Key('attachment-remove-${a.id}'),
+                          onTap: a.onRemove,
+                          radius: 14,
+                          child: SizedBox.square(
+                            dimension: targetSize(context, 24),
+                            child: const Icon(
+                              Icons.close_rounded,
+                              size: 16,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
                       ),

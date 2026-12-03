@@ -31,11 +31,15 @@ class _LessonCardState extends State<LessonCard> with SingleTickerProviderStateM
     duration: LessonCard.flipDuration,
   );
 
-  bool get _animate => widget.animate ?? Avatar.animationsEnabled;
+  bool get _animate => (widget.animate ?? Avatar.animationsEnabled) && !systemReducesMotion(context);
+
+  bool _started = false;
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
     if (_animate) {
       _flip.forward();
     } else {

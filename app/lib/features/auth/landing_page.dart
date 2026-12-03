@@ -1394,11 +1394,20 @@ class _HoverTextState extends State<_HoverText> {
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
-        child: AnimatedOpacity(
-          opacity: _hover ? 0.6 : 1,
-          duration: const Duration(milliseconds: 150),
-          child: Text(widget.label, style: widget.style),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: targetSize(context)),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: AnimatedOpacity(
+              opacity: _hover ? 0.6 : 1,
+              duration: const Duration(milliseconds: 150),
+              child: Text(widget.label, style: widget.style),
+            ),
+          ),
         ),
       ),
     ),
@@ -1464,7 +1473,10 @@ class _MobileMenu extends StatelessWidget {
             children: [
               for (final (label, screen) in links)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                  // The links are 48 high for a finger: less room between them.
+                  padding: EdgeInsets.only(
+                    bottom: fingerSized(context) ? AppSpacing.xs : AppSpacing.lg,
+                  ),
                   child: _HoverText(label: label, style: style, onTap: () => onLink(screen)),
                 ),
               const SizedBox(height: AppSpacing.lg),
@@ -1514,10 +1526,18 @@ class _LanguageMenu extends StatelessWidget {
             ),
           ),
       ],
-      child: Padding(
+      child: Container(
+        // On a phone, a finger's width and height around the globe.
+        constraints: compact
+            ? const BoxConstraints(
+                minWidth: kMinInteractiveDimension,
+                minHeight: kMinInteractiveDimension,
+              )
+            : null,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.language_rounded, size: compact ? 22 : 18, color: color),
             if (!compact) ...[
@@ -1716,7 +1736,9 @@ class _CirclePillState extends State<_CirclePill> {
             customBorder: const StadiumBorder(),
             onTap: widget.onTap,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(5, 5, AppSpacing.xl, 5),
+              padding: fingerSized(context)
+                  ? const EdgeInsets.fromLTRB(6, 6, AppSpacing.xl, 6)
+                  : const EdgeInsets.fromLTRB(5, 5, AppSpacing.xl, 5),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -1735,7 +1757,7 @@ class _CirclePillState extends State<_CirclePill> {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
-                  Text(widget.label, style: theme.labelLarge?.copyWith(color: ink)),
+                  Flexible(child: Text(widget.label, style: theme.labelLarge?.copyWith(color: ink))),
                 ],
               ),
             ),

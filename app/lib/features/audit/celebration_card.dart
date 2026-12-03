@@ -106,12 +106,20 @@ class _CelebrationCardState extends State<CelebrationCard> with SingleTickerProv
     duration: const Duration(milliseconds: 1100),
   );
 
-  bool get _animate => widget.animate ?? Avatar.animationsEnabled;
+  bool get _animate => (widget.animate ?? Avatar.animationsEnabled) && !systemReducesMotion(context);
+
+  bool _started = false;
 
   @override
-  void initState() {
-    super.initState();
-    if (_animate) _controller.forward();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (_animate) {
+      _controller.forward();
+    } else {
+      _controller.value = 1; // at its end, should the setting be turned off while it shows
+    }
   }
 
   @override
@@ -476,7 +484,8 @@ class _UnlockedChip extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
+        child: Container(
+          constraints: BoxConstraints(minHeight: targetSize(context)),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,

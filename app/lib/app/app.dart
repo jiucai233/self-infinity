@@ -138,7 +138,9 @@ class _SelfInfinityAppState extends State<SelfInfinityApp> {
   bool _signUpNext = false;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ReduceMotionScope(child: _accounts());
+
+  Widget _accounts() {
     return ChangeNotifierProvider<LocaleController>.value(
       value: _locale,
       child: ListenableBuilder(

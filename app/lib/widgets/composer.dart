@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import 'dictation_button.dart';
 import 'morph_icon.dart';
+import 'touch.dart';
 
 /// What sits in front of the text.
 enum ComposerLeading {
@@ -126,7 +127,12 @@ class _ComposerState extends State<Composer> {
               constraints: const BoxConstraints(minHeight: Composer.barHeight),
               padding: EdgeInsets.only(
                 left: attach ? AppSpacing.sm : AppSpacing.xl,
-                right: sends && w.showSend ? AppSpacing.sm : AppSpacing.xl,
+                // The send key's finger-sized room takes the place of its margin.
+                right: !sends || !w.showSend
+                    ? AppSpacing.xl
+                    : fingerSized(context)
+                    ? 2
+                    : AppSpacing.sm,
               ),
               decoration: BoxDecoration(
                 color: AppColors.surfaceHigh,
@@ -195,7 +201,7 @@ class _ComposerState extends State<Composer> {
                     ),
                   ),
                   if (sends && w.showSend) ...[
-                    const SizedBox(width: AppSpacing.sm),
+                    SizedBox(width: fingerSized(context) ? 2 : AppSpacing.sm),
                     _inBand(
                       ListenableBuilder(
                         listenable: w.controller,
@@ -314,21 +320,27 @@ class ComposerSendButton extends StatelessWidget {
             button: true,
             enabled: on,
             label: tooltip,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: on ? AppColors.primary : AppColors.outline,
-                shape: BoxShape.circle,
-              ),
-              child: SizedBox.square(
-                dimension: 36,
-                child: Center(
-                  child: MorphIcon(
-                    key: const Key('send-icon'),
-                    from: MorphShapes.arrow,
-                    to: MorphShapes.ring,
-                    morphed: busy,
-                    spin: true,
-                    color: on ? AppColors.onAccent : AppColors.textTertiary,
+            // The disc is drawn 36; the hit area is 48 for a finger.
+            child: SizedBox.square(
+              dimension: targetSize(context, 36),
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: on ? AppColors.primary : AppColors.outline,
+                    shape: BoxShape.circle,
+                  ),
+                  child: SizedBox.square(
+                    dimension: 36,
+                    child: Center(
+                      child: MorphIcon(
+                        key: const Key('send-icon'),
+                        from: MorphShapes.arrow,
+                        to: MorphShapes.ring,
+                        morphed: busy,
+                        spin: true,
+                        color: on ? AppColors.onAccent : AppColors.textTertiary,
+                      ),
+                    ),
                   ),
                 ),
               ),

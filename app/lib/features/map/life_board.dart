@@ -155,7 +155,8 @@ class _LifeBoardState extends State<LifeBoard> {
                 ),
                 Positioned(
                   left: AppSpacing.lg,
-                  top: AppSpacing.lg,
+                  // Its hit area is 6 taller than its track, above and below.
+                  top: AppSpacing.lg - 6,
                   child: _ViewToggle(view: _view, dark: true, onChanged: _setView),
                 ),
                 if (identity.isNotEmpty && !narrow)
@@ -203,6 +204,8 @@ class _LifeBoardState extends State<LifeBoard> {
                   right: AppSpacing.lg,
                   bottom: narrow ? AppSpacing.lg + 64 : AppSpacing.lg,
                   child: _ZoomButtons(
+                    // Upright on a phone: beside her line, never over it.
+                    upright: narrow,
                     onZoomIn: () => _sky.currentState?.zoomStep(1.5),
                     onZoomOut: () => _sky.currentState?.zoomStep(1 / 1.5),
                     onReset: () => _sky.currentState?.resetView(),
@@ -233,7 +236,7 @@ class _LifeBoardState extends State<LifeBoard> {
                         maxHeight: box.maxHeight * (narrow ? 0.72 : 1) - 2 * AppSpacing.lg - 12,
                       ),
                       child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 220),
+                        duration: motionDuration(context, const Duration(milliseconds: 220)),
                         switchInCurve: Curves.easeOutCubic,
                         transitionBuilder: (child, a) => FadeTransition(
                           opacity: a,
@@ -301,14 +304,14 @@ class _LifeBoardState extends State<LifeBoard> {
           Positioned(
             left: AppSpacing.lg,
             right: AppSpacing.lg,
-            top: AppSpacing.md,
+            top: AppSpacing.md - 6,
             child: Flex(
               direction: stacked ? Axis.vertical : Axis.horizontal,
               mainAxisSize: stacked ? MainAxisSize.min : MainAxisSize.max,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: stacked ? CrossAxisAlignment.start : CrossAxisAlignment.center,
               children: [
                 _ViewToggle(view: _view, dark: false, onChanged: _setView),
-                const SizedBox(width: AppSpacing.lg, height: AppSpacing.sm),
+                const SizedBox(width: AppSpacing.lg, height: AppSpacing.sm - 6),
                 _flexIf(
                   !stacked,
                   SingleChildScrollView(
@@ -372,44 +375,78 @@ class _ViewToggle extends StatelessWidget {
     final track = dark ? AppColors.nightHigh : AppColors.surfaceHigh;
     final thumb = dark ? AppColors.nightText : AppColors.primary;
     final on = dark ? AppColors.night : AppColors.onAccent;
-    final off = dark ? AppColors.nightLine : AppColors.textSecondary;
+    final off = dark ? AppColors.nightHint : AppColors.textSecondary;
     Widget item(_View v, String label) {
       final active = v == view;
-      return GestureDetector(
-        key: Key('view-${v.name}'),
-        onTap: () => onChanged(v),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(
-            color: active ? thumb : track,
-            borderRadius: AppRadius.pillBorder,
+      return Flexible(
+        child: GestureDetector(
+          key: Key('view-${v.name}'),
+          behavior: HitTestBehavior.opaque, // the room around the pill too
+          onTap: () => onChanged(v),
+          // The pill is drawn 30 high; the hit area is 48 (the track shows through).
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+            child: Center(
+              widthFactor: 1,
+              child: Padding(
+                // Scaled-up text: the hit area and the track grow with the pill.
+                padding: const EdgeInsets.symmetric(vertical: 9),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: active ? thumb : track,
+                    borderRadius: AppRadius.pillBorder,
+                  ),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.labelMedium?.copyWith(color: active ? on : off),
+                  ),
+                ),
+              ),
+            ),
           ),
-          child: Text(label, style: theme.labelMedium?.copyWith(color: active ? on : off)),
         ),
       );
     }
 
-    return DecoratedBox(
-      decoration: BoxDecoration(color: track, borderRadius: AppRadius.pillBorder),
-      child: Padding(
-        padding: const EdgeInsets.all(3),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            item(_View.constellation, context.l10n.viewTree),
-            item(_View.outline, context.l10n.viewOutline),
-          ],
+    return Stack(
+      children: [
+        // The track: 3 around the pill.
+        Positioned.fill(
+          top: 6,
+          bottom: 6,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: track, borderRadius: AppRadius.pillBorder),
+          ),
         ),
-      ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 3),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              item(_View.constellation, context.l10n.viewTree),
+              item(_View.outline, context.l10n.viewOutline),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
 
 /// Zoom in, zoom out and back to the start, on the night panel.
 class _ZoomButtons extends StatelessWidget {
-  const _ZoomButtons({required this.onZoomIn, required this.onZoomOut, required this.onReset});
+  const _ZoomButtons({
+    required this.upright,
+    required this.onZoomIn,
+    required this.onZoomOut,
+    required this.onReset,
+  });
 
+  final bool upright;
   final VoidCallback onZoomIn;
   final VoidCallback onZoomOut;
   final VoidCallback onReset;
@@ -421,7 +458,7 @@ class _ZoomButtons extends StatelessWidget {
       key: Key(key),
       tooltip: tip,
       onPressed: onTap,
-      visualDensity: VisualDensity.compact,
+      visualDensity: Theme.of(context).visualDensity,
       iconSize: 18,
       color: AppColors.nightText,
       icon: Icon(icon),
@@ -429,7 +466,10 @@ class _ZoomButtons extends StatelessWidget {
     return DecoratedBox(
       key: const Key('night-zoom'),
       decoration: BoxDecoration(color: AppColors.nightHigh, borderRadius: AppRadius.pillBorder),
-      child: Row(
+      child: Flex(
+        direction: upright ? Axis.vertical : Axis.horizontal,
+        // Upright, `+` is on top.
+        verticalDirection: VerticalDirection.up,
         mainAxisSize: MainAxisSize.min,
         children: [
           button('zoom-out', Icons.remove_rounded, l.zoomOut, onZoomOut),
@@ -563,7 +603,7 @@ class _LegendButton extends StatelessWidget {
           tooltip: context.l10n.legend,
           isSelected: open,
           onPressed: onToggle,
-          visualDensity: VisualDensity.compact,
+          visualDensity: Theme.of(context).visualDensity,
           color: dark ? AppColors.nightText : null,
           style: dark
               ? IconButton.styleFrom(

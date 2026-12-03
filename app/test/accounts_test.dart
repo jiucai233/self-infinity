@@ -287,7 +287,9 @@ void main() {
       expect(find.text('Wrong email or password.'), findsOneWidget);
       expect(auth.signedIn, isFalse);
       // The password field has the focus back, its text selected, and takes a new one.
-      final field = tester.widget<TextField>(key('auth-password'));
+      final field = tester.widget<TextField>(
+        find.descendant(of: key('auth-password'), matching: find.byType(TextField)),
+      );
       expect(field.focusNode!.hasFocus, isTrue);
       expect(field.controller!.selection, const TextSelection(baseOffset: 0, extentOffset: 9));
       await enter(tester, 'auth-password', 'right-one');
@@ -369,7 +371,7 @@ void main() {
 
       await enter(tester, 'new-password', '123');
       await tapKey(tester, 'save-password');
-      expect(key('set-password-error'), findsOneWidget);
+      expect(find.text('Use at least 6 characters for your password.'), findsOneWidget);
 
       await enter(tester, 'new-password', 'brand-new');
       await tapKey(tester, 'save-password');

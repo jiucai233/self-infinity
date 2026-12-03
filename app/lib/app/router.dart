@@ -63,12 +63,20 @@ int _depthOf(Uri uri) {
 }
 
 /// How long a scene change takes (instant while [Avatar.animationsEnabled] is
-/// off, as in widget tests).
+/// off, as in widget tests, and under the OS's reduce motion).
 const Duration kSceneTransition = Duration(milliseconds: 220);
 
 /// A scene appears with a fade and a slight slide (about 220 ms); [forward] is
 /// false when it was reached by going back, then it slides the other way.
-Page<void> _scenePage(GoRouterState state, Widget child, {required bool forward}) {
+///
+/// With the OS's reduce-motion on, the change is instant, both ways.
+Page<void> _scenePage(
+  BuildContext context,
+  GoRouterState state,
+  Widget child, {
+  required bool forward,
+}) {
+  final still = motionReduced(context);
   final slide = Tween<Offset>(
     begin: Offset(0, forward ? 0.02 : -0.02),
     end: Offset.zero,
@@ -79,12 +87,16 @@ Page<void> _scenePage(GoRouterState state, Widget child, {required bool forward}
     // leaves out the back arrow on a phone's tab pages).
     name: state.uri.path,
     child: child,
-    transitionDuration: Avatar.animationsEnabled ? kSceneTransition : Duration.zero,
-    reverseTransitionDuration: Avatar.animationsEnabled ? kSceneTransition : Duration.zero,
-    transitionsBuilder: (context, animation, secondaryAnimation, child) => FadeTransition(
-      opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
-      child: SlideTransition(position: animation.drive(slide), child: child),
-    ),
+    transitionDuration: still ? Duration.zero : kSceneTransition,
+    reverseTransitionDuration: still ? Duration.zero : kSceneTransition,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+        // The setting can change while the page lives: look again.
+        motionReduced(context)
+        ? child
+        : FadeTransition(
+            opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+            child: SlideTransition(position: animation.drive(slide), child: child),
+          ),
   );
 }
 
@@ -92,11 +104,11 @@ Page<void> _scenePage(GoRouterState state, Widget child, {required bool forward}
 /// links).
 GoRouter createRouter({String? initialLocation}) {
   var lastDepth = _depthOf(Uri.parse(initialLocation ?? AppRoutes.home));
-  Page<void> page(GoRouterState state, Widget child) {
+  Page<void> page(BuildContext context, GoRouterState state, Widget child) {
     final depth = _depthOf(state.uri);
     final forward = depth >= lastDepth;
     lastDepth = depth;
-    return _scenePage(state, child, forward: forward);
+    return _scenePage(context, state, child, forward: forward);
   }
 
   return GoRouter(
@@ -112,29 +124,29 @@ GoRouter createRouter({String? initialLocation}) {
 }
 
 /// The scenes, each built into a [Page] by [page].
-List<RouteBase> _sceneRoutes(Page<void> Function(GoRouterState, Widget) page) => [
+List<RouteBase> _sceneRoutes(Page<void> Function(BuildContext, GoRouterState, Widget) page) => [
   GoRoute(
     path: AppRoutes.home,
-    pageBuilder: (context, state) => page(state, const HomeScene()),
+    pageBuilder: (context, state) => page(context, state, const HomeScene()),
   ),
   // The life tree is the home stage since 2026-11-04; old links land there.
   GoRoute(path: AppRoutes.map, redirect: (context, state) => AppRoutes.home),
   GoRoute(
     path: AppRoutes.me,
-    pageBuilder: (context, state) => page(state, const MeScene()),
+    pageBuilder: (context, state) => page(context, state, const MeScene()),
   ),
   GoRoute(
     path: AppRoutes.life,
-    pageBuilder: (context, state) => page(state, const LifeScene()),
+    pageBuilder: (context, state) => page(context, state, const LifeScene()),
   ),
   GoRoute(
     path: '/skill/:skillId',
     pageBuilder: (context, state) {
       final skillId = int.tryParse(state.pathParameters['skillId'] ?? '');
       if (skillId == null) {
-        return page(state, NotFoundScreen(location: state.uri.toString()));
+        return page(context, state, NotFoundScreen(location: state.uri.toString()));
       }
-      return page(state, SkillScene(key: ValueKey('skill-$skillId'), skillId: skillId));
+      return page(context, state, SkillScene(key: ValueKey('skill-$skillId'), skillId: skillId));
     },
   ),
   GoRoute(
@@ -142,10 +154,11 @@ List<RouteBase> _sceneRoutes(Page<void> Function(GoRouterState, Widget) page) =>
     pageBuilder: (context, state) {
       final skillId = int.tryParse(state.pathParameters['skillId'] ?? '');
       if (skillId == null) {
-        return page(state, NotFoundScreen(location: state.uri.toString()));
+        return page(context, state, NotFoundScreen(location: state.uri.toString()));
       }
       final testOut = state.uri.queryParameters['challenge'] == '1';
       return page(
+        context,
         state,
         AuditScene(
           key: ValueKey('audit-$skillId-$testOut'),
@@ -160,9 +173,9 @@ List<RouteBase> _sceneRoutes(Page<void> Function(GoRouterState, Widget) page) =>
     pageBuilder: (context, state) {
       final auditId = int.tryParse(state.pathParameters['auditId'] ?? '');
       if (auditId == null) {
-        return page(state, NotFoundScreen(location: state.uri.toString()));
+        return page(context, state, NotFoundScreen(location: state.uri.toString()));
       }
-      return page(state, ReplayScene(key: ValueKey('replay-$auditId'), auditId: auditId));
+      return page(context, state, ReplayScene(key: ValueKey('replay-$auditId'), auditId: auditId));
     },
   ),
 ];

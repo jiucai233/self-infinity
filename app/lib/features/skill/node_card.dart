@@ -215,7 +215,8 @@ class _SkillNodeBlockState extends State<SkillNodeBlock> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          // The menu's finger-sized box is taller than one line of title.
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: Text(
@@ -252,7 +253,6 @@ class _SkillNodeBlockState extends State<SkillNodeBlock> {
               onPressed: () => setState(() => _open = !_open),
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.textSecondary,
-                visualDensity: VisualDensity.compact,
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -268,7 +268,10 @@ class _SkillNodeBlockState extends State<SkillNodeBlock> {
           ],
         ),
         AnimatedSize(
-          duration: const Duration(milliseconds: 200),
+          // Not Duration.zero: AnimatedSize changes its own size in layout then, and throws.
+          duration: systemReducesMotion(context)
+              ? const Duration(microseconds: 1)
+              : const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,
           alignment: Alignment.topCenter,
           child: _open
@@ -404,9 +407,11 @@ class _AuditRow extends StatelessWidget {
         key: Key('audit-row-${audit.id}'),
         borderRadius: AppRadius.chipBorder,
         onTap: () => context.go(AppRoutes.replay(audit.id)),
-        child: Padding(
+        child: Container(
+          constraints: BoxConstraints(minHeight: targetSize(context)),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(

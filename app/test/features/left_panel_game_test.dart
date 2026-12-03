@@ -389,6 +389,9 @@ void main() {
       expect(find.text('Get today\'s quests →'), findsOneWidget);
 
       await tester.tap(key('toggle-character'));
+      // The phone's touch targets are 48 high now, so the panel scrolls here.
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(key('toggle-today'));
       await tester.tap(key('toggle-today'));
       await tester.pumpAndSettle();
       expect(key('character-sheet'), findsNothing);
@@ -420,6 +423,7 @@ void main() {
       await pumpScene(tester, const HomeScene(), api: api);
       expect(key('daily-quests'), findsNothing);
       expect(find.text("Get today's quests →"), findsOneWidget);
+      await tester.ensureVisible(key('get-quests'));
       await tester.tap(key('get-quests'));
       await tester.pumpAndSettle();
       // The line is queued for the chat and the stage switches to scene 1/5.

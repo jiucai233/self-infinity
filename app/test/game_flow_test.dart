@@ -43,6 +43,7 @@ void main() {
       await api.generateCourse(const GenerateRequest(topic: 'math'));
       await pumpApp(tester, api, initialLocation: '/map');
       expect(find.byType(HomeScene), findsOneWidget);
+      await tester.ensureVisible(key('get-quests'));
       await tester.tap(key('get-quests'));
       await tester.pumpAndSettle();
       expect(find.byType(HomeScene), findsOneWidget);
@@ -66,6 +67,7 @@ void main() {
       final api = SpyApi();
       await api.generateCourse(const GenerateRequest(topic: 'math'));
       await pumpApp(tester, api);
+      await tester.ensureVisible(key('get-quests'));
       await tester.tap(key('get-quests'));
       await tester.pumpAndSettle();
       expect(api.chatMessages, ['What should I do today?']);
@@ -78,6 +80,7 @@ void main() {
     ) async {
       final api = SpyApi();
       await pumpApp(tester, api, initialLocation: '/map');
+      await tester.ensureVisible(key('get-quests'));
       await tester.tap(key('get-quests'));
       await tester.pumpAndSettle();
       expect(

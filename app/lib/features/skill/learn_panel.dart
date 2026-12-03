@@ -699,6 +699,7 @@ Future<void> showLearnSheet(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
+  sheetAnimationStyle: systemReducesMotion(context) ? AnimationStyle.noAnimation : null,
   // Over the tab bar too, so the notes field is never under it.
   useRootNavigator: true,
   showDragHandle: true,

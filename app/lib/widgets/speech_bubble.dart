@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
 import 'avatar.dart';
+import 'motion.dart';
 import 'vocabulary.dart';
 import '../l10n/l10n.dart';
 
@@ -218,25 +219,29 @@ class ThinkingShimmerState extends State<ThinkingShimmer> with SingleTickerProvi
     duration: const Duration(milliseconds: 1500),
   );
 
-  bool get _animate => widget.animate ?? Avatar.animationsEnabled;
+  bool get _animate => (widget.animate ?? Avatar.animationsEnabled) && !systemReducesMotion(context);
 
   /// Whether the gradient is flowing right now.
   bool get flowing => _controller.isAnimating;
 
   @override
-  void initState() {
-    super.initState();
-    if (_animate) _controller.repeat();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
   }
 
-  @override
-  void didUpdateWidget(ThinkingShimmer oldWidget) {
-    super.didUpdateWidget(oldWidget);
+  void _sync() {
     if (_animate) {
       if (!_controller.isAnimating) _controller.repeat();
     } else {
       _controller.stop();
     }
+  }
+
+  @override
+  void didUpdateWidget(ThinkingShimmer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _sync();
   }
 
   @override

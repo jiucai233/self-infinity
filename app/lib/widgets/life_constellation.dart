@@ -106,7 +106,11 @@ class LifeConstellationState extends State<LifeConstellation> with SingleTickerP
       _ticker?.stop();
       _clock.settle();
     } else {
-      _ticker ??= createTicker(_tick)..start();
+      final ticker = _ticker ??= createTicker(_tick);
+      if (!ticker.isActive) {
+        _last = Duration.zero;
+        ticker.start();
+      }
     }
   }
 
@@ -190,25 +194,34 @@ class LifeConstellationState extends State<LifeConstellation> with SingleTickerP
           if (h != _hovered) setState(() => _hovered = h);
         },
         onExit: (_) => setState(() => _hovered = null),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          dragStartBehavior: DragStartBehavior.down,
-          onScaleStart: (_) => _lastScale = 1,
-          onScaleUpdate: (d) {
-            if (d.pointerCount > 1) {
-              zoomBy(d.scale / _lastScale, d.localFocalPoint);
-              _lastScale = d.scale;
-              _clock.pan(d.focalPointDelta);
-            } else {
-              _clock.turn(d.focalPointDelta.dx / 260, d.focalPointDelta.dy / 260);
-            }
-          },
-          onTapUp: (d) {
-            final key = _hit(d.localPosition);
-            final node = key == null ? null : widget.tree.byKey(key);
-            if (node != null) widget.onSelect!(node);
-          },
-          child: paint,
+        // For the screen reader a labelled picture, not a button: the points are
+        // drawn, so a tap there would open whichever one is in the middle. The
+        // Outline has a course's nodes as a list.
+        child: Semantics(
+          container: true,
+          image: true,
+          label: context.l10n.treeMapLabel,
+          child: GestureDetector(
+            excludeFromSemantics: true,
+            behavior: HitTestBehavior.opaque,
+            dragStartBehavior: DragStartBehavior.down,
+            onScaleStart: (_) => _lastScale = 1,
+            onScaleUpdate: (d) {
+              if (d.pointerCount > 1) {
+                zoomBy(d.scale / _lastScale, d.localFocalPoint);
+                _lastScale = d.scale;
+                _clock.pan(d.focalPointDelta);
+              } else {
+                _clock.turn(d.focalPointDelta.dx / 260, d.focalPointDelta.dy / 260);
+              }
+            },
+            onTapUp: (d) {
+              final key = _hit(d.localPosition);
+              final node = key == null ? null : widget.tree.byKey(key);
+              if (node != null) widget.onSelect!(node);
+            },
+            child: paint,
+          ),
         ),
       ),
     );

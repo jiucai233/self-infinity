@@ -21,6 +21,9 @@ class SetPasswordScene extends StatefulWidget {
 
 class _SetPasswordSceneState extends State<SetPasswordScene> {
   final _password = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  // After the first failed save the field re-checks as it is edited.
+  bool _submitted = false;
   bool _busy = false;
   bool _show = false;
   String? _error;
@@ -32,10 +35,13 @@ class _SetPasswordSceneState extends State<SetPasswordScene> {
   }
 
   Future<void> _save() async {
+    if (_busy) return;
     final auth = context.read<AuthService>();
-    final problem = AuthService.validate(auth.email ?? 'x@x', _password.text, newPassword: true);
-    if (problem != null) {
-      setState(() => _error = problem);
+    if (!_formKey.currentState!.validate()) {
+      setState(() {
+        _submitted = true;
+        _error = null;
+      });
       return;
     }
     setState(() {
@@ -45,7 +51,8 @@ class _SetPasswordSceneState extends State<SetPasswordScene> {
     final result = await auth.updatePassword(_password.text);
     if (!mounted) return;
     if (result.isOk && widget.fromSettings) {
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(context.l10n.passwordSaved)));
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(context.l10n.passwordSaved)));
       Navigator.of(context).pop();
       return;
     }
@@ -74,7 +81,10 @@ class _SetPasswordSceneState extends State<SetPasswordScene> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(fromSettings ? context.l10n.setPasswordTitle : context.l10n.setNewPassword, style: theme.headlineMedium),
+                  Text(
+                    fromSettings ? context.l10n.setPasswordTitle : context.l10n.setNewPassword,
+                    style: theme.headlineMedium,
+                  ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     fromSettings ? context.l10n.setPasswordBlurb : context.l10n.setNewPasswordBlurb,
@@ -85,23 +95,30 @@ class _SetPasswordSceneState extends State<SetPasswordScene> {
                     Text(email, style: theme.bodySmall?.copyWith(color: AppColors.textTertiary)),
                   ],
                   const SizedBox(height: AppSpacing.xl),
-                  TextField(
-                    key: const Key('new-password'),
-                    controller: _password,
-                    obscureText: !_show,
-                    autofocus: true,
-                    autofillHints: const [AutofillHints.newPassword],
-                    enabled: !_busy,
-                    onSubmitted: (_) => _save(),
-                    decoration: InputDecoration(
-                      hintText: context.l10n.passwordWithMin(AuthService.minPasswordLength),
-                      suffixIcon: IconButton(
-                        tooltip: _show ? context.l10n.hidePassword : context.l10n.showPassword,
-                        icon: Icon(
-                          _show ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                          size: 18,
+                  Form(
+                    key: _formKey,
+                    child: TextFormField(
+                      key: const Key('new-password'),
+                      controller: _password,
+                      obscureText: !_show,
+                      autofocus: true,
+                      autofillHints: const [AutofillHints.newPassword],
+                      enabled: !_busy,
+                      validator: (v) => AuthService.validatePassword(v, newPassword: true),
+                      autovalidateMode: _submitted
+                          ? AutovalidateMode.onUserInteraction
+                          : AutovalidateMode.disabled,
+                      onFieldSubmitted: (_) => _save(),
+                      decoration: InputDecoration(
+                        hintText: context.l10n.passwordWithMin(AuthService.minPasswordLength),
+                        suffixIcon: IconButton(
+                          tooltip: _show ? context.l10n.hidePassword : context.l10n.showPassword,
+                          icon: Icon(
+                            _show ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                            size: 18,
+                          ),
+                          onPressed: () => setState(() => _show = !_show),
                         ),
-                        onPressed: () => setState(() => _show = !_show),
                       ),
                     ),
                   ),

@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+
 import '../l10n/l10n.dart';
 
 /// What a sign-in / sign-up / reset call came to: [error] is the English text
@@ -80,18 +81,31 @@ abstract class AuthService extends ChangeNotifier {
 
   Future<void> signOut();
 
-  /// Checks an email + password pair before calling the server; null if fine.
-  static String? validate(String email, String password, {bool newPassword = false}) {
-    final e = email.trim();
+  /// Checks an email before calling the server; null if fine. A form
+  /// field's `validator` (null is "no value yet" there, and not fine).
+  static String? validateEmail(String? email) {
+    final e = (email ?? '').trim();
     if (e.isEmpty || !e.contains('@') || e.startsWith('@') || e.endsWith('@')) {
       return l10nNow.authInvalidEmail;
     }
-    if (password.isEmpty) return l10nNow.authEnterPassword;
-    if (newPassword && password.length < minPasswordLength) {
+    return null;
+  }
+
+  /// Checks a password before calling the server; null if fine. Only a
+  /// [newPassword] (sign up, set a password) has to be long enough: an
+  /// existing one is whatever it was made as.
+  static String? validatePassword(String? password, {bool newPassword = false}) {
+    final p = password ?? '';
+    if (p.isEmpty) return l10nNow.authEnterPassword;
+    if (newPassword && p.length < minPasswordLength) {
       return l10nNow.authPasswordTooShort(minPasswordLength);
     }
     return null;
   }
+
+  /// Checks an email + password pair before calling the server; null if fine.
+  static String? validate(String email, String password, {bool newPassword = false}) =>
+      validateEmail(email) ?? validatePassword(password, newPassword: newPassword);
 }
 
 /// No accounts: everyone is the one local user (`AUTH_MODE=dev` on the

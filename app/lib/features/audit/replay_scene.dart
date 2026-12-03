@@ -381,10 +381,12 @@ class _ReplaySceneState extends State<ReplayScene> {
       tooltip: l.more,
       icon: const Icon(Icons.more_horiz_rounded, size: 18),
       padding: EdgeInsets.zero,
-      style: IconButton.styleFrom(
-        minimumSize: const Size(28, 28),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
+      style: fingerSized(context)
+          ? null
+          : IconButton.styleFrom(
+              minimumSize: const Size(28, 28),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
       onSelected: (kind) => unawaited(_tell(kind)),
       itemBuilder: (_) => [
         item(

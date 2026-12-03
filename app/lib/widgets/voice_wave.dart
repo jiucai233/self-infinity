@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
 import 'avatar.dart';
+import 'motion.dart';
 
 /// The waveform in the voice-mode input bar: bars filled with the Gemini
 /// gradient that jump with the microphone's sound level.
@@ -28,22 +29,26 @@ class _VoiceWaveState extends State<VoiceWave> with SingleTickerProviderStateMix
     duration: const Duration(milliseconds: 900),
   );
 
-  bool get _animate => widget.animate ?? Avatar.animationsEnabled;
+  bool get _animate => (widget.animate ?? Avatar.animationsEnabled) && !systemReducesMotion(context);
 
   @override
-  void initState() {
-    super.initState();
-    if (_animate) _controller.repeat();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
   }
 
-  @override
-  void didUpdateWidget(VoiceWave old) {
-    super.didUpdateWidget(old);
+  void _sync() {
     if (_animate) {
       if (!_controller.isAnimating) _controller.repeat();
     } else {
       _controller.stop();
     }
+  }
+
+  @override
+  void didUpdateWidget(VoiceWave old) {
+    super.didUpdateWidget(old);
+    _sync();
   }
 
   @override

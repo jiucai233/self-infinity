@@ -146,7 +146,9 @@ class VerdictCard extends StatelessWidget {
       tooltip: l.more,
       icon: const Icon(Icons.more_horiz_rounded, size: 20),
       iconColor: AppColors.textTertiary,
-      style: IconButton.styleFrom(visualDensity: VisualDensity.compact),
+      style: fingerSized(context)
+          ? null
+          : IconButton.styleFrom(visualDensity: VisualDensity.compact),
       padding: EdgeInsets.zero,
       position: PopupMenuPosition.under,
       onSelected: (action) {
@@ -327,7 +329,6 @@ class VerdictCard extends StatelessWidget {
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero,
                         minimumSize: const Size(0, 36),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         foregroundColor: AppColors.textSecondary,
                         textStyle: theme.labelLarge,
                       ),

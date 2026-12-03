@@ -540,9 +540,9 @@ class _TourOverlay extends StatelessWidget {
                 ? const CustomPaint(key: Key('tour-scrim'), painter: _ScrimPainter(null))
                 : TweenAnimationBuilder<Rect?>(
                     tween: RectTween(end: lit),
-                    duration: Avatar.animationsEnabled
-                        ? const Duration(milliseconds: 260)
-                        : Duration.zero,
+                    duration: motionReduced(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 260),
                     curve: Curves.easeOutCubic,
                     builder: (context, rect, _) => CustomPaint(
                       key: const Key('tour-scrim'),

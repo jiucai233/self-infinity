@@ -32,10 +32,16 @@ class _NodeTextDialog extends StatefulWidget {
 }
 
 class _NodeTextDialogState extends State<_NodeTextDialog> {
-  late final TextEditingController _title = TextEditingController(text: widget.initial?.title ?? '');
+  late final TextEditingController _title = TextEditingController(
+    text: widget.initial?.title ?? '',
+  );
   late final TextEditingController _description = TextEditingController(
     text: widget.initial?.description ?? '',
   );
+
+  final _formKey = GlobalKey<FormState>();
+  // After the first failed save the name re-checks as it is edited.
+  bool _submitted = false;
 
   /// The server's limits (`SkillEditIn`).
   static const int titleMax = 48;
@@ -49,9 +55,11 @@ class _NodeTextDialogState extends State<_NodeTextDialog> {
   }
 
   void _save() {
-    final title = _title.text.trim();
-    if (title.isEmpty) return;
-    Navigator.of(context).pop((title: title, description: _description.text.trim()));
+    if (!_formKey.currentState!.validate()) {
+      setState(() => _submitted = true);
+      return;
+    }
+    Navigator.of(context).pop((title: _title.text.trim(), description: _description.text.trim()));
   }
 
   @override
@@ -59,30 +67,40 @@ class _NodeTextDialogState extends State<_NodeTextDialog> {
     final l = context.l10n;
     return AlertDialog(
       key: const Key('node-text-dialog'),
+      // With the keyboard up a phone has no room for all of it.
+      scrollable: true,
       title: Text(widget.dialogTitle),
       content: SizedBox(
         width: 380,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              key: const Key('node-title'),
-              controller: _title,
-              autofocus: true,
-              maxLength: titleMax,
-              decoration: InputDecoration(labelText: l.nodeTitleLabel),
-              onSubmitted: (_) => _save(),
-            ),
-            TextField(
-              key: const Key('node-description'),
-              controller: _description,
-              maxLength: descriptionMax,
-              minLines: 2,
-              maxLines: 4,
-              decoration: InputDecoration(labelText: l.nodeDescriptionLabel),
-            ),
-          ],
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                key: const Key('node-title'),
+                controller: _title,
+                autofocus: true,
+                maxLength: titleMax,
+                decoration: InputDecoration(labelText: l.nodeTitleLabel),
+                // Spaces alone are no name.
+                validator: (v) => (v ?? '').trim().isEmpty ? l.nodeNameRequired : null,
+                autovalidateMode: _submitted
+                    ? AutovalidateMode.onUserInteraction
+                    : AutovalidateMode.disabled,
+                onFieldSubmitted: (_) => _save(),
+              ),
+              TextFormField(
+                key: const Key('node-description'),
+                controller: _description,
+                maxLength: descriptionMax,
+                minLines: 2,
+                maxLines: 4,
+                decoration: InputDecoration(labelText: l.nodeDescriptionLabel),
+              ),
+            ],
+          ),
         ),
       ),
       actions: [
@@ -140,7 +158,9 @@ Future<LinkChoice?> askLinkedCourse(
                 key: Key('node-link-course-${c.id}'),
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
-                  c.id == current ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+                  c.id == current
+                      ? Icons.radio_button_checked_rounded
+                      : Icons.radio_button_off_rounded,
                   size: 20,
                 ),
                 title: Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis),

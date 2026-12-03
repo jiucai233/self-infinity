@@ -1078,6 +1078,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewFrontPage => 'View the front page';
 
   @override
+  String get treeMapLabel => 'Your life tree, as a picture. Open Outline for a list of the nodes.';
+
+  @override
   String get viewOutline => 'Outline';
 
   @override
@@ -1549,6 +1552,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nodeTitleLabel => 'Name';
+
+  @override
+  String get nodeNameRequired => 'Give it a name.';
 
   @override
   String get nodeDescriptionLabel => 'What it covers';

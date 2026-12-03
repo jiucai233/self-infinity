@@ -109,19 +109,22 @@ class AppTabBar extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: SizedBox(
-          height: height,
-          child: Row(
-            children: [
-              tab(AppTab.home, Icons.home_outlined, l.tabHome),
-              // `open-left-drawer`: what used to open My character still does.
-              tab(
-                AppTab.me,
-                Icons.person_outline_rounded,
-                l.tabMe,
-                alias: const Key('open-left-drawer'),
-              ),
-            ],
+        // At least [height]; taller when the text is scaled up, so the labels fit.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: height),
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                tab(AppTab.home, Icons.home_outlined, l.tabHome),
+                // `open-left-drawer`: what used to open My character still does.
+                tab(
+                  AppTab.me,
+                  Icons.person_outline_rounded,
+                  l.tabMe,
+                  alias: const Key('open-left-drawer'),
+                ),
+              ],
+            ),
           ),
         ),
       ),

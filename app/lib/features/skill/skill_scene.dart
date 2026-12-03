@@ -371,10 +371,12 @@ class _SkillSceneState extends State<SkillScene> {
       tooltip: context.l10n.more,
       icon: const Icon(Icons.more_horiz_rounded, size: 18),
       padding: EdgeInsets.zero,
-      style: IconButton.styleFrom(
-        minimumSize: const Size(32, 32),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
+      style: fingerSized(context)
+          ? null
+          : IconButton.styleFrom(
+              minimumSize: const Size(32, 32),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
       itemBuilder: (_) => [
         ..._editItems(overview.skill, map),
         PopupMenuItem(

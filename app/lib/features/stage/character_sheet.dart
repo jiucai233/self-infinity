@@ -150,11 +150,11 @@ class _RulesBlockState extends State<_RulesBlock> {
           for (var i = 0; i < rules.length; i++)
             Row(
               key: ValueKey('rule-$i-${rules[i]}'),
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: _markAlign(context),
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(top: 11, right: AppSpacing.sm),
-                  child: SizedBox.square(
+                Padding(
+                  padding: EdgeInsets.only(top: fingerSized(context) ? 0 : 11, right: AppSpacing.sm),
+                  child: const SizedBox.square(
                     dimension: 5,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
@@ -179,8 +179,11 @@ class _RulesBlockState extends State<_RulesBlock> {
                 IconButton(
                   key: Key('rule-remove-$i'),
                   tooltip: context.l10n.removeRule,
-                  visualDensity: VisualDensity.compact,
-                  constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                  visualDensity: fingerSized(context) ? null : VisualDensity.compact,
+                  constraints: BoxConstraints.tightFor(
+                    width: targetSize(context, 28),
+                    height: targetSize(context, 28),
+                  ),
                   padding: EdgeInsets.zero,
                   icon: const Icon(Icons.close_rounded, size: 16, color: AppColors.textTertiary),
                   onPressed: () => _remove(i),
@@ -225,7 +228,6 @@ class _RulesBlockState extends State<_RulesBlock> {
                       style: TextButton.styleFrom(
                         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                         minimumSize: const Size(0, 32),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         textStyle: theme.labelMedium,
                       ),
                     ),
@@ -235,6 +237,11 @@ class _RulesBlockState extends State<_RulesBlock> {
     );
   }
 }
+
+/// A row of the sheet is 48 high for a finger and its text sits in the middle,
+/// so its mark does too; for a mouse the row is as high as its text.
+CrossAxisAlignment _markAlign(BuildContext context) =>
+    fingerSized(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start;
 
 /// `Main quests`: up to [Goal.maxGoals] one-year goals. Tap one to rename it
 /// (emptying it deletes it), ✕ deletes it, `Add a main quest` appends one.
@@ -300,11 +307,11 @@ class _MainQuestsBlockState extends State<_MainQuestsBlock> {
           for (final g in goals)
             Row(
               key: ValueKey('goal-${g.id}-${g.title}'),
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: _markAlign(context),
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(top: 8, right: AppSpacing.sm),
-                  child: Icon(Icons.flag_outlined, size: 14, color: AppColors.textSecondary),
+                Padding(
+                  padding: EdgeInsets.only(top: fingerSized(context) ? 0 : 8, right: AppSpacing.sm),
+                  child: const Icon(Icons.flag_outlined, size: 14, color: AppColors.textSecondary),
                 ),
                 Expanded(
                   child: InlineEditField(
@@ -322,8 +329,11 @@ class _MainQuestsBlockState extends State<_MainQuestsBlock> {
                 IconButton(
                   key: Key('goal-remove-${g.id}'),
                   tooltip: context.l10n.removeMainQuest,
-                  visualDensity: VisualDensity.compact,
-                  constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                  visualDensity: fingerSized(context) ? null : VisualDensity.compact,
+                  constraints: BoxConstraints.tightFor(
+                    width: targetSize(context, 28),
+                    height: targetSize(context, 28),
+                  ),
                   padding: EdgeInsets.zero,
                   icon: const Icon(Icons.close_rounded, size: 16, color: AppColors.textTertiary),
                   onPressed: () => _remove(g),
@@ -368,7 +378,6 @@ class _MainQuestsBlockState extends State<_MainQuestsBlock> {
                       style: TextButton.styleFrom(
                         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                         minimumSize: const Size(0, 32),
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         textStyle: theme.labelMedium,
                       ),
                     ),

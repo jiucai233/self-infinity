@@ -169,6 +169,8 @@ abstract final class AppTheme {
         labelStyle: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
         helperStyle: text.bodySmall,
         errorStyle: text.bodySmall?.copyWith(color: AppColors.danger),
+        // One line by default: a sentence would be cut with … on a phone.
+        errorMaxLines: 6,
         border: inputBorder(Colors.transparent),
         enabledBorder: inputBorder(Colors.transparent),
         focusedBorder: inputBorder(AppColors.primary),

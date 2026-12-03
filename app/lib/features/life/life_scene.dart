@@ -232,13 +232,14 @@ class _Card extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
+            // The action drops under the title when the text is scaled up.
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: theme.labelLarge?.copyWith(color: AppColors.textSecondary),
-                  ),
+                Text(
+                  title,
+                  style: theme.labelLarge?.copyWith(color: AppColors.textSecondary),
                 ),
                 ?trailing,
               ],
@@ -665,10 +666,12 @@ class _FactRow extends StatelessWidget {
             tooltip: l.more,
             icon: const Icon(Icons.more_horiz_rounded, size: 18, color: AppColors.textTertiary),
             padding: EdgeInsets.zero,
-            style: IconButton.styleFrom(
-              minimumSize: const Size(28, 28),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
+            style: fingerSized(context)
+                ? null
+                : IconButton.styleFrom(
+                    minimumSize: const Size(28, 28),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
             itemBuilder: (_) => [
               if (onEdit != null)
                 PopupMenuItem(

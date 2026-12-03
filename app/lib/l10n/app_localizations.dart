@@ -2056,6 +2056,12 @@ abstract class AppLocalizations {
   /// **'View the front page'**
   String get viewFrontPage;
 
+  /// No description provided for @treeMapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your life tree, as a picture. Open Outline for a list of the nodes.'**
+  String get treeMapLabel;
+
   /// No description provided for @viewOutline.
   ///
   /// In en, this message translates to:
@@ -2925,6 +2931,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get nodeTitleLabel;
+
+  /// No description provided for @nodeNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get nodeNameRequired;
 
   /// No description provided for @nodeDescriptionLabel.
   ///

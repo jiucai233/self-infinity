@@ -564,11 +564,17 @@ class _SettingsButtonState extends State<_SettingsButton> {
               child: Text(context.l10n.viewFrontPage),
             ),
         ],
-        child: Container(
-          width: 36,
-          height: 36,
-          decoration: const BoxDecoration(color: AppColors.surfaceHigh, shape: BoxShape.circle),
-          child: const Icon(Icons.adjust_rounded, size: 20, color: AppColors.textSecondary),
+        // The disc is drawn 36; the hit area is 48 for a finger.
+        child: SizedBox.square(
+          dimension: targetSize(context, 36),
+          child: Center(
+            child: Container(
+              width: 36,
+              height: 36,
+              decoration: const BoxDecoration(color: AppColors.surfaceHigh, shape: BoxShape.circle),
+              child: const Icon(Icons.adjust_rounded, size: 20, color: AppColors.textSecondary),
+            ),
+          ),
         ),
       ),
     );

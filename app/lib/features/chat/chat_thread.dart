@@ -65,7 +65,7 @@ class _ChatThreadState extends State<ChatThread> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
       final end = _scroll.position.maxScrollExtent;
-      if (Avatar.animationsEnabled && _shown > 1) {
+      if (!motionReduced(context) && _shown > 1) {
         _scroll.animateTo(
           end,
           duration: const Duration(milliseconds: 250),

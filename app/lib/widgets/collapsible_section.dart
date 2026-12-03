@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
+import 'touch.dart';
 
 /// A titled block of the left panel that folds by tapping its header: the title
 /// on the left, an optional [trailing] note (`2/3`), a chevron on the right.
@@ -50,7 +51,8 @@ class CollapsibleSection extends StatelessWidget {
             key: toggleKey,
             onTap: onToggle,
             borderRadius: AppRadius.chipBorder,
-            child: Padding(
+            child: Container(
+              constraints: BoxConstraints(minHeight: targetSize(context)),
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(
                 children: [

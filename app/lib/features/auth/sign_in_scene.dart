@@ -41,6 +41,11 @@ class _SignInSceneState extends State<SignInScene> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _passwordFocus = FocusNode();
+  // A new key whenever the form starts over ([_startOver]): the old form is still on screen
+  // while it fades out, and it keeps its errors.
+  GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  // After the first failed submit the fields re-check as they are edited.
+  bool _submitted = false;
   late _Mode _mode = widget.openSignUp ? _Mode.signUp : _Mode.signIn;
   bool _busy = false;
   bool _showPassword = false;
@@ -79,6 +84,7 @@ class _SignInSceneState extends State<SignInScene> {
     _auth.clearLinkProblem();
     setState(() {
       _mode = _Mode.signIn;
+      _startOver();
       _formOpen = true;
       _error = problem;
     });
@@ -96,12 +102,21 @@ class _SignInSceneState extends State<SignInScene> {
     super.dispose();
   }
 
+  void _startOver() {
+    _formKey = GlobalKey<FormState>();
+    _submitted = false;
+  }
+
   Future<void> _submit() async {
+    // A form on its way out can still take an Enter.
+    if (_busy || (_mode != _Mode.signIn && _mode != _Mode.signUp)) return;
     final auth = context.read<AuthService>();
     final signUp = _mode == _Mode.signUp;
-    final problem = AuthService.validate(_email.text, _password.text, newPassword: signUp);
-    if (problem != null) {
-      setState(() => _error = problem);
+    if (!_formKey.currentState!.validate()) {
+      setState(() {
+        _submitted = true;
+        _error = null;
+      });
       return;
     }
     setState(() {
@@ -141,7 +156,7 @@ class _SignInSceneState extends State<SignInScene> {
 
   Future<void> _reset() async {
     final email = _email.text.trim();
-    if (AuthService.validate(email, 'x') != null) {
+    if (AuthService.validateEmail(email) != null) {
       setState(() => _error = context.l10n.enterEmailFirst);
       return;
     }
@@ -157,12 +172,14 @@ class _SignInSceneState extends State<SignInScene> {
 
   void _switch(_Mode mode) => setState(() {
     _mode = mode;
+    _startOver();
     _error = null;
     _resent = false;
   });
 
   void _open(_Mode mode) => setState(() {
     _mode = mode;
+    _startOver();
     _error = null;
     _formOpen = true;
   });
@@ -186,18 +203,25 @@ class _SignInSceneState extends State<SignInScene> {
           child: Stack(
             children: [
               Positioned.fill(
-                child: LandingPage(
-                  tree: _sample(context.l10n),
-                  onSignIn: () => _open(_Mode.signIn),
-                  onCreate: () => _open(_Mode.signUp),
+                // Behind the open form it is not there for a screen reader.
+                child: ExcludeSemantics(
+                  excluding: _formOpen,
+                  child: LandingPage(
+                    tree: _sample(context.l10n),
+                    onSignIn: () => _open(_Mode.signIn),
+                    onCreate: () => _open(_Mode.signUp),
+                  ),
                 ),
               ),
               if (_formOpen) ...[
                 Positioned.fill(
-                  child: GestureDetector(
-                    key: const Key('auth-scrim'),
-                    onTap: _close,
-                    child: ColoredBox(color: AppColors.night.withValues(alpha: 0.45)),
+                  // The form has a Close of its own.
+                  child: ExcludeSemantics(
+                    child: GestureDetector(
+                      key: const Key('auth-scrim'),
+                      onTap: _close,
+                      child: ColoredBox(color: AppColors.night.withValues(alpha: 0.45)),
+                    ),
                   ),
                 ),
                 Positioned.fill(
@@ -312,151 +336,162 @@ class _SignInSceneState extends State<SignInScene> {
       case _Mode.signIn:
       case _Mode.signUp:
         final signUp = _mode == _Mode.signUp;
-        return AutofillGroup(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                signUp ? context.l10n.createYourAccount : context.l10n.welcomeBack,
-                key: const Key('auth-title'),
-                style: theme.headlineMedium,
-              ),
-              if (signUp) ...[
-                const SizedBox(height: AppSpacing.xs),
+        // On the fields, not the form: a form speaks every error again on each letter typed.
+        final recheck = _submitted ? AutovalidateMode.onUserInteraction : AutovalidateMode.disabled;
+        return Form(
+          key: _formKey,
+          child: AutofillGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 Text(
-                  context.l10n.signUpBlurb,
-                  style: theme.bodyMedium?.copyWith(color: AppColors.textTertiary),
+                  signUp ? context.l10n.createYourAccount : context.l10n.welcomeBack,
+                  key: const Key('auth-title'),
+                  style: theme.headlineMedium,
                 ),
-              ],
-              const SizedBox(height: AppSpacing.xl),
-              TextField(
-                key: const Key('auth-email'),
-                controller: _email,
-                keyboardType: TextInputType.emailAddress,
-                autofillHints: const [AutofillHints.email],
-                textInputAction: TextInputAction.next,
-                // Read-only, not disabled: a disabled field drops its focus, and the
-                // front page takes the keys from it.
-                readOnly: _busy,
-                onSubmitted: (_) => _passwordFocus.requestFocus(),
-                decoration: InputDecoration(hintText: context.l10n.email),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              TextField(
-                key: const Key('auth-password'),
-                controller: _password,
-                focusNode: _passwordFocus,
-                obscureText: !_showPassword,
-                autofillHints: [signUp ? AutofillHints.newPassword : AutofillHints.password],
-                textInputAction: TextInputAction.done,
-                // Read-only, not disabled: a disabled field drops its focus, and the
-                // front page takes the keys from it.
-                readOnly: _busy,
-                onSubmitted: (_) => _submit(),
-                decoration: InputDecoration(
-                  hintText: signUp
-                      ? context.l10n.passwordWithMin(AuthService.minPasswordLength)
-                      : context.l10n.password,
-                  suffixIcon: IconButton(
-                    tooltip: _showPassword ? context.l10n.hidePassword : context.l10n.showPassword,
-                    icon: Icon(
-                      _showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                      size: 18,
+                if (signUp) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    context.l10n.signUpBlurb,
+                    style: theme.bodyMedium?.copyWith(color: AppColors.textTertiary),
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.xl),
+                TextFormField(
+                  key: const Key('auth-email'),
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  textInputAction: TextInputAction.next,
+                  // Read-only, not disabled: a disabled field drops its focus, and the
+                  // front page takes the keys from it.
+                  readOnly: _busy,
+                  validator: AuthService.validateEmail,
+                  autovalidateMode: recheck,
+                  onFieldSubmitted: (_) => _passwordFocus.requestFocus(),
+                  decoration: InputDecoration(hintText: context.l10n.email),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                TextFormField(
+                  key: const Key('auth-password'),
+                  controller: _password,
+                  focusNode: _passwordFocus,
+                  obscureText: !_showPassword,
+                  autofillHints: [signUp ? AutofillHints.newPassword : AutofillHints.password],
+                  textInputAction: TextInputAction.done,
+                  // Read-only, not disabled: a disabled field drops its focus, and the
+                  // front page takes the keys from it.
+                  readOnly: _busy,
+                  validator: (v) => AuthService.validatePassword(v, newPassword: signUp),
+                  autovalidateMode: recheck,
+                  onFieldSubmitted: (_) => _submit(),
+                  decoration: InputDecoration(
+                    hintText: signUp
+                        ? context.l10n.passwordWithMin(AuthService.minPasswordLength)
+                        : context.l10n.password,
+                    suffixIcon: IconButton(
+                      tooltip: _showPassword
+                          ? context.l10n.hidePassword
+                          : context.l10n.showPassword,
+                      icon: Icon(
+                        _showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        size: 18,
+                      ),
+                      onPressed: () => setState(() => _showPassword = !_showPassword),
                     ),
-                    onPressed: () => setState(() => _showPassword = !_showPassword),
                   ),
                 ),
-              ),
-              if (_error != null) ...[
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  _error!,
-                  key: const Key('auth-error'),
-                  style: theme.bodySmall?.copyWith(color: AppColors.danger),
+                if (_error != null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    _error!,
+                    key: const Key('auth-error'),
+                    style: theme.bodySmall?.copyWith(color: AppColors.danger),
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.xl),
+                FilledButton(
+                  key: const Key('auth-submit'),
+                  onPressed: _busy ? null : _submit,
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  child: _busy
+                      ? const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.textTertiary,
+                          ),
+                        )
+                      : Text(signUp ? context.l10n.createAccount : context.l10n.signIn),
                 ),
-              ],
-              const SizedBox(height: AppSpacing.xl),
-              FilledButton(
-                key: const Key('auth-submit'),
-                onPressed: _busy ? null : _submit,
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                child: _busy
-                    ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.textTertiary,
-                        ),
-                      )
-                    : Text(signUp ? context.l10n.createAccount : context.l10n.signIn),
-              ),
-              if (auth.supportsGoogle) ...[
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  children: [
-                    const Expanded(child: Divider()),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                      child: Text(
-                        context.l10n.orDivider,
-                        style: theme.bodySmall?.copyWith(color: AppColors.textTertiary),
-                      ),
-                    ),
-                    const Expanded(child: Divider()),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                OutlinedButton.icon(
-                  key: const Key('auth-google'),
-                  onPressed: _busy ? null : _google,
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                  icon: const GoogleMark(),
-                  label: Text(context.l10n.continueWithGoogle),
-                ),
-              ],
-              if (widget.onGuest != null) ...[
-                const SizedBox(height: AppSpacing.md),
-                OutlinedButton.icon(
-                  key: const Key('auth-guest'),
-                  onPressed: _busy ? null : widget.onGuest,
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                  icon: const Icon(Icons.play_arrow_rounded, size: 20),
-                  label: Text(context.l10n.tryWithoutAccount),
-                ),
-              ],
-              const SizedBox(height: AppSpacing.md),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  // A Wrap, not a Row: on a phone the switch drops under its question.
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                if (auth.supportsGoogle) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  Row(
                     children: [
-                      Text(
-                        signUp ? context.l10n.haveAccount : context.l10n.newHere,
-                        style: theme.bodySmall?.copyWith(color: AppColors.textTertiary),
+                      const Expanded(child: Divider()),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                        child: Text(
+                          context.l10n.orDivider,
+                          style: theme.bodySmall?.copyWith(color: AppColors.textTertiary),
+                        ),
                       ),
-                      TextButton(
-                        key: const Key('auth-switch'),
-                        onPressed: _busy
-                            ? null
-                            : () => _switch(signUp ? _Mode.signIn : _Mode.signUp),
-                        child: Text(signUp ? context.l10n.signIn : context.l10n.createAnAccount),
-                      ),
+                      const Expanded(child: Divider()),
                     ],
                   ),
-                  if (!signUp)
-                    TextButton(
-                      key: const Key('auth-forgot'),
-                      onPressed: _busy ? null : _reset,
-                      style: TextButton.styleFrom(foregroundColor: AppColors.textTertiary),
-                      child: Text(context.l10n.forgotPassword),
-                    ),
+                  const SizedBox(height: AppSpacing.md),
+                  OutlinedButton.icon(
+                    key: const Key('auth-google'),
+                    onPressed: _busy ? null : _google,
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    icon: const GoogleMark(),
+                    label: Text(context.l10n.continueWithGoogle),
+                  ),
                 ],
-              ),
-            ],
+                if (widget.onGuest != null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  OutlinedButton.icon(
+                    key: const Key('auth-guest'),
+                    onPressed: _busy ? null : widget.onGuest,
+                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                    label: Text(context.l10n.tryWithoutAccount),
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.md),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    // A Wrap, not a Row: on a phone the switch drops under its question.
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          signUp ? context.l10n.haveAccount : context.l10n.newHere,
+                          style: theme.bodySmall?.copyWith(color: AppColors.textTertiary),
+                        ),
+                        TextButton(
+                          key: const Key('auth-switch'),
+                          onPressed: _busy
+                              ? null
+                              : () => _switch(signUp ? _Mode.signIn : _Mode.signUp),
+                          child: Text(signUp ? context.l10n.signIn : context.l10n.createAnAccount),
+                        ),
+                      ],
+                    ),
+                    if (!signUp)
+                      TextButton(
+                        key: const Key('auth-forgot'),
+                        onPressed: _busy ? null : _reset,
+                        style: TextButton.styleFrom(foregroundColor: AppColors.textTertiary),
+                        child: Text(context.l10n.forgotPassword),
+                      ),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
     }

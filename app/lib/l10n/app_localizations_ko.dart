@@ -1060,6 +1060,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewFrontPage => '첫 화면 보기';
 
   @override
+  String get treeMapLabel => '인생 나무 그림이에요. 노드 목록은 개요에서 볼 수 있어요.';
+
+  @override
   String get viewOutline => '개요';
 
   @override
@@ -1528,6 +1531,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nodeTitleLabel => '이름';
+
+  @override
+  String get nodeNameRequired => '이름을 입력하세요.';
 
   @override
   String get nodeDescriptionLabel => '다루는 내용';
