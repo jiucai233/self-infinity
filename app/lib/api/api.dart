@@ -70,6 +70,15 @@ abstract class SelfInfinityApi {
   /// answers the course map.
   Future<CourseMap> addSkillPart(int skillId, {required String title, String? description});
 
+  /// `POST /skills/{skillId}/group` (#54, LLM). Puts the parts of a node that
+  /// has more than [maxParts] into groups under it: nothing is deleted, the
+  /// parts keep their history. Answers the course map. 400 when there is
+  /// nothing to group, 409 when the course is full, 502 when the model fails.
+  Future<CourseMap> groupSkillParts(int skillId);
+
+  /// The most direct parts a node is given before they are grouped.
+  static const int maxParts = 8;
+
   /// `PUT /skills/{skillId}/link` (#44). Makes the node another of the
   /// player's courses ([courseId]), or a plain node again (null); answers the
   /// map of the node's course. 400 when the link makes no sense.

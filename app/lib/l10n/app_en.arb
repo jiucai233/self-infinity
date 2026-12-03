@@ -867,6 +867,9 @@
     }
   },
   "nodeFillIn": "Fill in what's missing",
+  "nodeGroup": "Group the parts",
+  "nodeGrouping": "Grouping the parts… this can take up to a minute.",
+  "nodeGrouped": "Grouped. Nothing was deleted.",
   "nodeBreakDownFurther": "Break it down further",
   "nodeLink": "It is one of my courses…",
   "nodeLinkTitle": "Which of your courses is “{title}”?",

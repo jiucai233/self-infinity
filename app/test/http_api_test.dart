@@ -206,6 +206,9 @@ void main() {
       await h.api.addSkillPart(3, title: 'Matrices');
       sent('POST', '/api/skills/3/children', {'title': 'Matrices'});
 
+      await h.api.groupSkillParts(3);
+      expect((h.last.method, h.last.url.path), ('POST', '/api/skills/3/group'));
+
       await h.api.linkSkill(3, null);
       sent('PUT', '/api/skills/3/link', {'course_id': null});
 

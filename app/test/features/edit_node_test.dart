@@ -26,6 +26,15 @@ Future<FakeApiClient> twoCourses() async {
   return api;
 }
 
+/// The math course with [parts] more parts under Functions, which has two.
+Future<FakeApiClient> crowded({int parts = 11}) async {
+  final api = await seededFakeApi();
+  for (var i = 1; i <= parts; i++) {
+    await api.addSkillPart(3, title: 'Part $i');
+  }
+  return api;
+}
+
 Future<ApiException> failure(Future<Object?> Function() call) async {
   try {
     await call();
@@ -89,6 +98,29 @@ void main() {
       expect(math.nodes.firstWhere((n) => n.id == 6).isMastered, isTrue);
     });
 
+    test('many parts are grouped in place: every one is still there, with its history', () async {
+      final api = await crowded();
+      final before = await api.getCourseMap(1);
+      final overview = await api.getSkillOverview(9);
+      expect((await failure(() => api.groupSkillParts(2))).statusCode, 400); // few parts
+      final map = await api.groupSkillParts(3);
+      List<int> under(int id) => [
+        for (final e in map.edges)
+          if (e.kind == SkillEdgeKind.contains && e.fromId == id) e.toId,
+      ];
+      final top = under(3);
+      expect(top, hasLength(2));
+      expect(
+        [for (final g in top) ...under(g)],
+        [
+          for (final e in before.edges)
+            if (e.kind == SkillEdgeKind.contains && e.fromId == 3) e.toId,
+        ],
+      );
+      expect({for (final n in map.nodes) n.id}, {for (final n in before.nodes) n.id, ...top});
+      expect((await api.getSkillOverview(9)).audits.length, overview.audits.length);
+    });
+
     test('a syllabus adds a part per file, or one when searched', () async {
       final api = await seededFakeApi();
       final file = await api.uploadFile(filename: 'Probability.txt', bytes: utf8.encode('Probability'));
@@ -141,6 +173,31 @@ void main() {
       await tester.tap(find.byKey(const Key('node-text-save')));
       await tester.pumpAndSettle();
       expect((await api.getCourseMap(1)).nodes.last.title, 'Exponential Functions');
+    });
+
+    testWidgets('only a node with more than eight parts can have them grouped', (tester) async {
+      final api = await crowded(parts: 6); // with its own two: eight
+      await pumpScene(tester, const SkillScene(skillId: 3), api: api);
+      await openMenu(tester);
+      expect(find.byKey(const Key('skill-group')), findsNothing);
+
+      await pumpScene(tester, const SizedBox(), api: api);
+      await api.addSkillPart(3, title: 'One more');
+      await pumpScene(tester, const SkillScene(skillId: 3), api: api);
+      await choose(tester, 'skill-group');
+      expect(bubble(tester), 'Grouped. Nothing was deleted.');
+      await openMenu(tester);
+      expect(find.byKey(const Key('skill-group')), findsNothing);
+    });
+
+    testWidgets('a grouping that fails says so and changes nothing', (tester) async {
+      final api = await crowded();
+      final before = (await api.getCourseMap(1)).edges.length;
+      await pumpScene(tester, const SkillScene(skillId: 3), api: api);
+      api.failNext(method: 'groupSkillParts', statusCode: 502);
+      await choose(tester, 'skill-group');
+      expect(bubble(tester), "Couldn't do that. Try again.");
+      expect((await api.getCourseMap(1)).edges.length, before);
     });
 
     testWidgets('deleting the node asks, then goes back to the map', (tester) async {

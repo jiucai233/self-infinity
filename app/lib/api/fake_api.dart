@@ -145,6 +145,7 @@ class FakeApiClient implements SelfInfinityApi {
     'editSkill',
     'deleteSkill',
     'addSkillPart',
+    'groupSkillParts',
     'linkSkill',
     'applySyllabus',
     'translateCourses',
@@ -565,6 +566,35 @@ class FakeApiClient implements SelfInfinityApi {
     if (node.isLinked) throw const ApiException(400, 'This node is another course: add parts in that course.');
     final slug = title.trim().toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-|-$'), '');
     _addPart(node, slug: slug.isEmpty ? 'node' : slug, title: title.trim(), description: description?.trim() ?? '');
+    _openNext(node.courseId);
+    return _mapOf(_courseOf(node));
+  }
+
+  @override
+  Future<CourseMap> groupSkillParts(int skillId) async {
+    await _begin('groupSkillParts');
+    final node = _editable(skillId);
+    const most = SelfInfinityApi.maxParts;
+    final parts = [
+      for (final (i, e) in _edges.indexed)
+        if (e.kind == SkillEdgeKind.contains && e.fromId == skillId) i,
+    ];
+    if (parts.length <= most) {
+      throw const ApiException(400, 'This node has $most parts or fewer: there is nothing to group.');
+    }
+    // As the backend's Mock: eight parts a group, in their order, none of one.
+    final size = math.max(most, (parts.length / most).ceil());
+    final spans = [
+      for (var i = 0; i < parts.length; i += size) parts.sublist(i, math.min(i + size, parts.length)),
+    ];
+    if (spans.length > 1 && spans.last.length < 2) spans.last.insert(0, spans[spans.length - 2].removeLast());
+    for (final (n, span) in spans.indexed) {
+      final group = _addPart(node, slug: '${node.slug}-group-${n + 1}', title: _s.groupTitle(n + 1));
+      for (final i in span) {
+        final e = _edges[i];
+        _edges[i] = SkillEdge(fromId: group.id, toId: e.toId, kind: e.kind, isPrimary: e.isPrimary);
+      }
+    }
     _openNext(node.courseId);
     return _mapOf(_courseOf(node));
   }

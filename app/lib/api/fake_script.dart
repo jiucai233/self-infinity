@@ -48,6 +48,7 @@ abstract class FakeScript {
   List<(String, String)> get genericNodes;
   List<String> get genericRequires;
 
+  String groupTitle(int n);
   String expandMoreTitle(String title);
   String expandMoreBody(String title);
   String expandPartBody(String title, int n);
@@ -220,6 +221,8 @@ class _English extends FakeScript {
     'You need the method before you can apply it.',
   ];
 
+  @override
+  String groupTitle(int n) => 'Group $n';
   @override
   String expandMoreTitle(String title) => 'More $title';
   @override
@@ -507,6 +510,8 @@ class _Korean extends FakeScript {
   ];
 
   @override
+  String groupTitle(int n) => '묶음 $n';
+  @override
   String expandMoreTitle(String title) => '$title 보충';
   @override
   String expandMoreBody(String title) => '$title에 아직 부족했던 부분.';
@@ -778,6 +783,8 @@ class _Chinese extends FakeScript {
     '要先掌握这个方法，才能应用它。',
   ];
 
+  @override
+  String groupTitle(int n) => '第 $n 组';
   @override
   String expandMoreTitle(String title) => '$title 补充';
   @override

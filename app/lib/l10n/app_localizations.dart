@@ -63,7 +63,8 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,7 +72,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -92,7 +94,11 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko'), Locale('zh')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ko'),
+    Locale('zh'),
+  ];
 
   /// Settings menu item: how long audits are.
   ///
@@ -2968,6 +2974,24 @@ abstract class AppLocalizations {
   /// **'Fill in what\'s missing'**
   String get nodeFillIn;
 
+  /// No description provided for @nodeGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group the parts'**
+  String get nodeGroup;
+
+  /// No description provided for @nodeGrouping.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouping the parts… this can take up to a minute.'**
+  String get nodeGrouping;
+
+  /// No description provided for @nodeGrouped.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouped. Nothing was deleted.'**
+  String get nodeGrouped;
+
   /// No description provided for @nodeBreakDownFurther.
   ///
   /// In en, this message translates to:
@@ -3713,7 +3737,8 @@ abstract class AppLocalizations {
   String get notesLoadFailed;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -3722,7 +3747,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ko', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ko', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

@@ -124,6 +124,12 @@ class HttpApi implements SelfInfinityApi {
   );
 
   @override
+  Future<CourseMap> groupSkillParts(int skillId) => _post(
+    '/skills/$skillId/group',
+    parse: (j) => CourseMap.fromJson(_object(j)),
+  );
+
+  @override
   Future<CourseMap> linkSkill(int skillId, int? courseId) => _send(
     'PUT',
     '/skills/$skillId/link',

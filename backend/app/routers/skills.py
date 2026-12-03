@@ -47,7 +47,7 @@ from app.schemas import (
     SkillOverviewOut,
 )
 from app.search import get_search_provider
-from app.services import bandit, course_edit, course_generation
+from app.services import bandit, course_edit, course_generation, grouping
 from app.services.course_generation import AlreadySmallest, CourseFull, CourseGenerationError, NotExpandable
 from app.services.courses import get_live_course, live_nodes
 from app.services.tree import contains_parents, course_graph, depth_map
@@ -231,6 +231,23 @@ def add_skill_child(skill_id: int, body: SkillChildIn, session: Session = Depend
         course_edit.add_child(session, skill, body.title, body.description)
     except course_edit.EditRefused as exc:
         raise HTTPException(400, str(exc)) from None
+    return course_map(session, skill.course_id)
+
+
+@router.post("/{skill_id}/group", response_model=CourseGraphOut)
+def group_skill_parts(skill_id: int, session: Session = Depends(get_session)):
+    """Puts the parts of a crowded node into groups under it; nothing is deleted or renamed, and
+    the parts keep their history. Answers the course map."""
+    skill = _editable(session, skill_id)
+    try:
+        grouping.group_parts(session, skill, get_provider("grouper"))
+    except course_edit.EditRefused as exc:
+        raise HTTPException(400, str(exc)) from None
+    except CourseFull:
+        raise HTTPException(409, "This course has reached its size limit.") from None
+    except CourseGenerationError:
+        logger.warning("grouping a node's parts failed", exc_info=True)
+        raise HTTPException(502, "Grouping the parts failed. Please try again.") from None
     return course_map(session, skill.course_id)
 
 

@@ -314,13 +314,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get callingAuditor => '正在请审核官…';
 
   @override
-  String get chapterGrowBody => '课程挂在你为今年设定的主线任务下面。你证明的每一样东西，都会点亮这个球里的一个点：这就是你的人生树。';
+  String get chapterGrowBody =>
+      '课程挂在你为今年设定的主线任务下面。你证明的每一样东西，都会点亮这个球里的一个点：这就是你的人生树。';
 
   @override
   String get chapterGrowKicker => '04 · 成长';
 
   @override
-  String get chapterGrowPoints => '每门课程都挂在今年的某个主线任务下面\n每证明一个知识点，人生树上就亮起一颗星\n点一颗星，就能看到它来自哪门课、哪个节点';
+  String get chapterGrowPoints =>
+      '每门课程都挂在今年的某个主线任务下面\n每证明一个知识点，人生树上就亮起一颗星\n点一颗星，就能看到它来自哪门课、哪个节点';
 
   @override
   String get chapterGrowTitle => '你的整个人生，一棵树。';
@@ -339,22 +341,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chapterLearnTitle => '想学什么都行，拿到真实的课程大纲。';
 
   @override
-  String get chapterProveBody => '没有选择题。审核官像新手一样提问、像专家一样评判，质疑者还会复核每一次通过。只有真的懂了，节点才会变成金色。';
+  String get chapterProveBody =>
+      '没有选择题。审核官像新手一样提问、像专家一样评判，质疑者还会复核每一次通过。只有真的懂了，节点才会变成金色。';
 
   @override
   String get chapterProveKicker => '02 · 证明';
 
   @override
-  String get chapterProvePoints => '审核官像新手一样不停追问“为什么”\n它会故意埋一个错误，看你能不能识破\n就算通过了，质疑者还会再复核一次';
+  String get chapterProvePoints =>
+      '审核官像新手一样不停追问“为什么”\n它会故意埋一个错误，看你能不能识破\n就算通过了，质疑者还会再复核一次';
 
   @override
-  String get chapterRememberBody => '答错了就写下原因。它会变成一张教训卡，审核官下次会专门提起，同一个误解没法溜过去两次。';
+  String get chapterRememberBody =>
+      '答错了就写下原因。它会变成一张教训卡，审核官下次会专门提起，同一个误解没法溜过去两次。';
 
   @override
   String get chapterRememberKicker => '03 · 记住';
 
   @override
-  String get chapterRememberPoints => '答错了，就写下自己误解了什么\n这段反思会变成一张教训卡\n下次审核会把相关的教训翻出来再问';
+  String get chapterRememberPoints =>
+      '答错了，就写下自己误解了什么\n这段反思会变成一张教训卡\n下次审核会把相关的教训翻出来再问';
 
   @override
   String get characterSheet => '角色卡';
@@ -1545,6 +1551,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nodeFillIn => '补全缺少的部分';
+
+  @override
+  String get nodeGroup => '给子节点分组';
+
+  @override
+  String get nodeGrouping => '正在给子节点分组……可能要一分钟左右。';
+
+  @override
+  String get nodeGrouped => '分好组了，什么都没删。';
 
   @override
   String get nodeBreakDownFurther => '继续拆开';

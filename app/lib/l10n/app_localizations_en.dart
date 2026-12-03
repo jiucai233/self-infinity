@@ -39,7 +39,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tourPicks => 'Your next nodes, each tied to its point on your tree. Tap one.';
+  String get tourPicks =>
+      'Your next nodes, each tied to its point on your tree. Tap one.';
 
   @override
   String get tourTakeItOn =>
@@ -52,7 +53,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryWithoutAccount => 'Try it without an account';
 
   @override
-  String get tourAsk => 'Tell me here what you want to learn. Type anything and send it.';
+  String get tourAsk =>
+      'Tell me here what you want to learn. Type anything and send it.';
 
   @override
   String get tourBuilt =>
@@ -63,7 +65,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'To clear a node, you teach it to the Auditor. Explain it in your own words; in this tour anything you say works.';
 
   @override
-  String get tourExplainAgain => 'She asks again where it was thin. Answer once more.';
+  String get tourExplainAgain =>
+      'She asks again where it was thin. Answer once more.';
 
   @override
   String get tourCleared =>
@@ -99,7 +102,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heroExample3 => 'high school math, from zero';
 
   @override
-  String get heroExampleCaption => '→ a real syllabus, grown as a tree in the orb';
+  String get heroExampleCaption =>
+      '→ a real syllabus, grown as a tree in the orb';
 
   @override
   String get tabHome => 'Home';
@@ -227,7 +231,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get materialsNone => 'Nothing found for these gaps.';
 
   @override
-  String get materialsFailed => 'The search didn\'t go through. Try again later.';
+  String get materialsFailed =>
+      'The search didn\'t go through. Try again later.';
 
   @override
   String get auditHistory => 'Audit history';
@@ -246,7 +251,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your courses could not be translated; they stay in their language for now.';
 
   @override
-  String get authAlreadyRegistered => 'That email already has an account. Sign in instead.';
+  String get authAlreadyRegistered =>
+      'That email already has an account. Sign in instead.';
 
   @override
   String get linkOtherBrowser =>
@@ -260,7 +266,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setNewPassword => 'Set a new password';
 
   @override
-  String get setNewPasswordBlurb => 'The reset link worked. Choose a new password to get back in.';
+  String get setNewPasswordBlurb =>
+      'The reset link worked. Choose a new password to get back in.';
 
   @override
   String get saveNewPassword => 'Save and continue';
@@ -272,13 +279,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setPasswordTitle => 'Set a sign-in password';
 
   @override
-  String get setPasswordBlurb => 'With it you can also sign in with your email and this password.';
+  String get setPasswordBlurb =>
+      'With it you can also sign in with your email and this password.';
 
   @override
   String get passwordSaved => 'Password saved.';
 
   @override
-  String get authConfirmEmailFirst => 'Confirm your email first — check your inbox.';
+  String get authConfirmEmailFirst =>
+      'Confirm your email first — check your inbox.';
 
   @override
   String get authEnterPassword => 'Enter your password.';
@@ -484,7 +493,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterEmailFirst => 'Enter your email above first.';
 
   @override
-  String get errAiFailure => 'Something went wrong on our side. Please try again.';
+  String get errAiFailure =>
+      'Something went wrong on our side. Please try again.';
 
   @override
   String get errAuditClosed => 'This audit has already ended.';
@@ -502,7 +512,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errLessonAlreadyMade => 'The lesson card is already made.';
 
   @override
-  String get errLessonOnlyAfterFail => 'Lesson cards can only be made after a failed audit.';
+  String get errLessonOnlyAfterFail =>
+      'Lesson cards can only be made after a failed audit.';
 
   @override
   String get errMaxMainQuests => 'You can have at most 3 main quests.';
@@ -514,7 +525,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errNoNodeReady => 'No node is ready yet. Make a world first.';
 
   @override
-  String get errNodeLocked => 'This node is locked. Clear the nodes before it first.';
+  String get errNodeLocked =>
+      'This node is locked. Clear the nodes before it first.';
 
   @override
   String get errNotFound => 'We couldn\'t find that.';
@@ -544,7 +556,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goHome => 'Go home';
 
   @override
-  String get googleFailed => 'Couldn\'t start Google sign-in. Please try again.';
+  String get googleFailed =>
+      'Couldn\'t start Google sign-in. Please try again.';
 
   @override
   String greetingContinue(String course) {
@@ -660,7 +673,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lockedClearParent => 'Still locked. Clear the nodes before it first.';
+  String get lockedClearParent =>
+      'Still locked. Clear the nodes before it first.';
 
   @override
   String get mainQuest => 'Main quest';
@@ -675,7 +689,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get makeLessonCard => 'Make a lesson card';
 
   @override
-  String get mapEmptyLine => 'No quest line yet. Tell the Guide what you want to learn.';
+  String get mapEmptyLine =>
+      'No quest line yet. Tell the Guide what you want to learn.';
 
   @override
   String get mapTapNode => 'Tap a node to take it on.';
@@ -735,7 +750,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbBegin => 'Begin';
 
   @override
-  String get onbBuildFailed => 'I couldn\'t build that world. Try again, or skip for now.';
+  String get onbBuildFailed =>
+      'I couldn\'t build that world. Try again, or skip for now.';
 
   @override
   String get onbBuildIt => 'Build it';
@@ -790,10 +806,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbQuestGuide => 'Pick one quest for this year.';
 
   @override
-  String get onbQuestHelper => 'You can have up to three. One is plenty to start.';
+  String get onbQuestHelper =>
+      'You can have up to three. One is plenty to start.';
 
   @override
-  String get onbQuestTitle => 'What\'s one goal that moves you toward your win condition?';
+  String get onbQuestTitle =>
+      'What\'s one goal that moves you toward your win condition?';
 
   @override
   String get onbSetUpCharacter => 'Let\'s set up your character.';
@@ -808,7 +826,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbStakesGuide => 'Let\'s start with what\'s at stake.';
 
   @override
-  String get onbStakesHelper => 'Be honest. This is what you\'re playing against.';
+  String get onbStakesHelper =>
+      'Be honest. This is what you\'re playing against.';
 
   @override
   String get onbStakesHint => 'Another year of…';
@@ -854,7 +873,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbWinHint => 'I can…';
 
   @override
-  String get onbWinTitle => 'A year from now, you\'ve won. What does that look like?';
+  String get onbWinTitle =>
+      'A year from now, you\'ve won. What does that look like?';
 
   @override
   String onbWorldReady(String course) {
@@ -996,7 +1016,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
-  String get signUpBlurb => 'Your tree, your lessons and your rules stay in your account.';
+  String get signUpBlurb =>
+      'Your tree, your lessons and your rules stay in your account.';
 
   @override
   String get skip => 'Skip';
@@ -1093,7 +1114,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceMode => 'Voice mode';
 
   @override
-  String get voiceModeUnavailable => 'Voice mode isn\'t available on this device.';
+  String get voiceModeUnavailable =>
+      'Voice mode isn\'t available on this device.';
 
   @override
   String get voiceSpeaking => 'Speaking…';
@@ -1157,7 +1179,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deleteCourseKeep => 'Left unchecked, your attempts and lesson cards are kept.';
+  String get deleteCourseKeep =>
+      'Left unchecked, your attempts and lesson cards are kept.';
 
   @override
   String get cancel => 'Cancel';
@@ -1178,7 +1201,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statProgress => 'Progress';
 
   @override
-  String get devHint => 'Review each verdict below; the first row adds up your reviews.';
+  String get devHint =>
+      'Review each verdict below; the first row adds up your reviews.';
 
   @override
   String get devJudging => 'How well it judges';
@@ -1354,7 +1378,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lifePatternNote => 'Your own days, not a cause: many things differ between them.';
+  String get lifePatternNote =>
+      'Your own days, not a cause: many things differ between them.';
 
   @override
   String get lifeSleepBetter => 'Slept 7 h+';
@@ -1402,10 +1427,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lifeAdviceAgain => 'New advice';
 
   @override
-  String get lifeAdviceEmpty => 'Three small things for the week, from your own numbers.';
+  String get lifeAdviceEmpty =>
+      'Three small things for the week, from your own numbers.';
 
   @override
-  String get lifeAdviceFailed => 'Advice isn\'t available right now. Try again.';
+  String get lifeAdviceFailed =>
+      'Advice isn\'t available right now. Try again.';
 
   @override
   String lifeAdviceBasedOn(String fact) {
@@ -1496,7 +1523,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lifeFactRestore => 'Still true';
 
   @override
-  String get lifeFactDeleteConfirm => 'Delete this for good? “No longer true” keeps it as history.';
+  String get lifeFactDeleteConfirm =>
+      'Delete this for good? “No longer true” keeps it as history.';
 
   @override
   String lifeFactPast(int n) {
@@ -1574,6 +1602,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nodeFillIn => 'Fill in what\'s missing';
 
   @override
+  String get nodeGroup => 'Group the parts';
+
+  @override
+  String get nodeGrouping =>
+      'Grouping the parts… this can take up to a minute.';
+
+  @override
+  String get nodeGrouped => 'Grouped. Nothing was deleted.';
+
+  @override
   String get nodeBreakDownFurther => 'Break it down further';
 
   @override
@@ -1585,7 +1623,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get nodeLinkBody => 'Its parts become that course, and the two are cleared together.';
+  String get nodeLinkBody =>
+      'Its parts become that course, and the two are cleared together.';
 
   @override
   String get nodeLinkNone => 'None: a plain node';
@@ -1612,7 +1651,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nodeSyllabusUpload => 'Upload a file';
 
   @override
-  String get nodeReadingSyllabus => 'Reading the syllabus… this can take up to a minute.';
+  String get nodeReadingSyllabus =>
+      'Reading the syllabus… this can take up to a minute.';
 
   @override
   String nodeSyllabusAdded(int count) {
@@ -1778,7 +1818,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devVoicePerSessionTurns => 'Per session taking turns';
 
   @override
-  String get devVoiceLiveParts => 'GPT-Live in two parts: the voice and its other call';
+  String get devVoiceLiveParts =>
+      'GPT-Live in two parts: the voice and its other call';
 
   @override
   String get devVoiceGuideVoice => 'Guide: voice';
@@ -1974,7 +2015,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myNotes => 'My notes';
 
   @override
-  String get notesPrivate => 'Only you see these. They aren\'t used in the challenge.';
+  String get notesPrivate =>
+      'Only you see these. They aren\'t used in the challenge.';
 
   @override
   String get noteHint => 'Write down what you want to remember';

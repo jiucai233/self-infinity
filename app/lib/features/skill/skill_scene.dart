@@ -221,6 +221,22 @@ class _SkillSceneState extends State<SkillScene> {
     }
   }
 
+  /// Puts the node's many parts into groups, in place: nothing is deleted.
+  Future<void> _group(SkillNode node) async {
+    final l = context.l10n;
+    final after = await _edit(
+      () => _api.groupSkillParts(node.id),
+      working: l.nodeGrouping,
+      failure: (e) => l.nodeEditFailed,
+    );
+    if (after != null && mounted) {
+      setState(() {
+        _reply = l.nodeGrouped;
+        _replyAgent = 'front_desk';
+      });
+    }
+  }
+
   Future<void> _editNode(SkillNode node) async {
     final text = await askNodeText(
       context,
@@ -540,6 +556,9 @@ class _SkillSceneState extends State<SkillScene> {
       // A leaf with knowledge points is the smallest node: nothing to break down.
       if (!node.isLinked && !node.unexpanded && (parts || node.points.isEmpty))
         item('skill-fill-in', parts ? l.nodeFillIn : l.nodeBreakDownFurther, () => unawaited(_expand())),
+      if (map.edges.where((e) => e.kind == SkillEdgeKind.contains && e.fromId == node.id).length >
+          SelfInfinityApi.maxParts)
+        item('skill-group', l.nodeGroup, () => unawaited(_group(node))),
       if (!root && !parts) item('skill-link', l.nodeLink, () => unawaited(_link(node))),
       item('skill-syllabus', l.nodeApplySyllabus, () => unawaited(_applySyllabus(map))),
       if (!root) item('skill-delete-node', l.nodeDelete, () => unawaited(_deleteNode(node)), danger: true),

@@ -403,6 +403,23 @@ def _audit(messages: list[Message]) -> str:
     )
 
 
+def _group(messages: list[Message]) -> str:
+    """Eight (or fewer) parts a group in their order, named by number."""
+    titles = re.findall(r"^\d+\. (.+)$", _system(messages), re.M)
+    size = max(8, -(-len(titles) // 8))
+    spans = [list(range(i, min(i + size, len(titles)))) for i in range(0, len(titles), size)]
+    if len(spans) > 1 and len(spans[-1]) < 2:  # no group of one
+        spans[-1].insert(0, spans[-2].pop())
+    return _dump(
+        {
+            "groups": [
+                {"title": f"Group {n}", "description": f"{titles[s[0]]} to {titles[s[-1]]}.", "parts": [i + 1 for i in s]}
+                for n, s in enumerate(spans, start=1)
+            ]
+        }
+    )
+
+
 def _list_points(messages: list[Message]) -> str:
     return _dump({"points": mock_points(_first_user(messages).strip())})
 
@@ -843,6 +860,7 @@ _SCRIPTS = {
     "planner": _plan,
     "auditor": _audit,
     "point_lister": _list_points,
+    "grouper": _group,
     "challenger": _challenge,
     "recorder": _record,
     "linker": _link,
