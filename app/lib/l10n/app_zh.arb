@@ -605,5 +605,16 @@
   "noteEdited": "已编辑",
   "noteDeleteTitle": "删除这条笔记？",
   "noteSaveFailed": "笔记没保存上，再试一次。",
-  "notesLoadFailed": "笔记没加载出来。"
+  "notesLoadFailed": "笔记没加载出来。",
+  "darkPatternMenu": "暗黑模式示例",
+  "darkPatternIntro": "类型：预先勾选。同一个同意框做了两个版本。这里的选择不会保存，也不会发送。",
+  "darkPatternHonest": "诚实版本",
+  "darkPatternBadConsent": "同意将我的讲解用于改进服务并提供给合作方。",
+  "darkPatternHonestConsent": "可以用我的讲解改进审核官",
+  "darkPatternHonestDetail": "用什么：你写的讲解。用多久：到你关掉为止。怎么关：随时在这里关。",
+  "darkPatternContinue": "继续",
+  "darkPatternBadWhy": "默认已勾选，字又小又淡。只按「继续」就算同意了。",
+  "darkPatternHonestWhy": "默认不勾选，用一样大的字写明用什么、用多久、怎么关。只有自己勾选的人才算同意。",
+  "darkPatternAgreed": "这样就算同意了。这只是示例，什么都没保存。",
+  "darkPatternNotAgreed": "没有同意。这只是示例，什么都没保存。"
 }

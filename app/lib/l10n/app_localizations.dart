@@ -3735,6 +3735,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load your notes.'**
   String get notesLoadFailed;
+
+  /// Settings menu item and page title: a labelled example of a deceptive design next to the honest version, for the course.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark pattern example'**
+  String get darkPatternMenu;
+
+  /// No description provided for @darkPatternIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: pre-checked choice. The same consent box, made two ways. Nothing here is saved or sent.'**
+  String get darkPatternIntro;
+
+  /// No description provided for @darkPatternHonest.
+  ///
+  /// In en, this message translates to:
+  /// **'Honest version'**
+  String get darkPatternHonest;
+
+  /// No description provided for @darkPatternBadConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that my explanations may be used to improve the service and provided to partners.'**
+  String get darkPatternBadConsent;
+
+  /// No description provided for @darkPatternHonestConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my explanations to improve the Auditor'**
+  String get darkPatternHonestConsent;
+
+  /// No description provided for @darkPatternHonestDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'What: the explanations you write. How long: until you turn this off. How to turn off: here, any time.'**
+  String get darkPatternHonestDetail;
+
+  /// No description provided for @darkPatternContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get darkPatternContinue;
+
+  /// No description provided for @darkPatternBadWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Already checked, in small faint text. Just pressing Continue counts as agreeing.'**
+  String get darkPatternBadWhy;
+
+  /// No description provided for @darkPatternHonestWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts empty and uses the same text size to say what, how long and how to turn it off. Only someone who checks it agrees.'**
+  String get darkPatternHonestWhy;
+
+  /// No description provided for @darkPatternAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'That counts as agreeing. This is only an example, so nothing was saved.'**
+  String get darkPatternAgreed;
+
+  /// No description provided for @darkPatternNotAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not agree. This is only an example, so nothing was saved.'**
+  String get darkPatternNotAgreed;
 }
 
 class _AppLocalizationsDelegate

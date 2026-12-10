@@ -1099,7 +1099,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewFrontPage => 'View the front page';
 
   @override
-  String get treeMapLabel => 'Your life tree, as a picture. Open Outline for a list of the nodes.';
+  String get treeMapLabel =>
+      'Your life tree, as a picture. Open Outline for a list of the nodes.';
 
   @override
   String get viewOutline => 'Outline';
@@ -2038,4 +2039,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesLoadFailed => 'Couldn\'t load your notes.';
+
+  @override
+  String get darkPatternMenu => 'Dark pattern example';
+
+  @override
+  String get darkPatternIntro =>
+      'Type: pre-checked choice. The same consent box, made two ways. Nothing here is saved or sent.';
+
+  @override
+  String get darkPatternHonest => 'Honest version';
+
+  @override
+  String get darkPatternBadConsent =>
+      'I agree that my explanations may be used to improve the service and provided to partners.';
+
+  @override
+  String get darkPatternHonestConsent =>
+      'Use my explanations to improve the Auditor';
+
+  @override
+  String get darkPatternHonestDetail =>
+      'What: the explanations you write. How long: until you turn this off. How to turn off: here, any time.';
+
+  @override
+  String get darkPatternContinue => 'Continue';
+
+  @override
+  String get darkPatternBadWhy =>
+      'Already checked, in small faint text. Just pressing Continue counts as agreeing.';
+
+  @override
+  String get darkPatternHonestWhy =>
+      'Starts empty and uses the same text size to say what, how long and how to turn it off. Only someone who checks it agrees.';
+
+  @override
+  String get darkPatternAgreed =>
+      'That counts as agreeing. This is only an example, so nothing was saved.';
+
+  @override
+  String get darkPatternNotAgreed =>
+      'You did not agree. This is only an example, so nothing was saved.';
 }

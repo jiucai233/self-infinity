@@ -17,6 +17,7 @@ import '../../widgets/widgets.dart';
 import '../chat/chat_controller.dart';
 import '../dev/dev_panel.dart';
 import 'audit_length_dialog.dart';
+import 'dark_pattern_scene.dart';
 import 'character_sheet.dart';
 import 'profile_controller.dart';
 import 'stage_controller.dart';
@@ -469,6 +470,9 @@ class _SettingsButtonState extends State<_SettingsButton> {
               showLicensePage(context: context, applicationName: 'Self-Infinity');
             case 'dev':
               await showDevPanel(context);
+            case 'dark-pattern':
+              await Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const DarkPatternScene()));
             case 'audit-length':
               await showAuditLengthDialog(context);
             case 'password':
@@ -538,6 +542,11 @@ class _SettingsButtonState extends State<_SettingsButton> {
               value: 'dev',
               child: Text(context.l10n.devPanel),
             ),
+          PopupMenuItem<String>(
+            key: const Key('settings-dark-pattern'),
+            value: 'dark-pattern',
+            child: Text(context.l10n.darkPatternMenu),
+          ),
           PopupMenuItem<String>(
             key: const Key('settings-audit-length'),
             value: 'audit-length',
@@ -710,7 +719,8 @@ class _VoiceSwitchesState extends State<_VoiceSwitches> {
       showSelectedIcon: false,
       emptySelectionAllowed: true,
       segments: [
-        for (final (value, label) in options) ButtonSegment(value: value, enabled: enabled, label: label),
+        for (final (value, label) in options)
+          ButtonSegment(value: value, enabled: enabled, label: label),
       ],
       selected: {?selected},
       onSelectionChanged: (s) {

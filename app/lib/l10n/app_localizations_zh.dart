@@ -1967,4 +1967,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notesLoadFailed => '笔记没加载出来。';
+
+  @override
+  String get darkPatternMenu => '暗黑模式示例';
+
+  @override
+  String get darkPatternIntro => '类型：预先勾选。同一个同意框做了两个版本。这里的选择不会保存，也不会发送。';
+
+  @override
+  String get darkPatternHonest => '诚实版本';
+
+  @override
+  String get darkPatternBadConsent => '同意将我的讲解用于改进服务并提供给合作方。';
+
+  @override
+  String get darkPatternHonestConsent => '可以用我的讲解改进审核官';
+
+  @override
+  String get darkPatternHonestDetail => '用什么：你写的讲解。用多久：到你关掉为止。怎么关：随时在这里关。';
+
+  @override
+  String get darkPatternContinue => '继续';
+
+  @override
+  String get darkPatternBadWhy => '默认已勾选，字又小又淡。只按「继续」就算同意了。';
+
+  @override
+  String get darkPatternHonestWhy => '默认不勾选，用一样大的字写明用什么、用多久、怎么关。只有自己勾选的人才算同意。';
+
+  @override
+  String get darkPatternAgreed => '这样就算同意了。这只是示例，什么都没保存。';
+
+  @override
+  String get darkPatternNotAgreed => '没有同意。这只是示例，什么都没保存。';
 }

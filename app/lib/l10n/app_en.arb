@@ -1076,5 +1076,17 @@
   "noteEdited": "edited",
   "noteDeleteTitle": "Delete this note?",
   "noteSaveFailed": "Couldn't save the note. Try again.",
-  "notesLoadFailed": "Couldn't load your notes."
+  "notesLoadFailed": "Couldn't load your notes.",
+  "darkPatternMenu": "Dark pattern example",
+  "darkPatternIntro": "Type: pre-checked choice. The same consent box, made two ways. Nothing here is saved or sent.",
+  "darkPatternHonest": "Honest version",
+  "darkPatternBadConsent": "I agree that my explanations may be used to improve the service and provided to partners.",
+  "darkPatternHonestConsent": "Use my explanations to improve the Auditor",
+  "darkPatternHonestDetail": "What: the explanations you write. How long: until you turn this off. How to turn off: here, any time.",
+  "darkPatternContinue": "Continue",
+  "darkPatternBadWhy": "Already checked, in small faint text. Just pressing Continue counts as agreeing.",
+  "darkPatternHonestWhy": "Starts empty and uses the same text size to say what, how long and how to turn it off. Only someone who checks it agrees.",
+  "darkPatternAgreed": "That counts as agreeing. This is only an example, so nothing was saved.",
+  "darkPatternNotAgreed": "You did not agree. This is only an example, so nothing was saved.",
+  "@darkPatternMenu": {"description": "Settings menu item and page title: a labelled example of a deceptive design next to the honest version, for the course."}
 }

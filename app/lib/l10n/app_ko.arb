@@ -605,5 +605,16 @@
   "noteEdited": "수정됨",
   "noteDeleteTitle": "이 노트를 삭제할까요?",
   "noteSaveFailed": "노트를 저장하지 못했어요. 다시 해 보세요.",
-  "notesLoadFailed": "노트를 불러오지 못했어요."
+  "notesLoadFailed": "노트를 불러오지 못했어요.",
+  "darkPatternMenu": "다크패턴 예시",
+  "darkPatternIntro": "유형: 미리 체크된 선택. 같은 동의 상자를 두 가지로 만들었어요. 여기서 고른 것은 저장하거나 보내지 않아요.",
+  "darkPatternHonest": "정직한 버전",
+  "darkPatternBadConsent": "서비스 개선 및 제휴사 제공을 위한 설명 활용에 동의합니다.",
+  "darkPatternHonestConsent": "내 설명을 심사관 개선에 써도 돼요",
+  "darkPatternHonestDetail": "무엇을: 내가 쓴 설명. 언제까지: 끌 때까지. 끄는 법: 여기서 언제든.",
+  "darkPatternContinue": "계속",
+  "darkPatternBadWhy": "처음부터 체크되어 있고 글씨가 작고 흐려요. 계속만 눌러도 동의한 셈이 돼요.",
+  "darkPatternHonestWhy": "비어 있는 채로 시작하고, 같은 크기 글씨로 무엇을, 언제까지, 끄는 법을 알려요. 직접 체크한 사람만 동의해요.",
+  "darkPatternAgreed": "동의한 셈이 됐어요. 예시라서 아무것도 저장하지 않았어요.",
+  "darkPatternNotAgreed": "동의하지 않았어요. 예시라서 아무것도 저장하지 않았어요."
 }
