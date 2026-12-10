@@ -1969,7 +1969,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notesLoadFailed => '笔记没加载出来。';
 
   @override
-  String get darkPatternMenu => '暗黑模式示例';
+  String get darkPatternMenu => '欺骗性设计示例';
 
   @override
   String get darkPatternIntro => '类型：预先勾选。同一个同意框做了两个版本。这里的选择不会保存，也不会发送。';

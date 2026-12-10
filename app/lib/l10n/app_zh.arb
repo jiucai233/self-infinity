@@ -606,7 +606,7 @@
   "noteDeleteTitle": "删除这条笔记？",
   "noteSaveFailed": "笔记没保存上，再试一次。",
   "notesLoadFailed": "笔记没加载出来。",
-  "darkPatternMenu": "暗黑模式示例",
+  "darkPatternMenu": "欺骗性设计示例",
   "darkPatternIntro": "类型：预先勾选。同一个同意框做了两个版本。这里的选择不会保存，也不会发送。",
   "darkPatternHonest": "诚实版本",
   "darkPatternBadConsent": "同意将我的讲解用于改进服务并提供给合作方。",
