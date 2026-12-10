@@ -108,12 +108,83 @@ flowchart LR
 | 확인 | 결과 |
 |---|---|
 | `flutter analyze` | 문제 없음 |
-| `flutter test` | 1,188 통과, 0 실패 (205개는 스크린샷 전용이라 건너뜀) |
+| `flutter test` | 1,189 통과, 0 실패 (211개는 스크린샷 전용이라 건너뜀) |
 | 서버 `pytest` | 1,467 통과, 0 실패 |
 | GitHub CI | push마다 위 두 가지를 실행 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) |
 | 심사 정확도 | 50개 시나리오 × 3번 = 145/150 (96.7%). 떨어져야 할 답을 통과시킨 것 2/72 ([backend/eval/](backend/eval/)) |
 
 화면은 휴대폰 비율(Galaxy S24, 360×780)과 큰 글씨 200%에서 넘치지 않는지 테스트로 확인합니다([`app/test/a11y_test.dart`](app/test/a11y_test.dart)).
+
+### FutureBuilder 4상태: 노드 정보 창
+
+노드를 누르면 열리는 정보 창의 심사 기록 부분입니다([`node_sheet.dart`](app/lib/features/map/node_sheet.dart)). 휴대폰 비율 360×780에서 찍었습니다.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/state-loading.png" alt="로딩" width="180"><br><sub>로딩: 조용한 막대, 숫자는 아직 안 보임</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/state-error.png" alt="오류" width="180"><br><sub>오류: 안내와 다시 시도</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/state-empty.png" alt="빈" width="180"><br><sub>빈: 아직 심사 기록이 없어요</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/state-data.png" alt="데이터" width="180"><br><sub>데이터: 최고 점수, 시도, 기록</sub></td>
+  </tr>
+</table>
+
+### 서버에 쓰기: POST · PUT
+
+노드 → 먼저 배우기 → 내 노트에서 노트를 추가(POST)하고 고칩니다(PUT). 템플릿은 PATCH를 쓰지만, 우리 서버는 노트 전체를 바꾸는 PUT을 씁니다([`routers/notes.py`](backend/app/routers/notes.py)).
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/write-post-typed.png" alt="노트 입력" width="180"><br><sub>① 노트를 적고 저장</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/write-post-saved.png" alt="POST 후" width="180"><br><sub>② POST 후 목록에 추가</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/write-put-editing.png" alt="노트 고치기" width="180"><br><sub>③ 눌러서 고치기</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/write-put-saved.png" alt="PUT 후" width="180"><br><sub>④ PUT 후 "수정됨" 표시</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>실제 FastAPI 서버에서 확인한 기록 (2026-12-10, 로컬, AI는 가짜 응답)</b></summary>
+
+```text
+# 노트 추가 (POST)
+$ curl -X POST http://127.0.0.1:8765/api/skills/1/notes -d '{"content": "b² − 4ac가 실근이 몇 개인지 결정해요."}'
+{
+  "id": 1,
+  "skill_id": 1,
+  "content": "b² − 4ac가 실근이 몇 개인지 결정해요.",
+  "created_at": "2026-12-10T06:50:08.353593Z",
+  "updated_at": "2026-12-10T06:50:08.353593Z"
+}
+
+# 노트 고치기 (PUT)
+$ curl -X PUT http://127.0.0.1:8765/api/notes/1 -d '{"content": "b² − 4ac가 실근이 몇 개인지 결정해요. (판별식)"}'
+{
+  "id": 1,
+  "skill_id": 1,
+  "content": "b² − 4ac가 실근이 몇 개인지 결정해요. (판별식)",
+  "created_at": "2026-12-10T06:50:08.353593Z",
+  "updated_at": "2026-12-10T06:50:08.608145Z"
+}
+
+# 다시 읽기 (GET): 고친 내용이 DB에 남아 있음
+$ curl http://127.0.0.1:8765/api/skills/1/notes
+[
+  {
+    "id": 1,
+    "skill_id": 1,
+    "content": "b² − 4ac가 실근이 몇 개인지 결정해요. (판별식)",
+    "created_at": "2026-12-10T06:50:08.353593Z",
+    "updated_at": "2026-12-10T06:50:08.608145Z"
+  }
+]
+
+# DB 파일 (SQLite) 안의 줄
+$ sqlite3 evidence.db "select id, skill_id, content, created_at, updated_at from nodenote;"
+1|1|b² − 4ac가 실근이 몇 개인지 결정해요. (판별식)|2026-12-10 06:50:08.353593|2026-12-10 06:50:08.608145
+```
+
+</details>
+
+스크린샷은 데모 데이터(`FakeApiClient`)로 찍었고, 다시 찍으려면 `SHOTS_DIR=/tmp/shots SHOTS_LANG=ko SHOTS_SCALE=2 flutter test test/screenshots_test.dart --plain-name "course evidence"`를 실행합니다.
 
 ### 실기기
 

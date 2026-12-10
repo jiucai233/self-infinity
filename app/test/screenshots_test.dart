@@ -4,6 +4,7 @@
 //   SHOTS_DIR=/some/dir flutter test test/screenshots_test.dart
 //   SHOTS_LANG=zh (or ko) renders them in that language: the UI, the world the
 //   fake backend builds, and the lines typed into it (the `_Say` table).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -291,6 +292,32 @@ Future<FakeApiClient> _seedTries() async {
   return api;
 }
 
+/// The node card's overview call, held back (`hang`) or failed (`fail`), for
+/// the loading and error states. Everything else is the seeded demo.
+class _OverviewGate extends FakeApiClient {
+  _OverviewGate() : super(latency: Duration.zero, language: _code);
+
+  String mode = 'normal';
+
+  @override
+  Future<SkillOverview> getSkillOverview(int skillId) {
+    if (mode == 'hang') return Completer<SkillOverview>().future;
+    if (mode == 'fail') return Future.error(const ApiException(500, 'server down'));
+    return super.getSkillOverview(skillId);
+  }
+}
+
+/// Taps the point [key] of the life tree without waiting to settle (a loading
+/// bar never settles).
+Future<void> tapLifeNodeNow(WidgetTester tester, String key) async {
+  final state = tester.state<LifeConstellationState>(find.byType(LifeConstellation));
+  final box = tester.renderObject<RenderBox>(find.byType(LifeConstellation));
+  await tester.tapAt(box.localToGlobal(state.positionOf(key)!));
+  for (var i = 0; i < 20; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
 /// Taps the point [key] of the life tree.
 Future<void> tapLifeNode(WidgetTester tester, String key) async {
   final state = tester.state<LifeConstellationState>(find.byType(LifeConstellation));
@@ -447,6 +474,112 @@ void main() {
       await tester.pumpAndSettle();
       await shot(tester, 'teaser-0-words');
       debugDisableShadows = true;
+    });
+  });
+
+  // GAI3008 evidence on a phone (360 × 780): the node card's four states
+  // (FutureBuilder: loading, error, empty, data) and a note written to the
+  // server (POST) and rewritten (PUT).
+  group('course evidence', () {
+    const size = Size(360, 780);
+
+    Future<_OverviewGate> seeded() async {
+      final api = _OverviewGate();
+      await api.generateCourse(GenerateRequest(topic: _say.math));
+      await _passAudit(api, 6);
+      await _passAudit(api, 7);
+      await _failAudit(api, 5);
+      await _passAudit(api, 5);
+      return api;
+    }
+
+    for (final (state, mode, node) in const [
+      ('loading', 'hang', 's5'),
+      ('error', 'fail', 's5'),
+      ('empty', 'normal', 's9'),
+      ('data', 'normal', 's5'),
+    ]) {
+      testWidgets(skip: dir == null, 'state $state', (tester) async {
+        final api = await seeded();
+        api.mode = mode;
+        await scene(
+          tester,
+          size: size,
+          name: 'state-$state',
+          location: '/map',
+          api: api,
+          act: (t) => tapLifeNodeNow(t, node),
+        );
+      });
+    }
+
+    Future<void> openNotes(WidgetTester t) async {
+      final row = find.byKey(const Key('skill-learn'));
+      if (row.evaluate().isNotEmpty) {
+        await t.tap(row);
+        await t.pumpAndSettle();
+      }
+      await t.scrollUntilVisible(
+        find.byKey(const Key('note-input')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+    }
+
+    testWidgets(skip: dir == null, 'POST a note', (tester) async {
+      final api = await seeded();
+      await scene(
+        tester,
+        size: size,
+        name: 'write-post-typed',
+        location: '/skill/5',
+        api: api,
+        act: (t) async {
+          await openNotes(t);
+          await t.enterText(find.byKey(const Key('note-input')), _say.note);
+          await t.pumpAndSettle();
+        },
+      );
+      await tester.tap(find.byKey(const Key('note-add')));
+      await tester.pumpAndSettle();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      debugDisableShadows = false;
+      await shot(tester, 'write-post-saved');
+      debugDisableShadows = true;
+      expect((await api.listNodeNotes(5)).single.content, _say.note);
+    });
+
+    testWidgets(skip: dir == null, 'PUT a note', (tester) async {
+      final api = await seeded();
+      final note = await api.createNodeNote(5, _say.note);
+      final changed =
+          '${_say.note} ${switch (_code) {
+            'ko' => '(판별식)',
+            'zh' => '（判别式）',
+            _ => '(the discriminant)',
+          }}';
+      await scene(
+        tester,
+        size: size,
+        name: 'write-put-editing',
+        location: '/skill/5',
+        api: api,
+        act: (t) async {
+          await openNotes(t);
+          await t.tap(find.byKey(Key('note-open-${note.id}')));
+          await t.pumpAndSettle();
+          await t.enterText(find.byKey(const Key('note-edit-field')), changed);
+          await t.pumpAndSettle();
+        },
+      );
+      await tester.tap(find.byKey(const Key('note-edit-save')));
+      await tester.pumpAndSettle();
+      debugDisableShadows = false;
+      await shot(tester, 'write-put-saved');
+      debugDisableShadows = true;
+      expect((await api.listNodeNotes(5)).single.content, changed);
     });
   });
 
