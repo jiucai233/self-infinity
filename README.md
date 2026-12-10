@@ -1,128 +1,213 @@
 # Self-Infinity
 
-**A learning app that checks whether you really understand something.** Say what you want to learn and it builds a course and hangs it on your life tree. To clear a node, you have to explain it to an AI auditor until she gets it. The auditor plays a student meeting the idea for the first time and follows up on what you said. Where you get stuck is what you don't know yet. A failed audit asks for a reflection, which becomes a lesson card that later audits bring back up. Experience is paid only for a pass, and the tree grows as you learn more.
+GAI3008-01 기말 프로젝트. 목차는 [제출용 README 틀](https://github.com/hongsw/gai3008-final-starter/blob/main/docs/guide/submission-checklist.md)의 7개를 따랐습니다. 영어 기술 소개는 [docs/README.en.md](docs/README.en.md)에 있습니다.
 
-> **Naming**: the rewards are a deterministic incentive engine (RL-inspired, not reinforcement learning). The Auditor,
-> Challenger and the rest are role prompts orchestrated by code, not a multi-agent system. The only component that
-> actually learns is the contextual bandit that chooses how each audit is run.
+목차: [1. 앱 소개](#1-앱-소개) · [2. 문제와 목적](#2-문제와-목적) · [3. 사용 기술](#3-사용-기술) · [4. 설계와 구현](#4-설계와-구현) · [5. 검증과 고찰](#5-검증과-고찰) · [6. 실행 방법](#6-실행-방법) · [7. 참고 자료와 AI 사용 기록](#7-참고-자료와-ai-사용-기록)
 
-## Features
+---
 
-- **Chat first.** The Guide on the home page takes one sentence. The Front Desk decides what it is and hands it to the matching pipeline: build a course, check in, plan today, or brief you. A course can start from an uploaded syllabus (PDF / TXT / MD). Without one, the Syllabus Finder looks up a real course outline with Tavily.
-- **Life tree.** Home is the life tree: "me" sits at the centre of a night sky and courses and nodes grow around it. Up to three next nodes are tied to their points on the right. An outline view is one tap away.
-- **Feynman audit.** The Auditor plays the student. She opens with one small question and asks along the knowledge points of the node.
-  - The verdict is a vote, and one vote can come from another model family.
-  - The Challenger then reviews every pass adversarially.
-  - Who you explain to and how deep she asks are chosen per audit by a contextual bandit.
-- **Replays and lesson cards.** A failed audit can be replayed with each gap next to your own words. Your reflection becomes a lesson card, and later audits check whether it held.
-  - Past audits feed a learner model.
-  - When the judging rules change, old verdicts can be judged again under the new rules.
-- **Incentives.** XP, stars and levels are paid only when an audit passes, by a fixed formula you can reproduce (`services/incentive.py`).
-- **Life page.** Daily check-ins and a condition flag from them. A Fact Keeper keeps the facts that hold for weeks, and a Life Coach gives three suggestions for the week.
-- **Voice.** Both the Guide and the audits can talk full duplex on GPT-Live, so you can interrupt her mid-sentence. Each of the two has its own voice setting.
-- **Also:**
-  - The interface comes in Korean, English and Chinese, and a first visit opens in Korean.
-  - A hands-on tour works without an account.
-  - The companion is our own fairy, with six animations: standing, cheering, celebrating, reading, waving and sleeping.
-  - A developer panel records the tokens, latency and cost of every model call, by model, by agent and per audit.
+## 1. 앱 소개
 
-## Repository
+**Self-Infinity: 내 말로 설명해야 통과하는 공부 앱**
 
-| Path | Contents |
+배우고 싶은 것을 한 줄로 적으면 코스가 만들어지고, 인생 나무에 노드로 달립니다. 노드를 깨려면 AI 심사관에게 내 말로 설명해야 합니다. 심사관은 처음 배우는 사람처럼 되묻고, 내가 막힌 곳이 곧 아직 모르는 곳입니다. 통과하면 노드가 금색으로 바뀌고 경험치가 오릅니다. 떨어지면 빠진 점을 내가 한 말 옆에 보여 주고, 그 반성은 교훈 카드가 되어 다음 심사에서 다시 나옵니다.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/home.png" alt="인생 나무" width="200"><br><sub>홈: 인생 나무</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/audit.png" alt="심사" width="200"><br><sub>심사: 내 말로 설명</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/passed.png" alt="통과" width="200"><br><sub>판정: 통과</sub></td>
+  </tr>
+</table>
+
+---
+
+## 2. 문제와 목적
+
+- **누구**: 강의 영상과 AI 요약으로 혼자 시험을 준비하는 대학생
+- **어떤 순간**: 시험 전날, 다 읽었는데 친구에게 설명하려니 말이 막힐 때
+- **근거**: [실기기 테스트 후 사용자 한 말을 그대로 적기]
+- **목적**: 공부를 마친 직후, 정말 이해했는지 말로 설명해 확인할 수 있게 한다
+- **이뤘는지 판단하는 기준**: 실기기 테스트 5명 중 4명이 도움 없이 심사 1번을 끝내고, 자기가 막힌 곳을 1개 말한다
+
+자세한 계획은 [docs/goal.md](docs/goal.md)에 있습니다.
+
+---
+
+## 3. 사용 기술
+
+| 기술 | 어디에 | 파일 |
+|---|---|---|
+| Future · async/await | 코스 불러오기, 설명을 보내고 판정 기다리기 | [`app/lib/api/http_api.dart`](app/lib/api/http_api.dart) |
+| StatelessWidget · StatefulWidget | 오류 화면은 바뀌는 값이 없어서 Stateless, 심사 화면은 대화가 늘어나서 Stateful | [`widgets/error_view.dart`](app/lib/widgets/error_view.dart), [`features/audit/audit_scene.dart`](app/lib/features/audit/audit_scene.dart) |
+| Form · TextFormField 검증 | 로그인(이메일 형식, 비밀번호), 비밀번호 설정, 노드 이름. 틀리면 그 칸 아래에 이유가 나오고 서버를 부르지 않음 | [`features/auth/sign_in_scene.dart`](app/lib/features/auth/sign_in_scene.dart), [`set_password_scene.dart`](app/lib/features/auth/set_password_scene.dart), [`skill/edit_node.dart`](app/lib/features/skill/edit_node.dart) |
+| FutureBuilder 4상태 | 노드 정보 창: 로딩 · 오류 · 빈 · 데이터 | [`features/map/node_sheet.dart`](app/lib/features/map/node_sheet.dart) |
+| Provider (ChangeNotifier) | `AppState`: 심사가 끝나면 홈의 인생 나무와 왼쪽 패널(경험치)이 같이 다시 읽음 | [`app/lib/app/app_state.dart`](app/lib/app/app_state.dart), [`app/providers.dart`](app/lib/app/providers.dart) |
+| 서버 읽기 · 쓰기 | **json-server 대신 직접 만든 FastAPI 서버** (아래) | [`backend/app/routers/`](backend/app/routers/) |
+| 애니메이션 + 움직임 줄이기 | 심사에서 새 줄이 220ms 동안 떠오름 | [`widgets/enter_in.dart`](app/lib/widgets/enter_in.dart) |
+| 다크패턴 1개 + 정직한 버전 | ◎ 설정 → 다크패턴 예시 | [`features/stage/dark_pattern_scene.dart`](app/lib/features/stage/dark_pattern_scene.dart) |
+
+### json-server 대신 FastAPI를 쓴 이유
+
+AI 심사는 서버에서 AI를 부르고 점수를 계산해야 합니다. json-server는 저장된 JSON을 돌려주는 도구라 이 일을 혼자 할 수 없습니다. AI 키도 앱이 아니라 서버에 둬야 합니다.
+
+| 하는 일 | 주소 |
 |---|---|
-| `backend/` | FastAPI + SQLModel (SQLite locally, Postgres online), agent orchestration, LLM and search provider layers, and `eval/` for the calibration and memory evaluations |
-| `app/` | Flutter client (Flutter 3.47 / Dart 3.13), one codebase for web, iOS and Android |
-| `docs/` | See below |
+| 읽기 | `GET /api/courses`, `GET /api/courses/{id}/map`, `GET /api/skills/{id}/notes` |
+| 쓰기 (POST) | `POST /api/skills/{id}/notes` 노트 추가, `POST /api/skills/{id}/group` 하위 노드 묶기 |
+| 고치기 (PUT) | `PUT /api/notes/{id}` 노트 수정 |
 
-| Document | Contents |
+DB에 저장되어 앱을 다시 켜도 남습니다. 로컬은 SQLite, 온라인은 Postgres입니다. API 약속 전체는 [docs/api-contract.md](docs/api-contract.md), 실행 중에는 `http://127.0.0.1:8000/docs`에서 볼 수 있습니다.
+
+---
+
+## 4. 설계와 구현
+
+### 시스템 구조 (3층)
+
+```mermaid
+flowchart LR
+    subgraph APP["app/ (Flutter)"]
+        S["화면<br/>HomeScene · SkillScene · AuditScene"] --> C["상태<br/>AppState · StageController (ChangeNotifier)"]
+        C --> R["Repository<br/>SelfInfinityApi → HttpApi"]
+    end
+    R -- "HTTP /api" --> B
+    subgraph SERVER["backend/ (FastAPI)"]
+        B["routers/"] --> SV["services/ (정해진 코드)"]
+        B --> AG["agents/ (AI 역할)"]
+        SV --> DB[("SQLite · Postgres")]
+    end
+```
+
+화면은 서버를 직접 부르지 않고 `SelfInfinityApi`를 거칩니다. 테스트와 데모에서는 이것만 `FakeApiClient`로 바꿔 끼웁니다.
+
+### 데이터 흐름: 심사 한 번
+
+1. **가져오기**: 노드를 열면 `GET /api/skills/{id}/overview`로 배울 내용과 기록을 읽음
+2. **정리하기**: `SkillOverview` 모델로 바꿔 노드 정보 창에 4상태로 보여 줌
+3. **보여 주기**: 심사를 시작하면 심사관의 첫 질문이 대화에 떠오름
+4. **가공 · 쓰기**: 내 설명을 보내면 서버가 AI 판정을 3번 받아 다수결로 정하고 DB에 저장
+5. **공유하기**: 통과하면 `AppState.markDataChanged()` → 홈의 나무가 금색, 왼쪽 패널 경험치가 같이 바뀜
+
+### 화면 5개
+
+| # | 화면 | 동작 | 하는 일 |
+|---|---|---|---|
+| 1 | 홈 (인생 나무) | ✅ | 코스와 노드가 나무로 자람, 다음 노드 3개 |
+| 2 | 노드 | ✅ | 배울 내용, 노트, 지난 심사 기록 |
+| 3 | 심사 | ✅ | 내 말로 설명, 심사관이 되물음 |
+| 4 | 판정 | ✅ | 통과 / 다시, 빠진 점과 내가 한 말 |
+| 5 | 나 | ✅ | 레벨, 능력치, 오늘 할 일, 설정 |
+
+---
+
+## 5. 검증과 고찰
+
+### 테스트
+
+| 확인 | 결과 |
 |---|---|
-| [`WHITEPAPER.md`](docs/WHITEPAPER.md) | Technical design: every agent, the audit mechanism, the data model, evaluation |
-| [`api-contract.md`](docs/api-contract.md) | The binding API contract. The backend Mock and the client's `FakeApiClient` play the same demo script |
-| [`DESIGN.md`](docs/DESIGN.md) | Visual design (Paper & Ember). The source of truth is `app/lib/theme/` and `app/lib/widgets/` |
-| [`ui-spec.md`](docs/ui-spec.md) / [`ux-chat.md`](docs/ux-chat.md) | Page specs and the chat-first home |
-| [`deploy.md`](docs/deploy.md) | Running it online (Vercel + Supabase) |
+| `flutter analyze` | 문제 없음 |
+| `flutter test` | 1,188 통과, 0 실패 (205개는 스크린샷 전용이라 건너뜀) |
+| 서버 `pytest` | 1,467 통과, 0 실패 |
+| GitHub CI | push마다 위 두 가지를 실행 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) |
+| 심사 정확도 | 50개 시나리오 × 3번 = 145/150 (96.7%). 떨어져야 할 답을 통과시킨 것 2/72 ([backend/eval/](backend/eval/)) |
 
-## Architecture
+화면은 휴대폰 비율(Galaxy S24, 360×780)과 큰 글씨 200%에서 넘치지 않는지 테스트로 확인합니다([`app/test/a11y_test.dart`](app/test/a11y_test.dart)).
 
-```
-app/ (Flutter)  ──/api──▶  backend/ (FastAPI routers → services (deterministic code) / agents (LLM roles))
-                                         ├─ llm/     DeepSeek | OpenAI | Kimi | Gemini | Claude | Mock
-                                         └─ search/  Tavily | Mock
-```
+### 실기기
 
-A course is a graph. Nodes are skills, and edges are either `contains` (part of) or `requires` (prerequisite). There are about twenty LLM roles in four groups: Super Managing, Planning, Audit loop and Analyst. Each role does one job, and code calls them in fixed pipelines. The whitepaper (§3.1) describes them one by one.
+[설치한 기기, 사진, 30초 영상 링크를 적기]
 
-## Evaluation
+### 사용자 리뷰
 
-- **Audit calibration**:
-  - 50 scenarios: 26 should pass and 24 should not.
-  - Run three times on gpt-6-luna, through the same flow as production.
-  - Accuracy 145/150 (96.7%). Lenient passes, i.e. a fail judged as a pass: 2/72 (2.8%). Wrong fails: 3/78.
-  - Scripts and notes are in `backend/eval/`.
-- **Memory consistency**: 16 scenarios split by the abilities in LongMemEval, all 16 passed.
-- **Tests**: 1,435 backend tests (pytest) and 1,025 client tests (flutter test). All run deterministically on the Mock.
+| 사용자 | 한 말 | 반영 / 보류 / 안 함 |
+|---|---|---|
+| 사용자 A | [그대로 적기] | |
+| 사용자 B | [그대로 적기] | |
+| 사용자 C | [그대로 적기] | |
 
-## Quick start
+### 애니메이션: 왜 움직이나
 
-`./run.sh` starts the backend (Mock by default, so it costs nothing) and the Flutter web app together. Then open http://127.0.0.1:8090.
+심사에서 새로 온 말 한 줄만 220ms 동안 떠오릅니다. 긴 대화에서 방금 온 말이 어디인지 알려 주기 위해서입니다. 휴대폰의 '애니메이션 삭제'(iOS는 '동작 줄이기')를 켜면 움직이지 않고 바로 나타납니다.
 
-- For real models: `LLM_PROVIDER=deepseek ./run.sh` (or `openai`, `claude`, …).
-- Locally `AUTH_MODE=dev` is the default, so there is no sign-in.
+### 다크패턴: 미리 체크된 선택
 
-### Backend
+◎ 설정 → **다크패턴 예시**에서만 보입니다. 실제 화면 흐름에는 나오지 않고, 고른 값은 저장하거나 보내지 않습니다.
+
+| | 다크패턴 예시 | 정직한 버전 |
+|---|---|---|
+| 처음 상태 | 이미 체크됨 | 비어 있음 |
+| 글씨 | 작고 흐림 | 본문과 같은 크기 |
+| 알려 주는 것 | "서비스 개선 및 제휴사 제공" | 무엇을, 언제까지, 끄는 법 |
+| 결과 | '계속'만 눌러도 동의한 셈 | 직접 체크한 사람만 동의 |
+
+사용자는 보통 체크 상자를 읽지 않고 큰 버튼만 누릅니다. 그래서 처음부터 체크해 두고 글씨를 작게 하면, 모르는 사이에 내 설명을 남에게 넘기는 데 동의하게 됩니다. 정직한 버전은 기본값을 비워 두고, 무엇을 얼마나 쓰는지를 같은 크기로 보여 줍니다.
+
+<img src="docs/screenshots/dark-pattern.png" alt="다크패턴 예시와 정직한 버전" width="240">
+
+### 알려진 한계
+
+- 하위 노드 묶기는 되돌릴 수 없습니다. 묶은 그룹을 지우면 안의 노드도 함께 지워집니다.
+- 큰 글씨 200%에서는 나무 확대 버튼이 숨습니다. 두 손가락으로 확대하거나 목록 보기를 씁니다.
+- 계정 삭제 기능이 없습니다. 지금은 로그아웃만 됩니다.
+- AI 판정이 틀릴 수 있다는 안내가 화면에 아직 없습니다.
+
+---
+
+## 6. 실행 방법
+
+준비물: Flutter 3.47 이상, Python 3.12 이상.
 
 ```bash
+# 한 번에 (서버 + 웹 앱). AI 키가 없어도 가짜 응답으로 돌아가서 비용이 들지 않음
+./run.sh                     # → http://127.0.0.1:8090
+
+# 서버만
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q                                   # tests
-LLM_PROVIDER=mock .venv/bin/uvicorn app.main:app --port 8000    # run; API docs at http://127.0.0.1:8000/docs
+LLM_PROVIDER=mock .venv/bin/uvicorn app.main:app --port 8000
+
+# 앱만
+cd app && flutter pub get
+flutter run -d chrome --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
 ```
 
-> **Note**: without `LLM_PROVIDER=mock`, any real key in `backend/.env` is used, and real calls cost money.
+| 실행 대상 | 서버 주소 | 바꾸는 법 |
+|---|---|---|
+| Chrome · macOS · iOS 시뮬레이터 | `http://127.0.0.1:8000/api` | `--dart-define=API_BASE_URL=...` |
+| Android 에뮬레이터 | `http://10.0.2.2:8000/api` | `--dart-define=API_BASE_URL=http://10.0.2.2:8000/api` |
+| 실기기 (배포된 서버) | 배포 주소 | `scripts/build_phone.sh` ([docs/w13-device.md](docs/w13-device.md)) |
+| 서버 없이 (데모) | 없음 | `--dart-define=USE_FAKE_API=true` |
 
-### Client
+커밋 전 확인:
 
 ```bash
-cd app
-flutter pub get
-flutter test && flutter analyze
-# web, against the backend
-flutter run -d web-server --web-port 8090 --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
-# web, fully offline on built-in demo data
-flutter run -d web-server --web-port 8090 --dart-define=USE_FAKE_API=true
-# render every screen to a PNG on demo data (screenshots, the poster and the demo video come from here)
-SHOTS_DIR=/tmp/shots SHOTS_LANG=ko flutter test test/screenshots_test.dart
+cd app && flutter analyze && flutter test
+cd backend && .venv/bin/python -m pytest -q
 ```
 
-`.claude/launch.json` has ready-made configurations: `backend-mock`, `app-web`, `app-web-offline`.
+---
 
-**Everyday use (not developing).** Double-click `Self-Infinity.command`.
+## 7. 참고 자료와 AI 사용 기록
 
-- The first run builds the app into `app/build/web`.
-- After that, the backend serves both the API and the page on one port, http://127.0.0.1:8000, with the provider set in `backend/.env`.
-- After changing app code, delete `app/build/web` and start it again.
+### 참고 자료
 
-## Configuration
+- Flutter 공식 문서 https://docs.flutter.dev · provider https://pub.dev/packages/provider · FastAPI https://fastapi.tiangolo.com
+- 기말 가이드 https://gai3008-final-a6099841.miri.dev · 시작 템플릿 https://github.com/hongsw/gai3008-final-starter
+- 이 저장소의 설계 문서: [WHITEPAPER](docs/WHITEPAPER.md), [DESIGN](docs/DESIGN.md), [api-contract](docs/api-contract.md)
 
-Configuration lives in `backend/.env`. Every option is commented in `backend/.env.example`.
+### AI 사용 기록
 
-- **`LLM_PROVIDER`**: `deepseek`, `openai`, `kimi`, `gemini`, `claude` or `mock`. Left empty, it picks the first provider with a key, or `mock` if there is none.
-- **`LLM_MODEL`** sets the default model. **`LLM_MODEL_OVERRIDES`** (JSON) sets one per agent.
-- **Per-account provider**: when the server has both OpenAI and Claude keys, each account picks one in its settings.
-- **`AUDITOR_SECOND_PROVIDER` / `AUDITOR_SECOND_MODEL`** let a second model family vote on verdicts.
-- **Voice** always goes through OpenAI. See `LIVE_MODEL`, `REALTIME_MODEL`, `GUIDE_VOICE`, `AUDIT_VOICE` and the related options.
-- **Other options**:
-  - `TAVILY_API_KEY` for search.
-  - `DATABASE_URL`.
-  - `AUTH_MODE` / `SUPABASE_*` for sign-in online.
-  - `APP_TIMEZONE`.
-  - The audit turn limits.
-  - `CHALLENGER_ENABLED`.
+AI 도구가 따르는 규칙은 [AGENTS.md](AGENTS.md)에 있습니다. 2026-12-10부터 모든 커밋 마지막 줄에 `AI: 도구 / 받아들임 / 고침 / 버림`을 적습니다. 그 전 커밋에는 이 줄이 없고, 기록을 고치는 명령(`--amend`, `rebase`, `push --force`)은 쓰지 않기로 해서 그대로 두었습니다. 대신 [docs/progress.md](docs/progress.md)에 커밋마다 한 줄로 옮겨 적었습니다.
 
-## CI
+| 도구 | 받아들임 | 고침 | 버림 |
+|---|---|---|---|
+| Claude Code | 하위 노드가 너무 많은 노드를 지우지 않고 그 자리에서 묶는 방법 | 다크패턴 결과를 토스트로 보이던 것을 카드 안 글로 (휴대폰에서 토스트가 버튼을 가림) | LLM 노드를 통째로 지우는 방법 (하위 노드 24개와 기록이 사라짐) |
+| Claude Code | 휴대폰 비율 360×780으로 모든 화면 다시 확인 | 한국어가 단어 중간에서 줄이 바뀌던 것 | 넓은 화면 기준 스크린샷 |
 
-`.github/workflows/ci.yml` runs two jobs on every push and pull request to `main`: backend pytest, and Flutter `analyze` + `test`.
+자세한 기록과 메뉴 선택 이유는 [docs/menu.md](docs/menu.md), [docs/progress.md](docs/progress.md)에 있습니다.
 
-## Team
+---
 
-신영군 and 김수민. The in-app 3D companion is 김수민's part and is not integrated yet.
+팀: 2명 (과제 규칙에 따라 실명은 적지 않음)

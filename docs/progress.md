@@ -1,0 +1,51 @@
+# 진행 기록
+
+`git log`에서 옮겨 적었다 (2026-12-04 정리). 해시는 모두 실제 커밋이다.
+
+| 날짜 | 커밋 | 누가 | 한 일 |
+|---|---|---|---|
+| 11/04 | aa8df18 | jiucai | On a phone it is a conversation with 大肥鱼; the node page keeps its history in one place |
+| 11/04 | 339fa3f | jiucai | An email link that fails says why, a reset link asks for the new password, and an unconfirmed sign-in offers the link again |
+| 11/04 | 4a72bef | jiucai | A wrong password can be typed again, and a Google account can have a password too |
+| 11/04 | 6a5142e | jiucai | The Guide holds a conversation with memory, audits open with one small question, and a node can be studied before it is taken on |
+| 11/04 | b147c6e | jiucai | Keep the local uv.lock out of the repo |
+| 11/04 | c1a189c | jiucai | Each chapter of the front page shows a real screen of the app and what it does |
+| 11/04 | 7dc1427 | jiucai | Home and the life tree are one page: she stands on the night sky and the next nodes are tied to their points |
+| 11/07 | 479a35d | jiucai | Audits take the length you like and give stars; the front page shows it in use; the tour lets you try it |
+| 11/07 | 259840f | jiucai | A missed audit reads Once more everywhere, in a quiet chip |
+| 11/13 | 4dc6df7 | jiucai | Korean first, a hands-on tour without an account, and real screens on the front page |
+| 11/13 | 28876f4 | jiucai | The tour's lit part is really lit in the browser |
+| 11/13 | c8f51e5 | jiucai | Secondary labels the layout already explains are gone |
+| 11/18 | d30dc24 | jasmis1229 | The companion is our own fairy, not the DeepSeek whale girl |
+| 11/18 | 5356972 | jasmis1229 | Reading her book is drawn sharper |
+| 11/18 | ef67732 | jiucai | The audit calibration set has 50 scenarios, mostly maths, and three runs on it |
+| 11/24 | a215886 | jiucai | Screenshots can show the tree growing, node by node |
+| 11/24 | 56d2b20 | jiucai | The video's tree gets bigger, not just brighter |
+| 11/25 | 58a31a3 | jasmis1229 | No figure on the life tree, and no half-closed eyes held still |
+| 11/25 | 95bb54c | jiucai | The README describes the app as it is now, in English |
+| 11/25 | 4abb341 | jiucai | Screenshots can be rendered at print resolution |
+| 11/25 | ccbce74 | jiucai | The front page renders as teaser slides, problem slide included |
+| 11/26 | aa59386 | jiucai | The phone build has its own name, id and version for GAI3008 |
+| 11/26 | 5dc5899 | jiucai | New lines in an audit come in over 220 ms, and at once with reduce motion |
+| 11/26 | 21f53cc | jiucai | Week 13 device guide, loop log, and a phone build against the deployed server |
+| 11/26 | 40e5786 | jiucai | On a phone the front page shows the same robot as the web, and the hero and chapters breathe |
+| 12/03 | 44413c5 | jiucai | Deleting a course clears what its audits left behind, and a node gets at most eight parts |
+| 12/04 | 1f10437 | jiucai | Forms say what is wrong under the field, motion stops when the phone asks, and every target fits a finger |
+| 12/04 | 850e610 | jiucai | A crowded node's parts can be grouped in place, deleting nothing |
+| 12/04 | de22aac | jiucai | On a phone nothing covers anything, a long pass keeps its buttons in sight, and Korean lines break between words |
+| 12/10 | 2a4f381 | jiucai | Main takes the phone build branch (w13-device를 main에 합침) |
+| 12/10 | (이 커밋) | jiucai | 다크패턴 예시 1개(미리 체크된 선택)와 정직한 버전, 테스트 7개 |
+| 12/10 | (이 커밋) | jiucai | 제출용 README 7개 목차, AGENTS.md · goal · menu · progress, 스크린샷 4장 |
+
+12/10부터는 모든 커밋 메시지 마지막 줄에 `AI: 도구 / 받아들임 / 고침 / 버림`이 있다. 그 전 커밋은 기록을 고치지 않으려고 그대로 두었다. 확인은 커밋마다 `flutter analyze`, `flutter test`, `pytest`를 모두 통과한 뒤 했다 (12/10: 앱 1,188 통과 · 서버 1,467 통과).
+
+## 남은 일
+- [ ] 실기기 테스트 5명
+- [ ] 스토어 페이지 빈칸 (테스트 결과, 실제 의견, 연락처)
+- [ ] 앱 아이콘 교체
+- [x] main과 w13-device 합치기 (12/10)
+- [x] 다크패턴 예시, 제출용 README (12/10)
+- [ ] 실기기 설치 사진, 30초 데모 영상
+- [ ] 6분 발표 영상과 자료
+- [ ] 팀원 B도 자기 이름으로 커밋
+- [ ] 12/23 마지막 빌드 성공 커밋에 v2.0 태그
