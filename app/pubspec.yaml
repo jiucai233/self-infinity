@@ -1,7 +1,7 @@
 name: self_infinity
 description: "A new Flutter project."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.4
@@ -42,6 +42,7 @@ flutter:
     - assets/fonts/cjk/
     - assets/landing/
     - assets/landing/frames/
+    - assets/landing/phone/
     - assets/infinity/
 
   # Infinity Sans (Pretendard, Latin subset) for all text, Instrument Serif for headlines, big numbers and the
