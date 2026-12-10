@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:self_infinity/api/fake_api.dart';
 import 'package:self_infinity/features/skill/skill_scene.dart';
 import 'package:self_infinity/testing/test_app.dart';
+import 'package:self_infinity/widgets/keep_all.dart';
 
 import '../support/scene_helpers.dart';
 
@@ -160,6 +161,17 @@ void main() {
         find.descendant(of: key('note-${note.id}'), matching: find.textContaining('edited')),
         findsOneWidget,
       );
+    });
+
+    testWidgets('a Korean note breaks only between words, and reads back as written', (
+      tester,
+    ) async {
+      const text = '실근이 몇 개인지 결정해요 (판별식)';
+      await api.createNodeNote(6, text);
+      await pumpNode(tester, api, 6);
+      final shown = noteTexts(tester).single;
+      expect(shown, contains(wordJoiner)); // 판·별·식 hold together
+      expect(shown.replaceAll(wordJoiner, ''), text);
     });
 
     testWidgets('a note that does not save keeps the text and says so', (tester) async {

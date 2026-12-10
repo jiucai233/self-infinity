@@ -563,7 +563,7 @@ class _NoteRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(note.content, key: const Key('note-text'), style: theme.bodyMedium),
+                  Text(keepAll(note.content), key: const Key('note-text'), style: theme.bodyMedium),
                   const SizedBox(height: 2),
                   Text(
                     edited ? '$day · ${l.noteEdited}' : day,
