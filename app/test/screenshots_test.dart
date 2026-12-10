@@ -555,11 +555,12 @@ void main() {
       final api = await seeded();
       final note = await api.createNodeNote(5, _say.note);
       final changed =
-          '${_say.note} ${switch (_code) {
-            'ko' => '(판별식)',
-            'zh' => '（判别式）',
-            _ => '(the discriminant)',
-          }}';
+          _say.note +
+          switch (_code) {
+            'ko' => ' (판별식)',
+            'zh' => '（判别式）', // full-width brackets take no space before them
+            _ => ' (the discriminant)',
+          };
       await scene(
         tester,
         size: size,
@@ -580,6 +581,23 @@ void main() {
       await shot(tester, 'write-put-saved');
       debugDisableShadows = true;
       expect((await api.listNodeNotes(5)).single.content, changed);
+    });
+
+    testWidgets(skip: dir == null, 'dark pattern', (tester) async {
+      await scene(
+        tester,
+        size: size,
+        name: 'dark-pattern',
+        location: '/',
+        act: (t) async {
+          await t.tap(find.byKey(const Key('open-left-drawer'))); // ◎ is on the Me tab
+          await t.pumpAndSettle();
+          await t.tap(find.byKey(const Key('settings-button')));
+          await t.pumpAndSettle();
+          await t.tap(find.byKey(const Key('settings-dark-pattern')));
+          await t.pumpAndSettle();
+        },
+      );
     });
   });
 

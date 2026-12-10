@@ -1,6 +1,8 @@
 # Self-Infinity
 
-GAI3008-01 기말 프로젝트. 목차는 [제출용 README 틀](https://github.com/hongsw/gai3008-final-starter/blob/main/docs/guide/submission-checklist.md)의 7개를 따랐습니다. 영어 기술 소개는 [docs/README.en.md](docs/README.en.md)에 있습니다.
+GAI3008-01 기말 프로젝트. 목차는 [제출용 README 틀](https://github.com/hongsw/gai3008-final-starter/blob/main/docs/guide/submission-checklist.md)의 7개를 따랐습니다.
+
+언어: **한국어** · [English](docs/README.en.md) · [中文](docs/README.zh.md). 더 긴 영어 기술 소개는 [docs/overview.en.md](docs/overview.en.md)에 있습니다. 스크린샷도 세 언어로 있습니다([docs/screenshots/en/](docs/screenshots/en/), [docs/screenshots/zh/](docs/screenshots/zh/)).
 
 목차: [1. 앱 소개](#1-앱-소개) · [2. 문제와 목적](#2-문제와-목적) · [3. 사용 기술](#3-사용-기술) · [4. 설계와 구현](#4-설계와-구현) · [5. 검증과 고찰](#5-검증과-고찰) · [6. 실행 방법](#6-실행-방법) · [7. 참고 자료와 AI 사용 기록](#7-참고-자료와-ai-사용-기록)
 
@@ -108,7 +110,7 @@ flowchart LR
 | 확인 | 결과 |
 |---|---|
 | `flutter analyze` | 문제 없음 |
-| `flutter test` | 1,189 통과, 0 실패 (211개는 스크린샷 전용이라 건너뜀) |
+| `flutter test` | 1,189 통과, 0 실패 (212개는 스크린샷 전용이라 건너뜀) |
 | 서버 `pytest` | 1,467 통과, 0 실패 |
 | GitHub CI | push마다 위 두 가지를 실행 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) |
 | 심사 정확도 | 50개 시나리오 × 3번 = 145/150 (96.7%). 떨어져야 할 답을 통과시킨 것 2/72 ([backend/eval/](backend/eval/)) |
@@ -184,7 +186,7 @@ $ sqlite3 evidence.db "select id, skill_id, content, created_at, updated_at from
 
 </details>
 
-스크린샷은 데모 데이터(`FakeApiClient`)로 찍었고, 다시 찍으려면 `SHOTS_DIR=/tmp/shots SHOTS_LANG=ko SHOTS_SCALE=2 flutter test test/screenshots_test.dart --plain-name "course evidence"`를 실행합니다.
+스크린샷은 데모 데이터(`FakeApiClient`)로 찍었고, 다시 찍으려면 `SHOTS_DIR=/tmp/shots SHOTS_LANG=ko SHOTS_SCALE=2 flutter test test/screenshots_test.dart --plain-name "course evidence"`를 실행합니다(`SHOTS_LANG`을 `en`·`zh`로 바꾸면 그 언어로 찍힘).
 
 ### 실기기
 

@@ -36,7 +36,9 @@
 | 12/10 | 2a4f381 | jiucai | Main takes the phone build branch (w13-device를 main에 합침) |
 | 12/10 | dce95cd | jiucai | 다크패턴 예시 1개(미리 체크된 선택)와 정직한 버전, 테스트 7개 |
 | 12/10 | f806498 | jiucai | 제출용 README 7개 목차, AGENTS.md · goal · menu · progress, 스크린샷 4장 |
-| 12/10 | (이 커밋) | jiucai | 4상태 · POST · PUT 스크린샷 8장과 실제 서버 기록, 한국어 노트가 단어 중간에서 줄 바뀌던 것 고침 |
+| 12/10 | b7358ce | jiucai | 4상태 · POST · PUT 스크린샷 8장과 실제 서버 기록, 한국어 노트가 단어 중간에서 줄 바뀌던 것 고침 |
+| 12/10 | 34711ab | jiucai | 중국어 화면에서 다크패턴 메뉴 이름을 '欺骗性设计示例'로 (暗黑模式은 다크 모드로 읽힘) |
+| 12/10 | (이 커밋) | jiucai | 스크린샷 12장과 README를 영어·중국어로도 (docs/README.en.md, docs/README.zh.md), 옛 영어 소개는 docs/overview.en.md |
 
 12/10부터는 모든 커밋 메시지 마지막 줄에 `AI: 도구 / 받아들임 / 고침 / 버림`이 있다. 그 전 커밋은 기록을 고치지 않으려고 그대로 두었다. 확인은 커밋마다 `flutter analyze`, `flutter test`, `pytest`를 모두 통과한 뒤 했다 (12/10 마지막: 앱 1,189 통과 · 서버 1,467 통과).
 
