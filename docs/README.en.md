@@ -282,4 +282,4 @@ The detailed record and why each menu item was chosen are in [menu.md](menu.md) 
 
 ---
 
-Team: 2 people (no real names, per the course rules)
+Author: Individual project (no real names, per the course rules)

@@ -5,7 +5,7 @@
 | 항목 | 내용 |
 |---|---|
 | 작성일자 | 2026년 11월 26일 |
-| 작성자 / 담당팀 | 팀원 A / Self-Infinity |
+| 작성자 | 개인 (Self-Infinity) |
 | 목적 | macOS 기반 Android 실기기(Wi-Fi 무선 디버깅) 연결 환경에서 Flutter 앱(Self-Infinity) 디버깅 및 성능 프로파일링 기준 수립 |
 
 ## 2. 개발 호스트(PC) 하드웨어 및 OS 사양
