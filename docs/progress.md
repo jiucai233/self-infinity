@@ -43,7 +43,8 @@
 | 12/17 | 7774d97 | jiucai | 판정 카드 맨 아래에 "AI가 질문하고 판정해요. 틀릴 수 있어요" 흐린 한 줄 (한·영·중), 360×780 · 글자 200% 테스트 |
 | 12/17 | 9a9fb4e | jiucai | 가상 스토어 페이지·개인정보 안내(docs/store, 빈칸 3개는 그대로)와 실명을 "팀원 A"로 바꾼 W13 프로파일링 보고서를 올림, uv.lock·devtools_options.yaml은 .gitignore로 |
 | 12/17 | cca4646 | jiucai | 6분 발표 개요(W16 출시·홍보 계획 1장 포함, docs/presentation-outline.md)와 W11–W15 포트폴리오 뼈대(docs/portfolio-w11-w15.md), 사람이 채울 곳은 TODO로 |
-| 12/17 | (이 커밋) | jiucai | 개인 프로젝트 제출 기준으로 README(한·영·중) · goal · 프로파일링 보고서 · 발표 개요 · 포트폴리오 문구를 통일 |
+| 12/17 | feb5913 | jiucai | 개인 프로젝트 제출 기준으로 README(한·영·중) · goal · 프로파일링 보고서 · 발표 개요 · 포트폴리오 문구를 통일 |
+| 12/17 | (이 커밋) | jiucai | 6분 발표 슬라이드 11장(docs/presentation/self-infinity-final.pptx · .pdf, 발표자 노트 포함) 및 빌드 스크립트(build_slides.py) 생성 |
 
 12/10부터는 모든 커밋 메시지 마지막 줄에 `AI: 도구 / 받아들임 / 고침 / 버림`이 있다. 그 전 커밋은 기록을 고치지 않으려고 그대로 두었다. 확인은 커밋마다 `flutter analyze`, `flutter test`, `pytest`를 모두 통과한 뒤 했다 (12/10 마지막: 앱 1,189 통과 · 서버 1,467 통과).
 
