@@ -613,16 +613,17 @@ SLIDES = [
         "notes": (
             "[5:45–6:00 마무리]\n"
             "정리하면, Self-Infinity는 AI가 대신 답을 써 주는 앱이 아니라 사용자가 자기 말로 설명해 이해를 확인하는 앱입니다. "
-            "테스트와 실기기 측정으로 기본 동작을 검증했고, 남은 실기기 사용자 테스트 피드백을 반영해 v2.0 최종 제출을 마무리하겠습니다. 감사합니다."
+            "실제 앱 출시까지는 아직 해야 할 일이 많지만, 이번 학기를 통해 개인정보·권한·접근성·AI 고지 같은 컴플라이언스가 "
+            "기능 개발만큼 똑같이 중요하다는 걸 배웠습니다. 남은 실기기 테스트와 출시 과제까지 차근차근 채워 나가겠습니다. 감사합니다."
         ),
         "body": lambda idx, tot: f"""
 <div class="closing-wrap">
   <div class="closing-top">{ICON_SVG}</div>
   <h1 class="closing-q serif">“다 읽었나요?<br>이제 설명해 보세요.”</h1>
   <p class="closing-sub">Self-Infinity — 내 말로 설명해야 통과하는 공부 앱</p>
-  <div class="closing-todo">
-    <span>발표자 한 줄 마무리 [직접 입력]</span>
-    <p>[이번 학기 프로젝트를 끝내며 내가 가장 크게 느낀 한 문장을 직접 적어 주세요]</p>
+  <div class="closing-takeaway">
+    <span>발표 마무리</span>
+    <p>“실제 앱 출시까지는 아직 해야 할 일이 많습니다.<br>개인정보·권한·접근성·AI 고지 같은 컴플라이언스도 기능만큼 중요하다는 걸 배웠습니다.”</p>
   </div>
   <div class="closing-checks">
     <span>✓ Flutter Analyze · 1,194 Tests</span>
@@ -914,12 +915,12 @@ code{
 }
 .closing-q{ font-size:84px; line-height:1.2; color:#FFFFFF; margin-top:26px; }
 .closing-sub{ font-size:28px; color:var(--ember); font-weight:600; margin-top:20px; }
-.closing-todo{
-  margin-top:34px; border:2px dashed var(--ember); background:rgba(240,178,62,.08);
-  border-radius:18px; padding:18px 34px; max-width:980px;
+.closing-takeaway{
+  margin-top:34px; border:1.5px solid rgba(240,178,62,.45); background:rgba(240,178,62,.09);
+  border-radius:18px; padding:20px 36px; max-width:1040px;
 }
-.closing-todo span{ display:block; font-size:15px; font-weight:600; color:var(--ember); margin-bottom:6px; }
-.closing-todo p{ font-size:21px; color:#EEEEE9; }
+.closing-takeaway span{ display:block; font-size:15px; font-weight:600; color:var(--ember); margin-bottom:8px; }
+.closing-takeaway p{ font-size:21px; line-height:1.5; color:#EEEEE9; }
 .closing-checks{
   display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-top:34px;
 }
