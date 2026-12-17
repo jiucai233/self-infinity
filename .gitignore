@@ -14,3 +14,7 @@ backend/.venv/
 # Flutter web build for Vercel (scripts/deploy.sh)
 backend/web/
 backend/.vercel/
+
+# local tool files (uv lock, Flutter DevTools settings)
+backend/uv.lock
+app/devtools_options.yaml
