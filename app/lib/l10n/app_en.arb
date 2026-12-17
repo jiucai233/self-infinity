@@ -115,6 +115,8 @@
   "auditHistory": "Audit history",
   "auditInProgress": "In progress",
   "verdictDetails": "See details →",
+  "aiVerdictNotice": "AI asks and judges, and it can make mistakes. Double-check important details.",
+  "@aiVerdictNotice": {"description": "One muted line at the bottom of the verdict card: the questions and the verdict come from an AI and can be wrong."},
   "auditPassed": "Passed",
   "coursesTranslateFailed": "Your courses could not be translated; they stay in their language for now.",
   "authAlreadyRegistered": "That email already has an account. Sign in instead.",

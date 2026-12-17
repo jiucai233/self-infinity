@@ -98,7 +98,7 @@ Screens never call the server directly; they go through `SelfInfinityApi`. Tests
 | 1 | Home (life tree) | ✅ | Courses and nodes grow as a tree, with the next 3 nodes |
 | 2 | Node | ✅ | What to learn, notes, past audits |
 | 3 | Audit | ✅ | Explain in your own words, the auditor asks back |
-| 4 | Verdict | ✅ | Pass / again, what was missing next to what you said |
+| 4 | Verdict | ✅ | Pass / again, what was missing next to what you said. One faint line at the bottom says an AI judged and can be wrong |
 | 5 | Me | ✅ | Level, stats, today's tasks, settings |
 
 ---
@@ -110,7 +110,7 @@ Screens never call the server directly; they go through `SelfInfinityApi`. Tests
 | Check | Result |
 |---|---|
 | `flutter analyze` | No issues |
-| `flutter test` | 1,189 passed, 0 failed (212 skipped: screenshot-only) |
+| `flutter test` | 1,194 passed, 0 failed (212 skipped: screenshot-only) |
 | Server `pytest` | 1,467 passed, 0 failed |
 | GitHub CI | Runs both of the above on every push ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) |
 | Audit accuracy | 50 scenarios × 3 runs = 145/150 (96.7%). Answers that should fail but passed: 2/72 ([backend/eval/](../backend/eval/)) |
@@ -224,7 +224,6 @@ People usually don't read checkboxes; they press the big button. So a box that s
 - Grouping child nodes cannot be undone. Deleting a group also deletes the nodes inside it.
 - At 200% text the tree's zoom buttons hide. Pinch to zoom or use the outline view.
 - There is no account deletion yet. Only sign-out.
-- The screen does not yet say that the AI verdict can be wrong.
 
 ---
 

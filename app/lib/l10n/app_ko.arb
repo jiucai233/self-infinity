@@ -71,6 +71,7 @@
   "auditHistory": "심사 기록",
   "auditInProgress": "진행 중",
   "verdictDetails": "자세히 보기 →",
+  "aiVerdictNotice": "AI가 질문하고 판정해요. 틀릴 수 있으니 중요한 내용은 다시 확인하세요.",
   "auditPassed": "통과",
   "coursesTranslateFailed": "코스를 번역하지 못했어요. 지금은 원래 언어로 남아 있어요.",
   "authAlreadyRegistered": "이미 가입된 이메일이에요. 로그인해 주세요.",

@@ -28,7 +28,8 @@ enum _Action { copy, tooHard, misheard }
 /// The "⋯" menu at the top right copies all of it as text and, on a fail,
 /// holds "Too hard for now" / "I didn't say that". A pass gets an ember edge
 /// and the XP; a fail offers [onLesson] (the Recorder turns the miss into a
-/// lesson card) until that has started.
+/// lesson card) until that has started. Under it all, one muted line says an
+/// AI asked and judged, and can be wrong.
 class VerdictCard extends StatelessWidget {
   const VerdictCard({
     super.key,
@@ -358,6 +359,13 @@ class VerdictCard extends StatelessWidget {
                       child: Text(l.backToNode),
                     ),
                   ],
+                ),
+                // The questions and the verdict are an AI's: said once, quietly.
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  keepAll(l.aiVerdictNotice),
+                  key: const Key('verdict-ai-notice'),
+                  style: theme.bodySmall?.copyWith(color: AppColors.textTertiary),
                 ),
               ],
             ),

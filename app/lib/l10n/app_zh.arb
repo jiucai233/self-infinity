@@ -71,6 +71,7 @@
   "auditHistory": "审核记录",
   "auditInProgress": "进行中",
   "verdictDetails": "查看详情 →",
+  "aiVerdictNotice": "由 AI 提问并判定，结果可能出错，重要内容请再次核对。",
   "auditPassed": "已通过",
   "coursesTranslateFailed": "课程没能翻译，暂时保持原来的语言。",
   "authAlreadyRegistered": "这个邮箱已经注册过了，直接登录吧。",

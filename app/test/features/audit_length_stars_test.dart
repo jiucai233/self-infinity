@@ -11,6 +11,7 @@ import 'package:self_infinity/features/skill/node_card.dart';
 import 'package:self_infinity/l10n/l10n.dart';
 import 'package:self_infinity/testing/test_app.dart';
 import 'package:self_infinity/theme/app_theme.dart';
+import 'package:self_infinity/theme/tokens.dart';
 import 'package:self_infinity/widgets/widgets.dart';
 
 import '../support/scene_helpers.dart';
@@ -109,6 +110,26 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Failed'), findsNothing);
+      });
+    }
+
+    for (final passed in [true, false]) {
+      testWidgets('says under it all that an AI judged and can be wrong (passed: $passed)', (
+        tester,
+      ) async {
+        await pumpCard(
+          tester,
+          VerdictCard(verdict: VerdictResult(passed: passed, score: 80, stars: 1), onBack: () {}),
+        );
+        final notice = key('verdict-ai-notice');
+        expect(notice, findsOneWidget);
+        expect(
+          find.text('AI asks and judges, and it can make mistakes. Double-check important details.'),
+          findsOneWidget,
+        );
+        expect(tester.widget<Text>(notice).style?.color, AppColors.textTertiary);
+        // The last thing on the card, below its buttons.
+        expect(tester.getTopLeft(notice).dy, greaterThan(tester.getBottomLeft(key('audit-done')).dy));
       });
     }
   });

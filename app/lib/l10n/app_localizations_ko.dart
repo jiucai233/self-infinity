@@ -42,8 +42,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tourPicks => '다음에 배울 노드예요. 하나하나 나무 위 자기 자리와 이어져 있어요. 하나 눌러 보세요.';
 
   @override
-  String get tourTakeItOn =>
-      '먼저 여기 있는 자료를 보세요. 준비되면 「도전하기」를 눌러 심사관에게 내 말로 설명해요.';
+  String get tourTakeItOn => '먼저 여기 있는 자료를 보세요. 준비되면 「도전하기」를 눌러 심사관에게 내 말로 설명해요.';
 
   @override
   String get tourTryHint => '밝게 표시된 곳을 눌러 보세요';
@@ -58,8 +57,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tourBuilt => '코스가 만들어졌어요. 하나씩 증명해 갈 개념 나무예요. 열어 보세요.';
 
   @override
-  String get tourExplain =>
-      '노드를 깨려면 심사관에게 가르쳐요. 내 말로 설명해 보세요. 체험에서는 무슨 말이든 괜찮아요.';
+  String get tourExplain => '노드를 깨려면 심사관에게 가르쳐요. 내 말로 설명해 보세요. 체험에서는 무슨 말이든 괜찮아요.';
 
   @override
   String get tourExplainAgain => '부족한 부분은 다시 물어봐요. 한 번 더 답해 보세요.';
@@ -74,8 +72,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tourDoForMe => '예시로 해 보기';
 
   @override
-  String get tourSampleAnswer =>
-      '주어진 조건에서 값을 구하는 방법이에요. 조건이 답을 딱 하나로 정해 주기 때문에 성립해요.';
+  String get tourSampleAnswer => '주어진 조건에서 값을 구하는 방법이에요. 조건이 답을 딱 하나로 정해 주기 때문에 성립해요.';
 
   @override
   String get tourGuestBegin => '계정 만들고 시작하기';
@@ -236,6 +233,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get verdictDetails => '자세히 보기 →';
 
   @override
+  String get aiVerdictNotice => 'AI가 질문하고 판정해요. 틀릴 수 있으니 중요한 내용은 다시 확인하세요.';
+
+  @override
   String get auditPassed => '통과';
 
   @override
@@ -245,12 +245,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get authAlreadyRegistered => '이미 가입된 이메일이에요. 로그인해 주세요.';
 
   @override
-  String get linkOtherBrowser =>
-      '가입한 브라우저와 다른 브라우저에서 링크를 열었어요. 이메일 인증은 끝났으니 여기서 로그인하면 돼요.';
+  String get linkOtherBrowser => '가입한 브라우저와 다른 브라우저에서 링크를 열었어요. 이메일 인증은 끝났으니 여기서 로그인하면 돼요.';
 
   @override
-  String get linkExpired =>
-      '링크가 만료됐거나 이미 사용됐어요. 로그인해 보고, 아직 인증 전이면 새 링크를 받을 수 있어요.';
+  String get linkExpired => '링크가 만료됐거나 이미 사용됐어요. 로그인해 보고, 아직 인증 전이면 새 링크를 받을 수 있어요.';
 
   @override
   String get setNewPassword => '새 비밀번호 설정';
@@ -333,8 +331,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chapterGrowTitle => '당신의 삶 전체가, 나무 한 그루.';
 
   @override
-  String get chapterLearnBody =>
-      '배우고 싶은 걸 가이드에게 말하세요. 실제 강의계획서를 찾아, 하나씩 증명해야 할 개념의 나무로 바꿔 줘요.';
+  String get chapterLearnBody => '배우고 싶은 걸 가이드에게 말하세요. 실제 강의계획서를 찾아, 하나씩 증명해야 할 개념의 나무로 바꿔 줘요.';
 
   @override
   String get chapterLearnKicker => '01 · 배우기';
@@ -813,8 +810,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get onbTopicBody =>
-      '이 답으로 첫 나무를 만들어요. 주제만 써도 되고, 강의계획서 파일(PDF, TXT, MD)도 돼요.';
+  String get onbTopicBody => '이 답으로 첫 나무를 만들어요. 주제만 써도 되고, 강의계획서 파일(PDF, TXT, MD)도 돼요.';
 
   @override
   String get onbTopicHint => '예: 미적분';
@@ -1442,15 +1438,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get lifePrivacy =>
-      '우리 데이터베이스에 저장돼요. 조언을 만들 때 AI는 평균, 패턴, 지속되는 상황만 받고, 하루하루의 기록은 받지 않아요.';
+  String get lifePrivacy => '우리 데이터베이스에 저장돼요. 조언을 만들 때 AI는 평균, 패턴, 지속되는 상황만 받고, 하루하루의 기록은 받지 않아요.';
 
   @override
   String get lifeFacts => '지속되는 상황';
 
   @override
-  String get lifeFactsEmpty =>
-      '부상, 야간 근무, 시험처럼 몇 주 동안 이어지는 상황이에요. 체크인할 때 말하면 기록되고, 직접 추가할 수도 있어요.';
+  String get lifeFactsEmpty => '부상, 야간 근무, 시험처럼 몇 주 동안 이어지는 상황이에요. 체크인할 때 말하면 기록되고, 직접 추가할 수도 있어요.';
 
   @override
   String get lifeFactAdd => '추가';
@@ -1599,8 +1593,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get nodeApplySyllabusBody =>
-      '강의계획서에 있고 강좌에 없는 부분을 알맞은 자리에 추가해요. 아무것도 지우지 않고 진행도는 그대로예요.';
+  String get nodeApplySyllabusBody => '강의계획서에 있고 강좌에 없는 부분을 알맞은 자리에 추가해요. 아무것도 지우지 않고 진행도는 그대로예요.';
 
   @override
   String get nodeSyllabusSearch => '검색해서 찾기';
@@ -1634,8 +1627,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get nodeDeleteBody =>
-      '하위 노드도 도전 기록, 교훈 카드와 함께 삭제돼요. 다른 곳에도 속한 노드는 그대로 남아요.';
+  String get nodeDeleteBody => '하위 노드도 도전 기록, 교훈 카드와 함께 삭제돼요. 다른 곳에도 속한 노드는 그대로 남아요.';
 
   @override
   String nodeLinkedLine(String course) {
@@ -1983,8 +1975,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get darkPatternMenu => '다크패턴 예시';
 
   @override
-  String get darkPatternIntro =>
-      '유형: 미리 체크된 선택. 같은 동의 상자를 두 가지로 만들었어요. 여기서 고른 것은 저장하거나 보내지 않아요.';
+  String get darkPatternIntro => '유형: 미리 체크된 선택. 같은 동의 상자를 두 가지로 만들었어요. 여기서 고른 것은 저장하거나 보내지 않아요.';
 
   @override
   String get darkPatternHonest => '정직한 버전';
@@ -1996,8 +1987,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get darkPatternHonestConsent => '내 설명을 심사관 개선에 써도 돼요';
 
   @override
-  String get darkPatternHonestDetail =>
-      '무엇을: 내가 쓴 설명. 언제까지: 끌 때까지. 끄는 법: 여기서 언제든.';
+  String get darkPatternHonestDetail => '무엇을: 내가 쓴 설명. 언제까지: 끌 때까지. 끄는 법: 여기서 언제든.';
 
   @override
   String get darkPatternContinue => '계속';

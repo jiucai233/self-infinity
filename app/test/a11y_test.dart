@@ -292,6 +292,39 @@ void main() {
     expect48(tester, key('unlocked-7'));
   });
 
+  // The audit scene above does not reach a verdict; its card, with the AI
+  // notice at the bottom, on a phone at 200% in each language.
+  for (final language in AppLanguage.values) {
+    testWidgets('200% text, no overflow, contrast: the verdict card in ${language.name}', (tester) async {
+      final handle = tester.ensureSemantics();
+      tester.view.physicalSize = _sizes['360x780']!;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      const verdict = VerdictResult(
+        passed: false,
+        score: 40,
+        comment: 'Say why it holds.',
+        gaps: ['Why it holds.', 'Where it starts.', 'What it is not.'],
+      );
+      await tester.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(size: _sizes['360x780']!, textScaler: const TextScaler.linear(2)),
+          child: buildTestApp(
+            language: language,
+            child: SingleChildScrollView(
+              child: VerdictCard(verdict: verdict, onBack: () {}, onLesson: () {}, onDetails: () {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(key('verdict-ai-notice'), findsOneWidget);
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      handle.dispose();
+    });
+  }
+
   testWidgets('a long pass on a phone still shows its buttons', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
