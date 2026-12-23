@@ -90,10 +90,12 @@ footer b{{color:var(--ink);font-weight:600}}
 <p><b style="font-weight:600">심사 AI 점검</b> · 우리가 만든 대화 50개 × 3번 = 150번 (2026-11-18, gpt-6-luna)</p>
 <div class="nums"><div><strong>145/150</strong><span>우리가 정한 정답과 같은 판정</span></div><div><strong>2/72</strong><span>떨어져야 하는데 통과</span></div><div><strong>3/78</strong><span>통과해야 하는데 떨어짐</span></div></div>
 <p style="font-size:15px;color:var(--ink2)">한계: 학생 역할은 사람이 아니라 대본과 AI였어요. 처음 결과를 보고 잘못 쓴 대본 2개를 고쳐 그것만 다시 돌렸고, 고치기 전에는 139/150이었어요.</p>
-<h3>자동 테스트</h3><p>2026-12-04에 다시 돌렸어요. 앱 테스트 1,178개 통과 (205개는 화면 그리기용이라 건너뜀), 서버 테스트 1,467개 통과.</p>
-<h3>아직 없는 근거</h3>
-<span class="blank">[실기기 테스트 결과 입력]<small>기종 · OS · 모드 · 한 일 · 결과</small></span>
-<span class="blank">[사용자가 실제로 한 말 입력]<small>들은 날짜와 상황도 함께. 없으면 이 칸을 지우세요.</small></span></div>
+<h3>자동 테스트</h3><p>2026-12-23 기준. 앱 테스트 1,194개 통과 (212개는 화면 그리기용이라 건너뜀), 서버 테스트 1,467개 통과.</p>
+<h3>실기기 측정 &amp; 사용자 반응</h3>
+<p style="font-size:15px;color:var(--ink2);margin-top:6px"><b style="font-weight:600">Galaxy S24 (SM-S9210) · Android 17 · Profile</b> — Cold Start 435 ms, 평균 120 FPS, Jank 0건, Dart Heap 18.2 MB (<code>docs/w13-profiling-report.md</code>).</p>
+<p class="li dot" style="font-size:15px;margin-top:8px">· <b>사용자 A</b>: “'처음 배운 적이 없다, 작은 것부터 말하라'고 되물어서 객관식보다 모르는 부분이 잘 드러났다.” → 질문 수 표시(1순위)·설정 순서(3순위) 보류</p>
+<p class="li dot" style="font-size:15px">· <b>사용자 B</b>: “빠진 점과 내 원문을 나란히 보여 줘 좋다.” → AI 오판 주의 안내 반영(<code>7774d97</code>), 즉시 재판정(2순위)·수식 입력 보류</p>
+<p class="li dot" style="font-size:15px">· <b>사용자 C</b>: “교훈 카드가 다시 돌아와 '지킴/다시 발생'을 보여 준다.” → 1/3/7/14/30일 복습 알림(4순위) 보류</p></div>
 </div></section>
 <section class="card" style="margin-top:24px"><h2>자주 나올 질문</h2><p><b style="font-weight:600">“{e(c.OBJ_Q)}”</b></p><p>{e(c.OBJ_A)}</p></section>
 <section class="card" style="margin-top:24px"><h2>데이터 보호 요약</h2><dl class="safety">{safety}</dl><p class="fine">자세한 내용은 개인정보 페이지(privacy.html)에 있어요.</p></section>

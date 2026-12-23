@@ -28,7 +28,7 @@ Write one line about what you want to learn and a course is built and hung on yo
 
 - **Who**: university students preparing for exams alone with lecture videos and AI summaries
 - **When**: the night before the exam, having read everything, they try to explain it to a friend and get stuck
-- **Evidence**: [quote what a user said after the device test, word for word]
+- **Evidence**: “She asked me to start small as if she had never learned it before, which exposed what I didn't know better than multiple choice.” — User A (student cramming the night before an exam)
 - **Goal**: right after studying, let them check by explaining out loud whether they really understood
 - **How we judge it**: in the device test, 4 of 5 people finish one audit without help and name one place they got stuck
 
@@ -196,9 +196,11 @@ The screenshots use demo data (`FakeApiClient`). To take them again: `SHOTS_DIR=
 
 | User | What they said | Done / later / not doing |
 |---|---|---|
-| User A | [word for word] | |
-| User B | [word for word] | |
-| User C | [word for word] | |
+| User A (exam-night crammer · first mobile use) | “Asking me to start small as if she had never learned it exposed my gaps better than multiple choice. Still, I can't see how many questions are left during an audit, and setup asks for cost, win condition, identity and main quest before letting me create a course.” | **Later**: (1) show `question k / max N` counter (priority 1), (2) move course creation to the first step of setup (priority 3) |
+| User B (detail-oriented STEM student · after a fail) | “The replay putting each gap next to my own words is great. But 'I didn't say that' is hidden in the `⋯` menu and doesn't re-judge right away, 95 points gave 2 stars without explaining it tracks audit length, and typing formulas on a phone is painful. It also needs a note that AI can be wrong.” | **Partly done (`7774d97`) · Later**: added the quiet 3-language AI disclaimer at the bottom of the verdict card. Re-judging on dispute (priority 2), star-length hint and formula input are deferred |
+| User C (self-learner · 15 min/day for 2 weeks) | “I like that lesson cards return in the next audit showing 'held' or 'happened again'. But the 1/3/7/14/30-day review schedule has no push notifications so I forget unless I open the app, and with many nodes I end up using Outline instead of the star map.” | **Later**: daily review notifications and deep-link entry (priority 4, requires notification permission). Dense trees stay handled by group-in-place (`850e610`) and Outline |
+
+Improvement priority: (1) question progress counter → (2) immediate re-judge on dispute → (3) move course creation to step 1 of setup → (4) daily review push notifications.
 
 ### Animation: why it moves
 

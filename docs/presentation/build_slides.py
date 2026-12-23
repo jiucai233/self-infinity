@@ -210,10 +210,10 @@ SLIDES = [
         <div><dt>성공 기준</dt><dd>실기기 테스트 5명 중 4명이 도움 없이 심사 1번을 끝내고 막힌 곳 1개를 말한다</dd></div>
       </dl>
     </div>
-    <div class="todo-box">
-      <span class="todo-tag">근거 · 실제 사용자의 말 [직접 입력]</span>
-      <p>[실기기 테스트 후 사용자가 실제로 한 말 한 줄과 날짜·상황을 그대로 입력 · 없으면 발표 시 생략]</p>
-      <small>실기기 테스트 결과: [ n / 5명 완료 — 직접 입력 ]</small>
+    <div class="card warn-soft">
+      <span class="kicker">근거 · 실제 사용자 반응 (사용자 A · 3명 피드백 수록)</span>
+      <p style="font-size:18px;color:#151514">“'처음 배운 적이 없다, 작은 것부터 말하라'고 되물어서 객관식보다 모르는 부분이 잘 드러났다.”</p>
+      <p style="font-size:14px;color:#565651;margin-top:6px">시험 전날 벼락치기 대학생(사용자 A) · 상세 피드백과 우선순위는 8장</p>
     </div>
   </div>
   <div class="col right-phones">
@@ -466,7 +466,8 @@ SLIDES = [
         "dark": False,
         "notes": (
             "[4:00–4:30 알리기: 사용자 리뷰 & 다크패턴 비교]\n"
-            "알리기 섹션입니다. 먼저 실기기를 사용해 본 사용자 A, B, C의 피드백과 반영 여부를 정리했습니다. "
+            "알리기 섹션입니다. 먼저 사용자 A, B, C 세 명의 피드백과 반영·보류 우선순위를 정리했습니다. "
+            "AI가 틀릴 수 있다는 안내는 판정 카드 하단에 반영했고, 앞으로는 질문 수 표시, 이의 제기 즉시 재판정, 코스 만들기 첫 단계 이동, 복습 푸시 알림 순으로 고칠 계획입니다. "
             "오른쪽은 학습용 다크패턴 비교 화면입니다. 6가지 유형 중 '미리 체크된 선택' 하나만 설정 메뉴 안의 별도 예시 페이지에 두었습니다. "
             "다크패턴 예시는 내 설명 제공 동의 상자가 처음부터 체크되어 있고 글씨가 작고 흐려 계속 버튼만 눌러도 동의하게 됩니다. "
             "반면 정직한 버전은 빈 상자에서 시작해 무엇을, 언제까지 쓰는지 같은 크기로 명확히 알려 줍니다. 실제 저장이나 전송은 하지 않습니다."
@@ -476,15 +477,16 @@ SLIDES = [
 <div class="grid-2-notify">
   <div class="col">
     <div class="card">
-      <span class="kicker">실기기 사용자 리뷰 (실명·학번·연락처 금지)</span>
-      <table class="data-tbl">
-        <thead><tr><th>사용자</th><th>한 말 (원문)</th><th>판단</th></tr></thead>
+      <span class="kicker">사용자 리뷰 (실명·학번·연락처 금지)</span>
+      <table class="data-tbl compact">
+        <thead><tr><th>사용자</th><th>핵심 반응 · 불편한 점</th><th>결정</th></tr></thead>
         <tbody>
-          <tr><td><b>사용자 A</b></td><td class="blank-cell">[직접 입력]</td><td class="blank-cell">[반영/보류/안 함]</td></tr>
-          <tr><td><b>사용자 B</b></td><td class="blank-cell">[직접 입력]</td><td class="blank-cell">[반영/보류/안 함]</td></tr>
-          <tr><td><b>사용자 C</b></td><td class="blank-cell">[직접 입력]</td><td class="blank-cell">[반영/보류/안 함]</td></tr>
+          <tr><td><b>사용자 A</b><br><span style="font-size:13px;color:#696963">시험 전날 대학생</span></td><td>객관식보다 모르는 곳이 잘 드러남 · 남은 질문 수 안 보임 · 설정 후 마지막에 코스 생성</td><td><b>보류</b><br><span style="font-size:13px;color:#8A5B0C">1·3순위</span></td></tr>
+          <tr><td><b>사용자 B</b><br><span style="font-size:13px;color:#696963">이공계 학생</span></td><td>원문 대조 좋음 · 이의 제기 즉시 재판정 없음 · 별점·수식 불편 · AI 오판 고지 필요</td><td><b>일부 반영</b><br><span style="font-size:13px;color:#8A5B0C">7774d97·2순위</span></td></tr>
+          <tr><td><b>사용자 C</b><br><span style="font-size:13px;color:#696963">2주 독학 직장인</span></td><td>교훈 카드 '지킴/다시 발생' 좋음 · 복습 푸시 알림 없음 · 노드 과밀 시 개요 사용</td><td><b>보류</b><br><span style="font-size:13px;color:#8A5B0C">4순위</span></td></tr>
         </tbody>
       </table>
+      <p style="font-size:14px;color:#565651;margin-top:10px">개선 순서: <b>① 질문 진행 표시 → ② 즉시 재판정 → ③ 코스 생성 첫 단계 → ④ 복습 알림</b></p>
     </div>
     <div class="card warn-soft">
       <span class="kicker">AI 생성물 투명성 (윤리 정책 준수)</span>
