@@ -190,7 +190,10 @@ $ sqlite3 evidence.db "select id, skill_id, content, created_at, updated_at from
 
 ### 실기기
 
-[설치한 기기, 사진, 30초 영상 링크를 적기]
+- **기기**: Samsung Galaxy S24 (SM-S9210, Android 17), Release APK (`com.yonsei.gai3008.selfinfinity`), 배포 서버(FastAPI + Supabase) 연결 (2026-12-23)
+- **30초 데모 영상**: 실기기 녹화 및 29.8초 편집 완료(발표 영상에 포함, YouTube 링크 업로드 후 기입)
+
+<img src="docs/install.jpg" alt="Galaxy S24 실기기 설치 사진" width="520">
 
 ### 사용자 리뷰
 

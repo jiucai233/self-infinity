@@ -190,7 +190,10 @@ $ sqlite3 evidence.db "select id, skill_id, content, created_at, updated_at from
 
 ### 实机
 
-[写上安装的设备、照片、30 秒视频链接]
+- **设备**：Samsung Galaxy S24（SM-S9210，Android 17），Release APK（`com.yonsei.gai3008.selfinfinity`），连接线上 FastAPI + Supabase 后端（2026-12-23）
+- **30 秒演示视频**：已完成实机录屏并剪辑为 29.8 秒（已嵌入发表视频，YouTube 链接上传后补填）
+
+<img src="../install.jpg" alt="Galaxy S24 实机安装图" width="520">
 
 ### 用户反馈
 

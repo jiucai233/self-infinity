@@ -75,8 +75,7 @@ DB         SQLite (로컬) · Postgres (온라인)
 
 ## 2:30–4:00 데모 (실기기 90초)
 
-기기: Galaxy S24 (docs/w13-profiling-report.md의 기기). 미리 로그인, 코스 1개와 통과 직전 노드 1개 준비.
-[TODO: 실기기 데모 촬영 날짜와 사용한 서버(배포 / 로컬)]
+기기: Galaxy S24 (SM-S9210, docs/w13-profiling-report.md의 기기). Release APK, 배포 서버(Supabase + Vercel) 연결, 2026-12-23 촬영 및 29.8초 데모 편집 완료.
 
 | 시간 | 화면 | 하는 것 | 말할 것 |
 |---|---|---|---|
