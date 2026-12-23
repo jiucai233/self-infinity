@@ -191,7 +191,7 @@ The screenshots use demo data (`FakeApiClient`). To take them again: `SHOTS_DIR=
 ### Device
 
 - **Device**: Samsung Galaxy S24 (SM-S9210, Android 17), Release APK (`com.yonsei.gai3008.selfinfinity`), connected to the deployed FastAPI + Supabase backend (2026-12-23)
-- **30-second demo video**: recorded on device and trimmed to 29.8s (included in the presentation video; YouTube link to be added after upload)
+- **Presentation & 30-second demo video**: https://youtu.be/IqW8YbjVENw (05:47, includes the 29.8s Galaxy S24 live demo, unlisted)
 
 <img src="../install.jpg" alt="Galaxy S24 install screenshot" width="520">
 
